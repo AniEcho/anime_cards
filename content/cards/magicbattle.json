@@ -3,13 +3,13 @@
     "anime_title": "Магическая битва",
     "name": "Годжо Сатору",
     "rarity": "Мифическая",
-    "image": "/static/images/magicbattle_sukuna.webp"
+    "image": "/static/images/magicbattle_gojo.webp"
   },
   {
     "anime_title": "Магическая битва",
     "name": "Рёмен Сукуна",
     "rarity": "Мифическая",
-    "image": "/static/images/magicbattle_gojo.webp"
+    "image": "/static/images/magicbattle_sukuna.webp"
   },
   {
     "anime_title": "Магическая битва",
@@ -46,6 +46,12 @@
     "name": "Сугуру Гето",
     "rarity": "Легендарная",
     "image": "/static/images/magicbattle_geto.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Тоджи Фушигуро",
+    "rarity": "Легендарная",
+    "image": "/static/images/magicbattle_toji.webp"
   },
   {
     "anime_title": "Магическая битва",
@@ -86,7 +92,7 @@
   {
     "anime_title": "Магическая битва",
     "name": "Маки Зенин",
-    "rarity": "Редкая",
+    "rarity": "Эпическая",
     "image": "/static/images/magicbattle_maki.webp"
   },
   {
@@ -118,6 +124,12 @@
     "name": "Рико Аманай",
     "rarity": "Редкая",
     "image": "/static/images/magicbattle_riko.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Ёсинобу Гакугандзи",
+    "rarity": "Редкая",
+    "image": "/static/images/magicbattle_esino.webp"
   },
   {
     "anime_title": "Магическая битва",
