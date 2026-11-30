@@ -3,210 +3,180 @@
     "anime_title": "Монстр",
     "name": "Йохан Либерт",
     "rarity": "Мифическая",
-    "image": "/static/images/monster_yohan.jpg",
-    "description": "-"
+    "image": "/static/images/monster_yohan.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Кэндзо Тэнма",
     "rarity": "Мифическая",
-    "image": "/static/images/monster_tenma.jpg",
-    "description": "-"
+    "image": "/static/images/monster_tenma.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Анна Либерт",
     "rarity": "Легендарная",
-    "image": "/static/images/monster_anna.jpg",
-    "description": "-"
+    "image": "/static/images/monster_anna.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Вольфганг Гриммер",
     "rarity": "Легендарная",
-    "image": "/static/images/monster_grimmer.jpg",
-    "description": "-"
+    "image": "/static/images/monster_grimmer.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Генрих Лунге",
     "rarity": "Легендарная",
-    "image": "/static/images/monster_genryh.jpg",
-    "description": "-"
+    "image": "/static/images/monster_genryh.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Дитер",
     "rarity": "Легендарная",
-    "image": "/static/images/monster_duter.jpg",
-    "description": "-"
+    "image": "/static/images/monster_duter.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Ева Хайнеман",
     "rarity": "Эпическая",
-    "image": "/static/images/monster_eva.jpg",
-    "description": "-"
+    "image": "/static/images/monster_eva.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Роберто",
     "rarity": "Эпическая",
-    "image": "/static/images/monster_roberto.jpg",
-    "description": "-"
+    "image": "/static/images/monster_roberto.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Юлиус Райхвайн",
     "rarity": "Эпическая",
-    "image": "/static/images/monster_uluys.jpg",
-    "description": "-"
+    "image": "/static/images/monster_uluys.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Клаус Поппе",
     "rarity": "Эпическая",
-    "image": "/static/images/monster_poppe.jpg",
-    "description": "-"
+    "image": "/static/images/monster_poppe.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Отто Хеккель",
     "rarity": "Редкая",
-    "image": "/static/images/monster_otto.jpg",
-    "description": "-"
+    "image": "/static/images/monster_otto.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Карл Нойман",
     "rarity": "Редкая",
-    "image": "/static/images/monster_karl.jpg",
-    "description": "-"
+    "image": "/static/images/monster_karl.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Руди Гиллен",
     "rarity": "Редкая",
-    "image": "/static/images/monster_rydu.jpg",
-    "description": "-"
+    "image": "/static/images/monster_rydu.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Ян Сук",
     "rarity": "Редкая",
-    "image": "/static/images/monster_yan.jpg",
-    "description": "-"
+    "image": "/static/images/monster_yan.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Лотта Франк",
     "rarity": "Редкая",
-    "image": "/static/images/monster_frank.jpg",
-    "description": "-"
+    "image": "/static/images/monster_frank.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Ганс Георг Шувальд",
     "rarity": "Редкая",
-    "image": "/static/images/monster_gans.jpg",
-    "description": "-"
+    "image": "/static/images/monster_gans.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Хартман",
     "rarity": "Редкая",
-    "image": "/static/images/monster_hatrman.jpg",
-    "description": "-"
+    "image": "/static/images/monster_hatrman.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Кристоф Зиверних",
     "rarity": "Необычная",
-    "image": "/static/images/monster_kristof.jpg",
-    "description": "-"
+    "image": "/static/images/monster_kristof.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Петер Чапек",
     "rarity": "Необычная",
-    "image": "/static/images/monster_peter.jpg",
-    "description": "-"
+    "image": "/static/images/monster_peter.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Малыш",
     "rarity": "Необычная",
-    "image": "/static/images/monster_malish.jpg",
-    "description": "-"
+    "image": "/static/images/monster_malish.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Милан Колаш",
     "rarity": "Необычная",
-    "image": "/static/images/monster_milan.jpg",
-    "description": "-"
+    "image": "/static/images/monster_milan.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Директор Хайнеман",
     "rarity": "Необычная",
-    "image": "/static/images/monster_haynma.jpg",
-    "description": "-"
+    "image": "/static/images/monster_haynma.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Мистер Россо",
     "rarity": "Необычная",
-    "image": "/static/images/monster_rokko.jpg",
-    "description": "-"
+    "image": "/static/images/monster_rokko.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Гельмут Вольф",
     "rarity": "Необычная",
-    "image": "/static/images/monster_volf.jpg",
-    "description": "-"
+    "image": "/static/images/monster_volf.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Филип Земан",
     "rarity": "Обычная",
-    "image": "/static/images/monster_zeman.jpg",
-    "description": "-"
+    "image": "/static/images/monster_zeman.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Детектив Месснер",
     "rarity": "Обычная",
-    "image": "/static/images/monster_messner.jpg",
-    "description": "-"
+    "image": "/static/images/monster_messner.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Якоб Мауэр",
     "rarity": "Обычная",
-    "image": "/static/images/monster_mayer.jpg",
-    "description": "-"
+    "image": "/static/images/monster_mayer.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Фриц Вардеман",
     "rarity": "Обычная",
-    "image": "/static/images/monster_fritz.jpg",
-    "description": "-"
+    "image": "/static/images/monster_fritz.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Доктор Бойер",
     "rarity": "Обычная",
-    "image": "/static/images/monster_boyer.jpg",
-    "description": "-"
+    "image": "/static/images/monster_boyer.webp"
   },
   {
     "anime_title": "Монстр",
     "name": "Доктор Шуман",
     "rarity": "Обычная",
-    "image": "/static/images/monster_shyman.png",
-    "description": "-"
+    "image": "/static/images/monster_shyman.webp"
   }
 ]

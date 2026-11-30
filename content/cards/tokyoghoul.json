@@ -3,175 +3,150 @@
     "anime_title": "Токийский гуль",
     "name": "Кен Канеки",
     "rarity": "Мифическая",
-    "image": "/static/images/tokyoghoul_kaneki.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_kaneki.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Ризе Камиширо",
     "rarity": "Мифическая",
-    "image": "/static/images/tokyoghoul_rize.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_rize.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Тоука Киришима",
     "rarity": "Легендарная",
-    "image": "/static/images/tokyoghoul_touka.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_touka.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Кишо Арима",
     "rarity": "Легендарная",
-    "image": "/static/images/tokyoghoul_arima.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_arima.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Джузо Сузуя",
     "rarity": "Легендарная",
-    "image": "/static/images/tokyoghoul_juzo.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_juzo.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Котаро Амон",
     "rarity": "Легендарная",
-    "image": "/static/images/tokyoghoul_amon.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_amon.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Якумо Оомори",
     "rarity": "Легендарная",
-    "image": "/static/images/tokyoghoul_yamori.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_yamori.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Шу Цукияма",
     "rarity": "Эпическая",
-    "image": "/static/images/tokyoghoul_tsukiyama.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_tsukiyama.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Курео Мадо",
     "rarity": "Эпическая",
-    "image": "/static/images/tokyoghoul_mado.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_mado.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Нишики Нишио",
     "rarity": "Эпическая",
-    "image": "/static/images/tokyoghoul_nishiki.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_nishiki.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Хидейоши Нагачика",
     "rarity": "Эпическая",
-    "image": "/static/images/tokyoghoul_hide.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_hide.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Ута",
     "rarity": "Редкая",
-    "image": "/static/images/tokyoghoul_uta.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_uta.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Аято Киришима",
     "rarity": "Редкая",
-    "image": "/static/images/tokyoghoul_ayato.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_ayato.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Хинами Фуэгучи",
     "rarity": "Редкая",
-    "image": "/static/images/tokyoghoul_hinami.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_hinami.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Ренджи Йомо",
     "rarity": "Редкая",
-    "image": "/static/images/tokyoghoul_yomo.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_yomo.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Кузен Йошимура",
     "rarity": "Редкая",
-    "image": "/static/images/tokyoghoul_kuzen.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_kuzen.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Норо",
     "rarity": "Редкая",
-    "image": "/static/images/tokyoghoul_noro.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_noro.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Акира Мадо",
     "rarity": "Необычная",
-    "image": "/static/images/tokyoghoul_akira.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_akira.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Кая Ирими",
     "rarity": "Необычная",
-    "image": "/static/images/tokyoghoul_kaya.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_kaya.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Энджи Кома",
     "rarity": "Необычная",
-    "image": "/static/images/tokyoghoul_enji.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_enji.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Итори",
     "rarity": "Необычная",
-    "image": "/static/images/tokyoghoul_itori.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_itori.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Казуичи Банджо",
     "rarity": "Обычная",
-    "image": "/static/images/tokyoghoul_bandjo.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_bandjo.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Юкинори Шинохара",
     "rarity": "Обычная",
-    "image": "/static/images/tokyoghoul_shinohara.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_shinohara.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Ивао Куроива",
     "rarity": "Обычная",
-    "image": "/static/images/tokyoghoul_kuroiwa.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_kuroiwa.webp"
   },
   {
     "anime_title": "Токийский гуль",
     "name": "Ицуки Маруде",
     "rarity": "Обычная",
-    "image": "/static/images/tokyoghoul_marudo.jpg",
-    "description": "-"
+    "image": "/static/images/tokyoghoul_marudo.webp"
   }
 ]

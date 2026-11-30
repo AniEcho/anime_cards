@@ -3,42 +3,36 @@
     "anime_title": "Наруто",
     "name": "Наруто Узумаки",
     "rarity": "Легендарная",
-    "image": "/static/images/naruto_naruto.jpg",
-    "description": "-"
+    "image": "/static/images/naruto_naruto.webp"
   },
   {
     "anime_title": "Наруто",
     "name": "Сакура Харуно",
     "rarity": "Легендарная",
-    "image": "/static/images/naruto_sakura.jpg",
-    "description": "-"
+    "image": "/static/images/naruto_sakura.webp"
   },
   {
     "anime_title": "Наруто",
     "name": "Какаши Хатаке",
     "rarity": "Легендарная",
-    "image": "/static/images/naruto_kakashi.jpg",
-    "description": "-"
+    "image": "/static/images/naruto_kakashi.webp"
   },
   {
     "anime_title": "Наруто",
     "name": "Саске Учиха",
     "rarity": "Легендарная",
-    "image": "/static/images/naruto_sasuke.jpg",
-    "description": "-"
+    "image": "/static/images/naruto_sasuke.webp"
   },
   {
     "anime_title": "Наруто",
     "name": "Итачи Учиха",
     "rarity": "Эпическая",
-    "image": "/static/images/naruto_itachi.jpg",
-    "description": "-"
+    "image": "/static/images/naruto_itachi.webp"
   },
   {
     "anime_title": "Наруто",
     "name": "Хината Хьюга",
     "rarity": "Необычная",
-    "image": "/static/images/naruto_hinata.jpg",
-    "description": "-"
+    "image": "/static/images/naruto_hinata.webp"
   }
 ]
