@@ -250,6 +250,16 @@ def me(authorization: str | None = Header(default=None)):
         puzzle_at = (last_puzzle['started_at'] + PUZZLE_COOLDOWN) if last_puzzle and last_puzzle['started_at'] else 0
         quotes_at = (last_quotes['started_at'] + QUOTES_COOLDOWN) if last_quotes and last_quotes['started_at'] else 0
 
+        # Считаем карты, которые сейчас находятся в активных обменах
+        active_trades = c.execute('SELECT sender_cards FROM trades WHERE sender_id=? AND status="pending"', (uid,)).fetchall()
+        locked_cards = {}
+        for t in active_trades:
+            if t['sender_cards']:
+                for cid in t['sender_cards'].split(','):
+                    if cid:
+                        card_id = int(cid)
+                        locked_cards[card_id] = locked_cards.get(card_id, 0) + 1
+        
         return {
             'name': user_row['name'], 
             'photo_url': tg_user.get('photo_url', ''),
@@ -262,7 +272,8 @@ def me(authorization: str | None = Header(default=None)):
             'free_at': user_row['last_free'] + FREE_SECONDS, 
             'puzzle_at': puzzle_at,
             'quotes_at': quotes_at,
-            'server_time': time.time()
+            'server_time': time.time(),
+            'locked_cards': locked_cards
         }
 
 @app.get('/api/leaderboard')

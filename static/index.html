@@ -497,14 +497,10 @@
       const showImage = c.image && (!isMissing || showMissing);
       
       const bgHtml = showImage ? `<div class="card-bg" style="background-image: url('${esc(c.image)}')"></div>` : '';
-      
       let contentHtml = '';
+      
       if (showImage) {
-        // Вставляем скелетон перед картинкой
-        contentHtml = `
-          <div class="card-loading-bg"></div>
-          <img loading="lazy" src="${esc(c.image)}" alt="${esc(c.name)}" style="opacity: 0; transition: opacity 0.3s ease;" onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';">
-        `;
+        contentHtml = `<div class="card-loading-bg"></div><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.name)}" style="opacity: 0; transition: opacity 0.3s ease;" onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';">`;
       } else {
         contentHtml = `${bgHtml}<div class="no-image-text">${esc(c.name)}</div>`;
       }
@@ -512,6 +508,12 @@
       const holoHtml = (!isMissing && (c.rarity === 'Легендарная' || c.rarity === 'Мифическая')) ? `<div class="holo-effect"></div>` : '';
       const rarityClass = `rarity-${c.rarity.replace(/\s+/g, '')}`;
       
+      // ДОБАВЛЕНО: Показ красной строчки в коллекции
+      const lockedCount = (profile && profile.locked_cards && profile.locked_cards[c.id]) ? profile.locked_cards[c.id] : 0;
+      const lockedHtml = lockedCount > 0 
+        ? `<div style="font-size:10px; margin-top:2px; font-weight:800; color:#ff4444;">В обмене: ${lockedCount}</div>` 
+        : '';
+
       return `
         <article class="card ${rarityClass} ${isMissing ? 'missing' : ''}" onclick="openCardInfo(${c.id})">
           <div class="portrait">${bgHtml}${contentHtml}${holoHtml}</div>
@@ -520,6 +522,7 @@
             <span class="tag" style="color:${rarityColor}">${esc(c.rarity)}</span>
             <div class="points" style="color: #b775ff;">${c.points}</div>
             <div class="muted" style="font-size:10px; margin-top:2px; font-weight:600; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div>
+            ${lockedHtml}
           </div>
         </article>
       `;
@@ -1087,6 +1090,15 @@
       if (tradeFilterRarity) cards = cards.filter(c => c.rarity === tradeFilterRarity);
       if (tradeFilterDupes) cards = cards.filter(c => c.count > 1);
       
+      // ДОБАВЛЕНО: Считаем свободные карты (за вычетом тех, что в обмене)
+      cards = cards.map(c => {
+        const locked = (profile.locked_cards && profile.locked_cards[c.id]) ? profile.locked_cards[c.id] : 0;
+        return { ...c, locked: locked, available: c.count - locked };
+      });
+
+      // ДОБАВЛЕНО: При создании обмена скрываем карты, у которых нет свободных копий
+      if (isCreating) cards = cards.filter(c => c.available > 0);
+
       const rarityWeight = { 'Мифическая': 6, 'Легендарная': 5, 'Эпическая': 4, 'Редкая': 3, 'Необычная': 2, 'Обычная': 1 };
       cards.sort((a, b) => (rarityWeight[b.rarity] || 0) - (rarityWeight[a.rarity] || 0));
       
@@ -1108,9 +1120,23 @@
         const selectedCount = selectedTradeCards.filter(id => id === c.id).length;
         const isSelected = selectedCount > 0;
         const borderColor = colors[c.rarity] || '#aaa';
-        let clickAction = isCreating ? `onclick="toggleTradeCard(${c.id})"` : `onclick="selectAnswerCard(${c.id})"`;
+        
+        // ДОБАВЛЕНО: Визуал для карт в обмене
+        const isLocked = c.locked > 0;
+        const styleLock = isLocked ? 'filter: grayscale(100%) opacity(0.6);' : '';
+        const lockedBadge = isLocked ? `<div style="position: absolute; top: 6px; left: 6px; background: rgba(10,12,16,0.8); border: 2px solid #ff4444; color: #ff4444; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 900; z-index: 3; text-transform: uppercase;">В обмене</div>` : '';
+        
+        // ДОБАВЛЕНО: Запрет клика, если нет свободных копий
+        let clickAction = '';
+        if (isCreating && c.available === 0) {
+          clickAction = `onclick="alert('Эта карта уже участвует в другом обмене')"`;
+        } else {
+          clickAction = isCreating ? `onclick="toggleTradeCard(${c.id})"` : `onclick="selectAnswerCard(${c.id})"`;
+        }
+
         return `
-          <div ${clickAction} style="border-radius: 10px; overflow: hidden; border: 2px solid ${isSelected ? '#b775ff' : borderColor}; background: #16121c; cursor: pointer; opacity: ${isSelected ? '1' : '0.8'}; transition: 0.2s; position: relative; box-shadow: ${isSelected ? '0 0 15px rgba(183,117,255,0.4)' : 'none'};">
+          <div ${clickAction} style="border-radius: 10px; overflow: hidden; border: 2px solid ${isSelected ? '#b775ff' : borderColor}; background: #16121c; cursor: pointer; position: relative; ${styleLock}">
+            ${lockedBadge}
             ${isSelected ? `<div style="position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">${selectedCount}</div>` : ''}
             <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
               ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; padding: 6px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
@@ -1118,7 +1144,8 @@
             <div style="padding: 8px 6px; text-align: center; background: #16121c;">
               <div style="font-size: 12px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
               <div style="font-size: 10px; color: ${borderColor}; font-weight: bold; margin-top: 2px;">${c.rarity}</div>
-              <div style="font-size: 11px; color: #8a8299; margin-top: 2px;">Осталось: ${c.count - selectedCount}</div>
+              <div style="font-size: 11px; color: #8a8299; margin-top: 2px;">Осталось: ${c.available - selectedCount}</div>
+              ${isLocked ? `<div style="font-size: 10px; color: #ff4444; font-weight: bold; margin-top: 2px;">В обмене: ${c.locked}</div>` : ''}
             </div>
           </div>
         `;
@@ -1168,9 +1195,15 @@
 
     function toggleTradeCard(cardId) {
       const cardInfo = profile.cards.find(c => c.id === cardId);
+      const locked = (profile.locked_cards && profile.locked_cards[cardId]) ? profile.locked_cards[cardId] : 0;
+      const available = cardInfo.count - locked;
       const countSelected = selectedTradeCards.filter(id => id === cardId).length;
-      if (countSelected >= cardInfo.count) selectedTradeCards = selectedTradeCards.filter(id => id !== cardId);
-      else selectedTradeCards.push(cardId);
+      
+      if (countSelected >= available) {
+        selectedTradeCards = selectedTradeCards.filter(id => id !== cardId);
+      } else {
+        selectedTradeCards.push(cardId);
+      }
       $('trade-selected-count').textContent = `Выбрано: ${selectedTradeCards.length}`;
       renderTradeInventory('trade-inventory-grid', true);
     }
