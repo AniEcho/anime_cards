@@ -1,0 +1,212 @@
+[
+  {
+    "anime_title": "Атака титанов",
+    "name": "Эрен Йегер",
+    "rarity": "Мифическая",
+    "image": "/static/images/aot_eren.png",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Леви Аккерман",
+    "rarity": "Мифическая",
+    "image": "/static/images/aot_levi.png",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Армин Арлерт",
+    "rarity": "Легендарная",
+    "image": "/static/images/aot_armin.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Микаса Аккерман",
+    "rarity": "Легендарная",
+    "image": "/static/images/aot_mikasa.png",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Ханджи Зое",
+    "rarity": "Легендарная",
+    "image": "/static/images/aot_hange.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Райнер Браун",
+    "rarity": "Легендарная",
+    "image": "/static/images/aot_rainer.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Бертольд Гувер",
+    "rarity": "Легендарная",
+    "image": "/static/images/aot_bertold.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Энни Леонхарт",
+    "rarity": "Легендарная",
+    "image": "/static/images/aot_enni.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Эрвин Смит",
+    "rarity": "Легендарная",
+    "image": "/static/images/aot_erwin.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Жан Кирштейн",
+    "rarity": "Эпическая",
+    "image": "/static/images/aot_jean.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Конни Спрингер",
+    "rarity": "Эпическая",
+    "image": "/static/images/aot_connie.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Саша Браус",
+    "rarity": "Эпическая",
+    "image": "/static/images/aot_sasha.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Имир",
+    "rarity": "Эпическая",
+    "image": "/static/images/aot_ymir.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Хистория Рейсс",
+    "rarity": "Эпическая",
+    "image": "/static/images/aot_historia.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Дот Пиксис",
+    "rarity": "Редкая",
+    "image": "/static/images/aot_pixis.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Кис Шадис",
+    "rarity": "Редкая",
+    "image": "/static/images/aot_shadis.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Марко Ботт",
+    "rarity": "Редкая",
+    "image": "/static/images/aot_marco.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Гриша Йегер",
+    "rarity": "Редкая",
+    "image": "/static/images/aot_grisha.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Мик Закариас",
+    "rarity": "Редкая",
+    "image": "/static/images/aot_mike.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Карла Йегер",
+    "rarity": "Необычная",
+    "image": "/static/images/aot_carla.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Ханнес",
+    "rarity": "Необычная",
+    "image": "/static/images/aot_hannes.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Оруо Бозард",
+    "rarity": "Необычная",
+    "image": "/static/images/aot_ouro.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Гюнтер Шульц",
+    "rarity": "Необычная",
+    "image": "/static/images/aot_gunther.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Петра Рал",
+    "rarity": "Необычная",
+    "image": "/static/images/aot_petra.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Хитч Дрейс",
+    "rarity": "Необычная",
+    "image": "/static/images/aot_hitch.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Митаби Ярнах",
+    "rarity": "Необычная",
+    "image": "/static/images/aot_mitabi.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Томас Вагнер",
+    "rarity": "Обычная",
+    "image": "/static/images/aot_thomas.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Мина Каролина",
+    "rarity": "Обычная",
+    "image": "/static/images/aot_mina.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Ян Дитрих",
+    "rarity": "Обычная",
+    "image": "/static/images/aot_ian.jpg",
+    "description": "-"
+  },
+  {
+    "anime_title": "Атака титанов",
+    "name": "Эрд Джинн",
+    "rarity": "Обычная",
+    "image": "/static/images/aot_erd.jpg",
+    "description": "-"
+  }
+]
