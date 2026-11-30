@@ -345,14 +345,22 @@
 
   <!-- МОДАЛКА ПРОМОКОДА -->
   <div id="promo-modal" class="modal-overlay" onclick="closePromoModal(event)">
-    <div class="reward-content" style="max-width: 400px; padding: 20px;" onclick="event.stopPropagation()">
-      <h2 class="reward-title" style="color: #b775ff; font-size: 20px; margin-bottom: 15px;">Промокод активирован!</h2>
+    <div class="reward-content" style="max-width: 420px; padding: 20px; overflow: hidden;" onclick="event.stopPropagation()">
       
-      <div id="promo-result-rating" style="text-align: center; font-size: 16px; margin-bottom: 15px; font-weight: bold; color: #fbbf24; display: none;"></div>
+      <h2 class="reward-title" style="color: #b775ff; font-size: 20px; margin-bottom: 10px;">Промокод активирован!</h2>
       
-      <div id="promo-reward-list" style="display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 8px; max-height: 45vh; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px;"></div>
+      <!-- ИНФО ПАНЕЛЬ -->
+      <div id="promo-info-panel" style="text-align: center; font-size: 16px; margin-bottom: 15px; font-weight: bold;">
+        <div style="color: #8a8299; font-size: 13px; margin-bottom: 4px;">Осталось: <span id="promo-cards-left" style="color: #fff;">0</span></div>
+        <div id="promo-result-rating" style="color: #fbbf24;">+0 рейтинга</div>
+      </div>
       
-      <button onclick="closePromoModal()" class="primary wide" style="margin: 0; padding: 12px; border-radius: 10px;">Забрать</button>
+      <!-- ЗОНА С КАРТОЙ (КАРУСЕЛЬ) -->
+      <div id="promo-card-area" style="position: relative; width: 100%; height: 320px; display: flex; justify-content: center; align-items: center; touch-action: pan-y;">
+        <!-- Сюда JS будет вставлять карту -->
+      </div>
+      
+      <button onclick="closePromoModal()" class="primary wide" style="margin: 0; padding: 12px; border-radius: 10px; margin-top: 10px;">Забрать всё</button>
     </div>
   </div>
 
@@ -1627,6 +1635,15 @@
       $('promo-modal').classList.remove('active');
     }
 
+    let promoState = {
+      cards: [],
+      currentIndex: 0,
+      totalRating: 0,
+      startX: 0,
+      currentX: 0,
+      isDragging: false
+    };
+
     async function applyPromoCode() {
       const code = $('promo-code-input').value.trim();
       const btn = $('promo-submit-btn');
@@ -1645,30 +1662,20 @@
           await sync();
           
           $('promo-code-input').value = ''; 
-          $('promo-modal').classList.add('active');
-          
-          const rewardList = $('promo-reward-list');
-          const ratingBlock = $('promo-result-rating');
           
           if (res.cards && res.cards.length > 0) {
-            let totalRating = 0;
+            promoState.cards = res.cards.map(c => {
+              const info = profile.cards.find(x => Number(x.id) === Number(c.id));
+              return info || c;
+            });
+            promoState.currentIndex = 0;
+            promoState.totalRating = 0;
             
-            rewardList.style.height = '240px'; 
-            
-            rewardList.innerHTML = res.cards.map(c => {
-              const cardInfo = profile.cards.find(x => Number(x.id) === Number(c.id));
-              totalRating += (cardInfo ? cardInfo.points : c.points);
-              
-              return `<div style="width: 100px; flex-shrink: 0; height: 230px;">${card(cardInfo || c, true)}</div>`;
-            }).join('');
-            
-            rewardList.querySelectorAll('.card').forEach(el => el.onclick = null);
-            
-            ratingBlock.innerHTML = `<span style="color:#b775ff;">+${totalRating}</span> рейтинга`;
-            ratingBlock.style.display = 'block';
+            $('promo-modal').classList.add('active');
+            renderPromoCard();
           } else {
-            rewardList.innerHTML = '';
-            ratingBlock.style.display = 'none';
+            $('notice').hidden = false; $('notice').textContent = 'Вам не выпало карт.'; 
+            setTimeout(() => { $('notice').hidden = true; }, 3000);
           }
           
         } catch (e) {
@@ -1680,6 +1687,91 @@
           btn.textContent = 'Активировать';
         }
       });
+    }
+
+    function renderPromoCard() {
+      const area = $('promo-card-area');
+      const cardsLeft = promoState.cards.length - promoState.currentIndex;
+      
+      $('promo-cards-left').textContent = cardsLeft;
+      
+      if (cardsLeft <= 0) {
+        area.innerHTML = `<div style="text-align: center; color: #8a8299;">Все карты получены!</div>`;
+        return;
+      }
+
+      const cardData = promoState.cards[promoState.currentIndex];
+      
+      // Оборачиваем в контейнер для свайпа
+      area.innerHTML = `
+        <div id="swipe-card-wrapper" style="position: absolute; width: 180px; cursor: grab; transition: transform 0.1s ease-out;">
+          ${card(cardData, true)}
+        </div>
+      `;
+      
+      const wrapper = $('swipe-card-wrapper');
+      // Отключаем клик по карточке (чтобы не открывалась инфа при свайпе)
+      wrapper.querySelector('.card').onclick = null; 
+      
+      // Добавляем обработчики свайпа
+      wrapper.addEventListener('touchstart', startSwipe, { passive: true });
+      wrapper.addEventListener('touchend', endSwipe);
+      
+      // Для теста на ПК
+      wrapper.addEventListener('mousedown', startSwipe);
+      document.addEventListener('mouseup', endSwipe);
+    }
+
+    function startSwipe(e) {
+      if (promoState.cards.length <= promoState.currentIndex) return;
+      promoState.isDragging = true;
+      promoState.startX = e.touches ? e.touches[0].clientX : e.clientX;
+      
+      const wrapper = $('swipe-card-wrapper');
+      wrapper.style.transition = 'none';
+    }
+
+    function endSwipe(e) {
+      if (!promoState.isDragging) return;
+      promoState.isDragging = false;
+      
+      const wrapper = $('swipe-card-wrapper');
+      if (!wrapper) return;
+      
+      const endX = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
+      const diff = endX - promoState.startX;
+      
+      wrapper.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+      
+      // Если свайпнули достаточно далеко (больше 50 пикселей)
+      if (Math.abs(diff) > 50) {
+        const dir = diff > 0 ? 1 : -1;
+        wrapper.style.transform = `translateX(${dir * 300}px) rotate(${dir * 20}deg)`;
+        wrapper.style.opacity = '0';
+        
+        // Начисляем рейтинг и переключаем карту
+        const cardData = promoState.cards[promoState.currentIndex];
+        promoState.totalRating += cardData.points;
+        $('promo-result-rating').innerHTML = `+${promoState.totalRating} рейтинга`;
+        
+        promoState.currentIndex++;
+        
+        setTimeout(() => {
+          renderPromoCard();
+        }, 300); // Ждем окончания анимации
+      } else {
+        // Пружинка (возврат на место, если свайп слабый)
+        wrapper.style.transform = `translateX(0px)`;
+      }
+    }
+
+    // При закрытии сбрасываем стейт
+    const originalClosePromo = closePromoModal;
+    closePromoModal = function(e) {
+      if (e && e.target !== e.currentTarget) return;
+      $('promo-modal').classList.remove('active');
+      // Применяем полученные карты (если нужно)
+      sync(); 
     }
 
     (async () => {
