@@ -401,6 +401,8 @@
     let puzzleState = null;
     let puzzleSession = null;
     let puzzleTicker = null;
+    let tradeCurrentPage = 1;
+    const TRADE_CARDS_PER_PAGE = 8; 
     
     const $ = id => document.getElementById(id);
     const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1011,6 +1013,7 @@
       const btnReset = $('trade-btn-reset-filters');
       if (btnReset) btnReset.style.display = (tradeFilterAnime || tradeFilterRarity || tradeFilterDupes) ? 'flex' : 'none';
       
+      tradeCurrentPage = 1;
       renderTradeInventory(currentTradeState === 'create' ? 'trade-inventory-grid' : 'trade-my-inventory-grid', currentTradeState === 'create');
     }
     
@@ -1022,6 +1025,7 @@
       const btnReset = $('trade-btn-reset-filters');
       if (btnReset) btnReset.style.display = (tradeFilterAnime || tradeFilterRarity || tradeFilterDupes) ? 'flex' : 'none';
       
+      tradeCurrentPage = 1;
       renderTradeInventory(currentTradeState === 'create' ? 'trade-inventory-grid' : 'trade-my-inventory-grid', currentTradeState === 'create');
     }
     
@@ -1046,6 +1050,7 @@
       const btnReset = $('trade-btn-reset-filters');
       if (btnReset) btnReset.style.display = 'none';
       
+      tradeCurrentPage = 1;
       renderTradeInventory(currentTradeState === 'create' ? 'trade-inventory-grid' : 'trade-my-inventory-grid', currentTradeState === 'create');
     }
 
@@ -1089,8 +1094,17 @@
         container.innerHTML = '<p class="muted" style="font-size:14px; grid-column: 1/-1; text-align:center; padding: 20px;">По выбранным фильтрам карт не найдено.</p>'; 
         return; 
       }
+
+      // ПАГИНАЦИЯ
+      const totalPages = Math.ceil(cards.length / TRADE_CARDS_PER_PAGE);
+      if (tradeCurrentPage > totalPages) tradeCurrentPage = totalPages;
+      if (tradeCurrentPage < 1) tradeCurrentPage = 1;
+
+      const startIdx = (tradeCurrentPage - 1) * TRADE_CARDS_PER_PAGE;
+      const pageCards = cards.slice(startIdx, startIdx + TRADE_CARDS_PER_PAGE);
       
-      container.innerHTML = cards.map(c => {
+      // Генерируем карточки
+      let gridHtml = pageCards.map(c => {
         const selectedCount = selectedTradeCards.filter(id => id === c.id).length;
         const isSelected = selectedCount > 0;
         const borderColor = colors[c.rarity] || '#aaa';
@@ -1109,6 +1123,47 @@
           </div>
         `;
       }).join('');
+
+      // Генерируем кнопки пагинации (как в коллекции)
+      let paginationHtml = '';
+      if (totalPages > 1) {
+        const prevBtn = tradeCurrentPage > 1 
+          ? `<button onclick="changeTradePage(${tradeCurrentPage - 1}, '${containerId}', ${isCreating})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2); min-width: 110px;">← Назад</button>`
+          : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; min-width: 110px;">← Назад</button>`;
+
+        const nextBtn = tradeCurrentPage < totalPages 
+          ? `<button onclick="changeTradePage(${tradeCurrentPage + 1}, '${containerId}', ${isCreating})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2); min-width: 110px;">Далее →</button>`
+          : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; min-width: 110px;">Далее →</button>`;
+
+        const pageText = `<span style="color: #e0dce8; font-size: 16px; font-weight: 800; text-align: center; letter-spacing: 0.5px;">${tradeCurrentPage} из ${totalPages}</span>`;
+
+        paginationHtml = `
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; grid-column: 1/-1; width: 100%; padding: 0 4px;">
+            ${prevBtn}
+            ${pageText}
+            ${nextBtn}
+          </div>
+        `;
+      }
+
+      // Вставляем сетку в 2 колонки (как в коллекции) и пагинацию
+      container.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; grid-column: 1/-1;">
+          ${gridHtml}
+        </div>
+        ${paginationHtml}
+      `;
+    }
+
+    function changeTradePage(page, containerId, isCreating) {
+      tradeCurrentPage = page;
+      renderTradeInventory(containerId, isCreating);
+      // Прокручиваем вверх, чтобы не смотреть на подвал
+      const container = $(containerId);
+      if (container) {
+        const y = container.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
     }
 
     function toggleTradeCard(cardId) {
