@@ -78,7 +78,7 @@
     .rarity-Редкая { border: 1px solid #4a6c9c; box-shadow: 0 0 10px rgba(74, 108, 156, 0.4); }
     .rarity-Эпическая { border: 1px solid #8346c4; box-shadow: 0 0 12px rgba(131, 70, 196, 0.5); }
     .rarity-Легендарная { border: 1px solid #d49a43; box-shadow: 0 0 15px rgba(212, 154, 67, 0.6); }
-    .rarity-Мифическая { border: 1px solid #b775ff; box-shadow: 0 0 20px rgba(183, 117, 255, 0.8), inset 0 0 10px rgba(183, 117, 255, 0.2); }
+    .rarity-Мифическая { border: 1px solid #ff4444; box-shadow: 0 0 20px rgba(255, 68, 68, 0.8), inset 0 0 10px rgba(255, 68, 68, 0.2); }
     .holo-effect { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(183,117,255,0.15) 30%, rgba(255,255,255,0) 60%); background-size: 200% 200%; animation: holoMove 4s infinite linear; mix-blend-mode: overlay; }
     @keyframes holoMove { 0% { background-position: 0% 0%; } 100% { background-position: 200% 200%; } }
     .sets-list { display: flex; flex-direction: column; gap: 8px; margin-top: 15px; }
@@ -404,7 +404,7 @@
     
     const $ = id => document.getElementById(id);
     const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const colors = { 'Обычная': '#b7b7bd', 'Необычная': '#77cd91', 'Редкая': '#78aafa', 'Эпическая': '#b775ff', 'Легендарная': '#f2b458', 'Мифическая': '#de8aff' };
+    const colors = { 'Обычная': '#b7b7bd', 'Необычная': '#77cd91', 'Редкая': '#78aafa', 'Эпическая': '#b775ff', 'Легендарная': '#f2b458', 'Мифическая': '#ff4444' };
     const CRAFT_RECIPES = {
         'Необычная': { from: 'Обычная', amount: 3 },
         'Редкая': { from: 'Необычная', amount: 3 },
