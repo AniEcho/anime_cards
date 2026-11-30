@@ -1143,12 +1143,20 @@
     }
 
     async function declineTrade(tradeId) {
+      if (!tradeId) { alert('Ошибка: ID обмена не найден'); return; }
+      
       await run(async () => {
         try { 
           await api('trades/decline', { trade_id: tradeId }); 
+          $('notice').hidden = false; 
+          $('notice').textContent = 'Обмен отменен'; 
+          setTimeout(() => { $('notice').hidden = true; }, 3000);
           await sync();
           tradesView(); 
-        } catch (e) { alert('Ошибка: ' + e.message); }
+        } catch (e) { 
+          console.error(e);
+          alert('Ошибка при отмене: ' + e.message); 
+        }
       });
     }
 

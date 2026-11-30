@@ -256,12 +256,19 @@ def me(authorization: str | None = Header(default=None)):
         puzzle_at = (last_puzzle['started_at'] + PUZZLE_COOLDOWN) if last_puzzle and last_puzzle['started_at'] else 0
         quotes_at = (last_quotes['started_at'] + QUOTES_COOLDOWN) if last_quotes and last_quotes['started_at'] else 0
 
-        # Считаем карты, которые сейчас находятся в активных обменах
-        active_trades = c.execute('SELECT sender_cards FROM trades WHERE sender_id=? AND status="pending"', (uid,)).fetchall()
+        # Считаем карты, которые сейчас находятся в активных обменах (у отправителя И у получателя)
+        active_trades = c.execute('SELECT sender_cards, receiver_cards, sender_id, receiver_id FROM trades WHERE (sender_id=? OR receiver_id=?) AND status IN ("pending", "waiting_confirm")', (uid, uid)).fetchall()
         locked_cards = {}
         for t in active_trades:
-            if t['sender_cards']:
+            # Если мы отправитель, блокируем карты, которые мы отдали
+            if t['sender_id'] == uid and t['sender_cards']:
                 for cid in t['sender_cards'].split(','):
+                    if cid:
+                        card_id = int(cid)
+                        locked_cards[card_id] = locked_cards.get(card_id, 0) + 1
+            # Если мы получатель, блокируем карты, которые мы выбрали в ответ
+            if t['receiver_id'] == uid and t['receiver_cards']:
+                for cid in t['receiver_cards'].split(','):
                     if cid:
                         card_id = int(cid)
                         locked_cards[card_id] = locked_cards.get(card_id, 0) + 1
@@ -577,18 +584,20 @@ def answer_trade(body: TradeAnswer, authorization: str | None = Header(default=N
         if not trade:
             raise HTTPException(404, 'Обмен не найден или уже обработан')
             
-        # Проверка карт у Игрока Б
+        # Проверяем, что карты есть и они не в других обменах
+        active_trades = c.execute('SELECT sender_cards, receiver_cards, sender_id, receiver_id FROM trades WHERE (sender_id=? OR receiver_id=?) AND status IN ("pending", "waiting_confirm") AND id!=?', (uid, uid, body.trade_id)).fetchall()
+        locked = []
+        for t in active_trades:
+            if t['sender_id'] == uid and t['sender_cards']: locked.extend(t['sender_cards'].split(','))
+            if t['receiver_id'] == uid and t['receiver_cards']: locked.extend(t['receiver_cards'].split(','))
+
         for card_id in body.receiver_cards:
+            if str(card_id) in locked:
+                raise HTTPException(400, 'Одна из выбранных карт уже участвует в другом обмене')
+                
             inv = c.execute('SELECT count FROM inventory WHERE user_id=? AND card_id=?', (uid, card_id)).fetchone()
             if not inv or inv['count'] < 1:
                 raise HTTPException(400, 'У вас нет одной из выбранных карт')
-                
-        # Проверка, что карты Игрока А всё еще у него (вдруг он их потратил)
-        sender_card_ids = trade['sender_cards'].split(',')
-        for cid in sender_card_ids:
-            sender_inv = c.execute('SELECT count FROM inventory WHERE user_id=? AND card_id=?', (trade['sender_id'], cid)).fetchone()
-            if not sender_inv or sender_inv['count'] < 1:
-                raise HTTPException(400, 'У отправителя больше нет одной из этих карт')
                 
         # Сохраняем карты Игрока Б и переводим в статус ожидания
         receiver_cards_str = ','.join(map(str, body.receiver_cards))
@@ -598,12 +607,13 @@ def answer_trade(body: TradeAnswer, authorization: str | None = Header(default=N
 
 @app.post('/api/trades/decline')
 def decline_trade(body: dict, authorization: str | None = Header(default=None)):
+    trade_id = body.get('trade_id')
     with db() as c:
         uid = player(c, authorization)
-        trade_id = body.get('trade_id')
-        trade = c.execute('SELECT * FROM trades WHERE id=? AND receiver_id=? AND status="pending"', (trade_id, uid)).fetchone()
+        # Ищем обмен, где мы либо отправитель, либо получатель, и он активен
+        trade = c.execute('SELECT * FROM trades WHERE id=? AND (sender_id=? OR receiver_id=?) AND status IN ("pending", "waiting_confirm")', (trade_id, uid, uid)).fetchone()
         if trade:
-            c.execute('UPDATE trades SET status="declined" WHERE id=?', (trade_id,))
+            c.execute('UPDATE trades SET status="declined", updated_at=? WHERE id=?', (time.time(), trade_id))
         return {'status': 'ok'}
 
 class CraftRequest(BaseModel):
