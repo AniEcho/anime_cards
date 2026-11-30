@@ -95,7 +95,7 @@
     .fab-cards { font-size: 11px; font-weight: 700; color: #b775ff; background: rgba(183, 117, 255, 0.2); padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(183,117,255,0.4);}
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 12, 16, 0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 12px; }
     .modal-overlay.active { display: flex; }
-    .reward-content { background: #1a1225; border: 1px solid rgba(183, 117, 255, 0.3); border-radius: 20px; width: 100%; max-width: 520px; padding: 24px 20px; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+    .reward-content { background: #1a1225; border: 1px solid rgba(183, 117, 255, 0.3); border-radius: 20px; width: 100%; max-width: 520px; padding: 24px 16px; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
     .reward-close { position: absolute; top: 14px; right: 14px; background: transparent; border: none; color: #8a8299; font-size: 22px; cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
     .reward-close:active { background: rgba(255,255,255,0.1); }
     .reward-title { font-size: 22px; font-weight: 900; color: #fbbf24; margin: 0 0 16px 0; text-shadow: 0 0 15px rgba(251,191,36,0.4); text-align: center; }
@@ -152,16 +152,29 @@
     }
     
     .reward-info-block { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-bottom: 16px; }
-    .reward-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #8a8299; margin-bottom: 2px; }
-    .reward-value { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.2; }
+    .reward-label { 
+        font-size: 10px; 
+        text-transform: uppercase; 
+        letter-spacing: 0.5px; 
+        color: #8a8299; 
+        margin-bottom: 2px; 
+        white-space: nowrap; /* Запрещаем переносить текст */
+    }
+    .reward-value { 
+        font-size: 13px; 
+        font-weight: 700; 
+        color: #fff; 
+        line-height: 1.2; 
+        white-space: nowrap; /* Запрещаем переносить текст */
+    }
 
     /* Плашка редкости СПРАВА (уменьшена) */
     .rarity-pill {
         display: inline-block;
-        border: 1px solid currentColor;
-        padding: 2px 8px;
+        border: 1.5px solid currentColor; /* Чуть тоньше обводка */
+        padding: 2px 8px;                 /* Меньше внутренние отступы */
         border-radius: 12px;
-        font-size: 11px;
+        font-size: 11px;                  /* Уменьшен шрифт, чтобы влезало */
         font-weight: 900;
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -270,11 +283,11 @@
             <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start;">
               <div>
                 <div class="reward-label">РЕДКОСТЬ</div>
-                <div id="reward-rarity" class="rarity-pill"></div>
+                <div id="info-card-rarity" class="rarity-pill"></div>
               </div>
               <div style="text-align: right;">
                 <div class="reward-label">КОЛ-ВО</div>
-                <div class="reward-value" id="reward-count" style="white-space: nowrap;"></div>
+                <div class="reward-value" id="info-card-count"></div>
               </div>
             </div>
 
