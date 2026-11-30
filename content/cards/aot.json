@@ -38,7 +38,7 @@
     "anime_title": "Атака титанов",
     "name": "Райнер Браун",
     "rarity": "Легендарная",
-    "image": "/static/images/aot_rainer.jpg",
+    "image": "/static/images/aot_rainer.png",
     "description": "-"
   },
   {
@@ -129,7 +129,7 @@
     "anime_title": "Атака титанов",
     "name": "Мик Закариас",
     "rarity": "Редкая",
-    "image": "/static/images/aot_mike.jpg",
+    "image": "/static/images/aot_mike.png",
     "description": "-"
   },
   {
@@ -185,7 +185,7 @@
     "anime_title": "Атака титанов",
     "name": "Томас Вагнер",
     "rarity": "Обычная",
-    "image": "/static/images/aot_thomas.jpg",
+    "image": "/static/images/aot_thomas.png",
     "description": "-"
   },
   {
