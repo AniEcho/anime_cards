@@ -1399,6 +1399,20 @@
       });
     }
 
+    function showConfirm(text, onYes) {
+      $('confirm-text').innerHTML = text;
+      $('trade-confirm-modal').classList.add('active');
+      const btn = $('btn-confirm-action');
+      const newBtn = btn.cloneNode(true);
+      btn.parentNode.replaceChild(newBtn, btn);
+      newBtn.onclick = () => { $('trade-confirm-modal').classList.remove('active'); onYes(); };
+    }
+    
+    function closeConfirmModal(e) { 
+      if (e && e.target !== e.currentTarget) return; 
+      $('trade-confirm-modal').classList.remove('active'); 
+    }
+
     // ==========================================
     // ИГРЫ
     // ==========================================
