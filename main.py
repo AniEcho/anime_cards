@@ -605,17 +605,6 @@ def answer_trade(body: TradeAnswer, authorization: str | None = Header(default=N
         
         return {'status': 'ok'}
 
-@app.post('/api/trades/decline')
-def decline_trade(body: dict, authorization: str | None = Header(default=None)):
-    trade_id = body.get('trade_id')
-    with db() as c:
-        uid = player(c, authorization)
-        # Ищем обмен, где мы либо отправитель, либо получатель, и он активен
-        trade = c.execute('SELECT * FROM trades WHERE id=? AND (sender_id=? OR receiver_id=?) AND status IN ("pending", "waiting_confirm")', (trade_id, uid, uid)).fetchone()
-        if trade:
-            c.execute('UPDATE trades SET status="declined", updated_at=? WHERE id=?', (time.time(), trade_id))
-        return {'status': 'ok'}
-
 class CraftRequest(BaseModel):
     card_ids: list[int]
     target_rarity: str
@@ -758,14 +747,26 @@ def confirm_trade(body: dict, authorization: str | None = Header(default=None)):
 
 @app.post('/api/trades/decline')
 def decline_trade(body: dict, authorization: str | None = Header(default=None)):
-    """Отмена обмена на любом этапе (pending или waiting_confirm)."""
     trade_id = body.get('trade_id')
     with db() as c:
         uid = player(c, authorization)
-        trade = c.execute('SELECT * FROM trades WHERE id=? AND (sender_id=? OR receiver_id=?) AND status IN ("pending", "waiting_confirm")', (trade_id, uid, uid)).fetchone()
-        if trade:
+        
+        trade = c.execute('SELECT * FROM trades WHERE id=?', (trade_id,)).fetchone()
+        if not trade:
+            return {'status': 'ok'} # Обмен уже не существует
+
+        # Если мы ОТПРАВИТЕЛЬ, мы можем отменить его на ЛЮБОМ этапе
+        if trade['sender_id'] == uid and trade['status'] in ('pending', 'waiting_confirm'):
             c.execute('UPDATE trades SET status="declined", updated_at=? WHERE id=?', (time.time(), trade_id))
-        return {'status': 'ok'}
+            return {'status': 'ok'}
+
+        # Если мы ПОЛУЧАТЕЛЬ, мы можем отменить его ТОЛЬКО пока он в статусе pending (мы еще не ответили)
+        if trade['receiver_id'] == uid and trade['status'] == 'pending':
+            c.execute('UPDATE trades SET status="declined", updated_at=? WHERE id=?', (time.time(), trade_id))
+            return {'status': 'ok'}
+
+        # Если мы получатель и статус waiting_confirm, выдается ошибка
+        raise HTTPException(400, 'Вы не можете отменить этот обмен на данном этапе')
 
 @app.get('/api/trades/active')
 def get_active_trades(authorization: str | None = Header(default=None)):

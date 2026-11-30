@@ -883,7 +883,6 @@
           
           <div id="trades-list-container"><p class="muted" style="text-align:center;">Загрузка...</p></div>
         `;
-        
         await loadTradesList();
       }
       
@@ -997,6 +996,90 @@
           </div>
         `;
       }
+
+      else if (currentTradeState === 'cancel_pending' && activeTradeToConfirm) {
+        view.innerHTML = `
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+            <button onclick="tradesView()" style="background: #1e1a26; border: 1px solid #3a304a; padding: 8px 12px; border-radius: 8px; font-size: 14px;">← Назад</button>
+            <h2 style="margin:0;">Ожидание ответа</h2>
+          </div>
+          
+          <div style="background: #1e1a26; padding: 16px; border-radius: 16px; border: 1px solid #3a304a; margin-bottom: 20px;">
+            <div style="font-size: 14px; color: #8a8299; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+              Обмен с: <span style="color: #b775ff; font-weight: 700; font-size: 15px; letter-spacing: 0.5px;">${activeTradeToConfirm.receiver_username ? '@' + esc(activeTradeToConfirm.receiver_username) : esc(activeTradeToConfirm.receiver_name)}</span>
+            </div>
+            
+            <div class="reward-label" style="font-size: 11px; margin-bottom: 10px; display: block;">ВЫ ОТДАЕТЕ:</div>
+            <div style="display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scroll-behavior: smooth; margin-bottom: 15px;">
+              ${activeTradeToConfirm.sender_cards_info.map(c => `
+                <div style="width: 100px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; background: #16121c;">
+                   <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
+                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+                   </div>
+                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="reward-label" style="font-size: 11px; margin-bottom: 10px; display: block; color: #8a8299;">ВЫ ПОЛУЧАЕТЕ:</div>
+            <div style="display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scroll-behavior: smooth;">
+               <div style="width: 100px; flex-shrink: 0; border-radius: 10px; border: 1px dashed #3a304a; background: #16121c; display: flex; align-items: center; justify-content: center; height: 120px;">
+                  <span style="color: #8a8299; font-size: 12px; text-align: center; padding: 10px;">Ожидается выбор карт</span>
+               </div>
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: 10px; width: 100%;">
+            <button class="wide" style="background: #2a1012; border-color: #9b4c51; color: #ffc2c7; flex: 1; margin: 0;" onclick="declineTrade(${activeTradeToConfirm.id})">Отменить обмен</button>
+          </div>
+        `;
+      }
+
+      else if (currentTradeState === 'cancel_waiting' && activeTradeToConfirm) {
+        view.innerHTML = `
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+            <button onclick="tradesView()" style="background: #1e1a26; border: 1px solid #3a304a; padding: 8px 12px; border-radius: 8px; font-size: 14px;">← Назад</button>
+            <h2 style="margin:0;">Ожидание подтверждения</h2>
+          </div>
+          
+          <div style="background: #1e1a26; padding: 16px; border-radius: 16px; border: 1px solid #3a304a; margin-bottom: 20px;">
+            <div style="font-size: 14px; color: #8a8299; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+              Обмен с: <span style="color: #b775ff; font-weight: 700; font-size: 15px; letter-spacing: 0.5px;">${activeTradeToConfirm.sender_username ? '@' + esc(activeTradeToConfirm.sender_username) : esc(activeTradeToConfirm.sender_name)}</span>
+            </div>
+            
+            <div class="reward-label" style="font-size: 11px; margin-bottom: 10px; display: block;">ВЫ ОТДАЕТЕ:</div>
+            <div style="display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scroll-behavior: smooth; margin-bottom: 15px;">
+              ${activeTradeToConfirm.receiver_cards_info.map(c => `
+                <div style="width: 100px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; background: #16121c;">
+                   <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
+                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+                   </div>
+                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="reward-label" style="font-size: 11px; margin-bottom: 10px; display: block; color: #77cd91;">ВЫ ПОЛУЧАЕТЕ:</div>
+            <div style="display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scroll-behavior: smooth;">
+              ${activeTradeToConfirm.sender_cards_info.map(c => `
+                <div style="width: 100px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; background: #16121c;">
+                   <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
+                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+                   </div>
+                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+            <div style="text-align: center; padding: 15px; background: rgba(183,117,255,0.1); border: 1px solid #b775ff; border-radius: 12px;">
+              <div style="color: #b775ff; font-weight: 700; font-size: 15px;">Ожидайте ответа от отправителя</div>
+              <div style="color: #8a8299; font-size: 13px; margin-top: 4px;">Отменить обмен на этом этапе уже нельзя</div>
+            </div>
+          </div>
+        `;
+      }
     }
 
     async function startCreateTrade() { 
@@ -1092,15 +1175,15 @@
       const trade = data.trades.find(t => t.id === tradeId);
       if (!trade) return;
 
+      // 1. Мы отправитель, ждем ответа (Игрок Б еще не ответил)
       if (trade.is_sender && trade.status === 'pending') {
-        if (confirm('Отменить этот обмен?')) {
-          await api('trades/decline', { trade_id: trade.id });
-          await sync();
-          loadTradesList();
-        }
+        activeTradeToConfirm = trade;
+        currentTradeState = 'cancel_pending';
+        renderTradesScreen();
         return;
       }
 
+      // 2. Нам предлагают обмен (мы получатель). Открываем экран ответа
       if (!trade.is_sender && trade.status === 'pending') {
         activeTradeToAnswer = trade;
         currentTradeId = trade.id;
@@ -1110,6 +1193,7 @@
         return;
       }
 
+      // 3. Мы отправитель, Игрок Б ответил, ждем нашего подтверждения
       if (trade.is_sender && trade.status === 'waiting_confirm') {
         activeTradeToConfirm = trade;
         currentTradeState = 'confirm';
@@ -1117,15 +1201,15 @@
         return;
       }
 
+      // 4. Мы получатель, мы ответили, ждем подтверждения от Игрока А
       if (!trade.is_sender && trade.status === 'waiting_confirm') {
-        if (confirm('Отменить свой ответ? (Обмен не состоится)')) {
-          await api('trades/decline', { trade_id: trade.id });
-          await sync();
-          loadTradesList();
-        }
+        activeTradeToConfirm = trade;
+        currentTradeState = 'cancel_waiting';
+        renderTradesScreen();
         return;
       }
 
+      // 5. История
       if (trade.status === 'accepted' || trade.status === 'declined') {
         alert(`Статус: ${trade.status === 'accepted' ? 'Обмен состоялся' : 'Обмен отклонен'}`);
       }
