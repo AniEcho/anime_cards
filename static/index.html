@@ -1134,8 +1134,8 @@
 
           const renderMiniCards = (cards, limit = 3) => {
             if (!cards.length) return '<span class="muted" style="font-size:12px;">Ожидается выбор</span>';
-            let html = cards.slice(0, limit).map(c => `<div style="width: 40px; height: 50px; border-radius: 4px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; flex-shrink: 0;"><img src="${esc(c.image)}" style="width:100%; height:100%; object-fit:cover;"></div>`).join('');
-            if (cards.length > limit) html += `<div style="width: 40px; height: 50px; border-radius: 4px; background: #2a2533; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: #fff; flex-shrink: 0; border: 1px solid #3a304a;">+${cards.length - limit}</div>`;
+            let html = cards.slice(0, limit).map(c => `<div style="width: 35px; height: 45px; border-radius: 4px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; flex-shrink: 0;"><img src="${esc(c.image)}" style="width:100%; height:100%; object-fit:cover;"></div>`).join('');
+            if (cards.length > limit) html += `<div style="width: 35px; height: 45px; border-radius: 4px; background: #2a2533; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; color: #fff; flex-shrink: 0; border: 1px solid #3a304a;">+${cards.length - limit}</div>`;
             return html;
           };
 
@@ -1150,15 +1150,15 @@
                 </div>
               </div>
               
-              <div style="display: flex; gap: 15px; align-items: center; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 10px;">
-                <div style="flex: 1;">
+              <div style="display: flex; gap: 10px; align-items: flex-start; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 10px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 120px;">
                   <div class="reward-label" style="font-size: 9px; margin-bottom: 4px;">${t.is_sender ? 'Вы отдаете' : 'Вам предлагают'}:</div>
-                  <div style="display: flex; gap: 4px; overflow: hidden;">${renderMiniCards(senderCards)}</div>
+                  <div style="display: flex; gap: 4px; flex-wrap: wrap;">${renderMiniCards(senderCards)}</div>
                 </div>
-                <div style="color: #5a5066; font-size: 18px;">⇄</div>
-                <div style="flex: 1;">
+                <div style="color: #5a5066; font-size: 18px; margin-top: 15px;">⇄</div>
+                <div style="flex: 1; min-width: 120px;">
                   <div class="reward-label" style="font-size: 9px; margin-bottom: 4px;">${t.is_sender ? 'Вы получаете' : 'Вы отдаете'}:</div>
-                  <div style="display: flex; gap: 4px; overflow: hidden;">${renderMiniCards(receiverCards)}</div>
+                  <div style="display: flex; gap: 4px; flex-wrap: wrap;">${renderMiniCards(receiverCards)}</div>
                 </div>
               </div>
             </div>
