@@ -856,11 +856,11 @@
       const filtersHtml = `
         <div class="filter-bar" style="margin-bottom: 15px; display: flex; gap: 6px; flex-wrap: wrap;">
           <div class="filter-dropdown-wrap" style="position: relative; flex: 1; min-width: 120px;">
-            <button class="filter-chip" onclick="toggleTradeFilterDropdown('rarity', event)"><span id="label-rarity">Все редкости</span> ▾</button>
+            <button class="filter-chip" onclick="toggleTradeFilterDropdown('rarity', event)"><span id="trade-label-rarity">Все редкости</span> ▾</button>
             <div class="filter-menu" id="trade-menu-rarity" style="position: absolute; top: 100%; left: 0; margin-top: 6px; width: 200px; background: #16121c; border: 1px solid #3a304a; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 9999; padding: 8px; flex-direction: column; display: none;"></div>
           </div>
           <div class="filter-dropdown-wrap" style="position: relative; flex: 1; min-width: 120px;">
-            <button class="filter-chip" onclick="toggleTradeFilterDropdown('anime', event)"><span id="label-anime">Все аниме</span> ▾</button>
+            <button class="filter-chip" onclick="toggleTradeFilterDropdown('anime', event)"><span id="trade-label-anime">Все аниме</span> ▾</button>
             <div class="filter-menu" id="trade-menu-anime" style="position: absolute; top: 100%; left: 0; margin-top: 6px; width: 200px; background: #16121c; border: 1px solid #3a304a; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 9999; padding: 8px; flex-direction: column; display: none;"></div>
           </div>
           <button id="trade-btn-dupes" class="filter-chip ${tradeFilterDupes ? 'active' : ''}" onclick="toggleTradeDupesFilter()" style="flex: auto; width: auto; justify-content: center;">Только повторки</button>
@@ -1027,7 +1027,6 @@
         }
 
         container.innerHTML = list.map(t => {
-          // Определяем статус и цвет
           let statusText = '';
           let statusColor = '#8a8299';
           
@@ -1050,7 +1049,6 @@
           const senderCards = t.sender_cards_info || [];
           const receiverCards = t.receiver_cards_info || [];
 
-          // Показываем первые 3 карты, остальные скрываем за +N
           const renderMiniCards = (cards, limit = 3) => {
             if (!cards.length) return '<span class="muted" style="font-size:12px;">Ожидается выбор</span>';
             let html = cards.slice(0, limit).map(c => `<div style="width: 40px; height: 50px; border-radius: 4px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; flex-shrink: 0;"><img src="${esc(c.image)}" style="width:100%; height:100%; object-fit:cover;"></div>`).join('');
@@ -1088,7 +1086,6 @@
       }
     }
 
-    // Функция для открытия деталей обмена (при клике на карточку в списке)
     async function openTradeDetails(tradeId) {
       const endpoint = tradeTab === 'active' ? 'trades/active' : 'trades/history';
       const data = await api(endpoint);
@@ -1096,7 +1093,6 @@
       if (!trade) return;
 
       if (trade.is_sender && trade.status === 'pending') {
-        // Если это наш обмен и он еще не принят — мы просто можем его отменить
         if (confirm('Отменить этот обмен?')) {
           await api('trades/decline', { trade_id: trade.id });
           await sync();
@@ -1106,7 +1102,6 @@
       }
 
       if (!trade.is_sender && trade.status === 'pending') {
-        // Нам предлагают обмен (мы получатель). Открываем экран ответа
         activeTradeToAnswer = trade;
         currentTradeId = trade.id;
         selectedTradeCards = [];
@@ -1116,7 +1111,6 @@
       }
 
       if (trade.is_sender && trade.status === 'waiting_confirm') {
-        // Нам ответили, и мы должны подтвердить
         activeTradeToConfirm = trade;
         currentTradeState = 'confirm';
         renderTradesScreen();
@@ -1124,7 +1118,6 @@
       }
 
       if (!trade.is_sender && trade.status === 'waiting_confirm') {
-        // Мы ответили, ждем подтверждения. Можем только отменить.
         if (confirm('Отменить свой ответ? (Обмен не состоится)')) {
           await api('trades/decline', { trade_id: trade.id });
           await sync();
@@ -1159,7 +1152,6 @@
       });
     }
 
-    // Переписываем acceptTrade для новой логики (отправка карт на подтверждение)
     async function acceptTrade() {
       const errDiv = $('trade-answer-error');
       errDiv.style.display = 'none';
@@ -1169,6 +1161,235 @@
         try {
           await api('trades/answer', { trade_id: currentTradeId, receiver_cards: selectedTradeCards });
           $('notice').hidden = false; $('notice').textContent = 'Ваш ответ отправлен. Ожидайте подтверждения!'; setTimeout(() => { $('notice').hidden = true; }, 3000);
+          await sync();
+          tradesView();
+        } catch (e) { 
+          errDiv.textContent = e.message; 
+          errDiv.style.display = 'block'; 
+        }
+      });
+    }
+
+    function toggleTradeCard(cardId) {
+      const cardInfo = profile.cards.find(c => c.id === cardId);
+      const locked = (profile.locked_cards && profile.locked_cards[cardId]) ? profile.locked_cards[cardId] : 0;
+      const available = cardInfo.count - locked;
+      const countSelected = selectedTradeCards.filter(id => id === cardId).length;
+      
+      if (countSelected >= available) {
+        selectedTradeCards = selectedTradeCards.filter(id => id !== cardId);
+      } else {
+        selectedTradeCards.push(cardId);
+      }
+      $('trade-selected-count').textContent = `Выбрано: ${selectedTradeCards.length} / 30`;
+      renderTradeInventory('trade-inventory-grid', true);
+    }
+
+    function selectAnswerCard(cardId) {
+      const cardInfo = profile.cards.find(c => c.id === cardId);
+      if (!cardInfo) return;
+      const countSelected = selectedTradeCards.filter(id => id === cardId).length;
+      if (countSelected >= cardInfo.count) {
+        selectedTradeCards = selectedTradeCards.filter(id => id !== cardId);
+      } else {
+        selectedTradeCards.push(cardId);
+      }
+      renderTradeInventory('trade-my-inventory-grid', false);
+    }
+
+    function renderTradeInventory(containerId, isCreating) {
+      const container = $(containerId);
+      if (!container) return;
+      
+      let cards = profile.cards.filter(c => c.count > 0);
+      
+      if (tradeFilterAnime) cards = cards.filter(c => c.anime === tradeFilterAnime);
+      if (tradeFilterRarity) cards = cards.filter(c => c.rarity === tradeFilterRarity);
+      if (tradeFilterDupes) cards = cards.filter(c => c.count > 1);
+      
+      cards = cards.map(c => {
+        const locked = (profile.locked_cards && profile.locked_cards[c.id]) ? profile.locked_cards[c.id] : 0;
+        return { ...c, locked: locked, available: c.count - locked };
+      });
+
+      if (isCreating) cards = cards.filter(c => c.available > 0);
+
+      const rarityWeight = { 'Мифическая': 6, 'Легендарная': 5, 'Эпическая': 4, 'Редкая': 3, 'Необычная': 2, 'Обычная': 1 };
+      cards.sort((a, b) => (rarityWeight[b.rarity] || 0) - (rarityWeight[a.rarity] || 0));
+      
+      if (cards.length === 0) { 
+        container.innerHTML = '<p class="muted" style="font-size:14px; grid-column: 1/-1; text-align:center; padding: 20px;">По выбранным фильтрам карт не найдено.</p>'; 
+        return; 
+      }
+
+      const totalPages = Math.ceil(cards.length / TRADE_CARDS_PER_PAGE);
+      if (tradeCurrentPage > totalPages) tradeCurrentPage = totalPages;
+      if (tradeCurrentPage < 1) tradeCurrentPage = 1;
+
+      const startIdx = (tradeCurrentPage - 1) * TRADE_CARDS_PER_PAGE;
+      const pageCards = cards.slice(startIdx, startIdx + TRADE_CARDS_PER_PAGE);
+      
+      let gridHtml = pageCards.map(c => {
+        const selectedCount = selectedTradeCards.filter(id => id === c.id).length;
+        const isSelected = selectedCount > 0;
+        const borderColor = colors[c.rarity] || '#aaa';
+        
+        const isLocked = c.locked > 0;
+        const lockedBadge = isLocked ? `<div style="position: absolute; top: 6px; left: 6px; background: rgba(10,12,16,0.8); border: 2px solid #ff4444; color: #ff4444; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 900; z-index: 3; text-transform: uppercase;">В обмене</div>` : '';
+        
+        let clickAction = '';
+        if (isCreating && c.available === 0) {
+          clickAction = `onclick="alert('Эта карта уже участвует в другом обмене')"`;
+        } else {
+          clickAction = isCreating ? `onclick="toggleTradeCard(${c.id})"` : `onclick="selectAnswerCard(${c.id})"`;
+        }
+
+        return `
+          <div ${clickAction} style="border-radius: 10px; overflow: hidden; border: 2px solid ${isSelected ? '#b775ff' : borderColor}; background: #16121c; cursor: pointer; position: relative; transition: 0.2s; box-shadow: ${isSelected ? '0 0 15px rgba(183,117,255,0.4)' : 'none'};">
+            ${lockedBadge}
+            ${isSelected ? `<div style="position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">${selectedCount}</div>` : ''}
+            <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
+              ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; padding: 6px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+            </div>
+            <div style="padding: 8px 6px; text-align: center; background: #16121c;">
+              <div style="font-size: 12px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
+              <div style="font-size: 10px; color: ${borderColor}; font-weight: bold; margin-top: 2px;">${c.rarity}</div>
+              <div style="font-size: 11px; color: #8a8299; margin-top: 2px;">Осталось: ${c.available - selectedCount}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      let paginationHtml = '';
+      if (totalPages > 1) {
+        const prevBtn = tradeCurrentPage > 1 
+          ? `<button onclick="changeTradePage(${tradeCurrentPage - 1}, '${containerId}', ${isCreating})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; min-width: 90px;">← Назад</button>`
+          : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; min-width: 90px;">← Назад</button>`;
+
+        const nextBtn = tradeCurrentPage < totalPages 
+          ? `<button onclick="changeTradePage(${tradeCurrentPage + 1}, '${containerId}', ${isCreating})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; min-width: 90px;">Далее →</button>`
+          : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; min-width: 90px;">Далее →</button>`;
+
+        paginationHtml = `
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; grid-column: 1/-1; width: 100%;">
+            ${prevBtn}
+            <span style="color: #e0dce8; font-size: 14px; font-weight: 800;">${tradeCurrentPage} из ${totalPages}</span>
+            ${nextBtn}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; grid-column: 1/-1;">
+          ${gridHtml}
+        </div>
+        ${paginationHtml}
+      `;
+    }
+
+    function changeTradePage(page, containerId, isCreating) {
+      tradeCurrentPage = page;
+      renderTradeInventory(containerId, isCreating);
+      const container = $(containerId);
+      if (container) {
+        const y = container.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function renderTradeFilterMenus() {
+      const rarityMenu = $('trade-menu-rarity');
+      if (rarityMenu) {
+        const rarityOrder = ['Мифическая', 'Легендарная', 'Эпическая', 'Редкая', 'Необычная', 'Обычная'];
+        const availableRarities = rarityOrder.filter(r => profile.cards.some(c => c.rarity === r && c.count > 0));
+        let html = `<div class="filter-option ${!tradeFilterRarity ? 'active' : ''}" onclick="setTradeFilter('rarity', '')">Все редкости</div>`;
+        availableRarities.forEach(r => { html += `<div class="filter-option ${tradeFilterRarity === r ? 'active' : ''}" onclick="setTradeFilter('rarity', '${esc(r)}')">${esc(r)}</div>`; });
+        rarityMenu.innerHTML = html;
+      }
+      
+      const animeMenu = $('trade-menu-anime');
+      if (animeMenu) {
+        const availableAnimes = [...new Set(profile.cards.filter(c => c.count > 0).map(c => c.anime))].sort((a, b) => a.localeCompare(b, 'ru'));
+        let html = `<div class="filter-option ${!tradeFilterAnime ? 'active' : ''}" onclick="setTradeFilter('anime', '')">Все аниме</div>`;
+        availableAnimes.forEach(a => { html += `<div class="filter-option ${tradeFilterAnime === a ? 'active' : ''}" onclick="setTradeFilter('anime', '${esc(a)}')">${esc(a)}</div>`; });
+        animeMenu.innerHTML = html;
+      }
+    }
+
+    function toggleTradeFilterDropdown(type, event) {
+      if (event) event.stopPropagation(); 
+      const menu = $(type === 'rarity' ? 'trade-menu-rarity' : 'trade-menu-anime');
+      const other = $(type === 'rarity' ? 'trade-menu-anime' : 'trade-menu-rarity');
+      
+      if (other) other.classList.remove('active');
+      if (menu) {
+        const isOpening = !menu.classList.contains('active');
+        menu.classList.toggle('active');
+        if (isOpening) menu.style.display = 'flex'; 
+        else menu.style.display = 'none';
+      }
+    }
+
+    function setTradeFilter(type, value) {
+      if (type === 'rarity') tradeFilterRarity = value;
+      if (type === 'anime') tradeFilterAnime = value;
+      
+      document.querySelectorAll('.filter-menu').forEach(m => {
+        m.classList.remove('active');
+        m.style.display = 'none';
+      });
+      
+      if ($('trade-label-rarity')) $('trade-label-rarity').textContent = tradeFilterRarity || 'Все редкости';
+      if ($('trade-label-anime')) $('trade-label-anime').textContent = tradeFilterAnime || 'Все аниме';
+      if ($('trade-btn-reset-filters')) $('trade-btn-reset-filters').style.display = (tradeFilterAnime || tradeFilterRarity || tradeFilterDupes) ? 'flex' : 'none';
+      
+      tradeCurrentPage = 1;
+      renderTradeInventory(currentTradeState === 'create' ? 'trade-inventory-grid' : 'trade-my-inventory-grid', currentTradeState === 'create');
+    }
+
+    function toggleTradeDupesFilter() {
+      tradeFilterDupes = !tradeFilterDupes;
+      if ($('trade-btn-dupes')) $('trade-btn-dupes').classList.toggle('active', tradeFilterDupes);
+      if ($('trade-btn-reset-filters')) $('trade-btn-reset-filters').style.display = (tradeFilterAnime || tradeFilterRarity || tradeFilterDupes) ? 'flex' : 'none';
+      
+      tradeCurrentPage = 1;
+      renderTradeInventory(currentTradeState === 'create' ? 'trade-inventory-grid' : 'trade-my-inventory-grid', currentTradeState === 'create');
+    }
+
+    function resetTradeFilters() {
+      tradeFilterAnime = '';
+      tradeFilterRarity = '';
+      tradeFilterDupes = false;
+      
+      document.querySelectorAll('.filter-menu').forEach(m => {
+        m.classList.remove('active');
+        m.style.display = 'none';
+      });
+      
+      if ($('trade-label-rarity')) $('trade-label-rarity').textContent = 'Все редкости';
+      if ($('trade-label-anime')) $('trade-label-anime').textContent = 'Все аниме';
+      if ($('trade-btn-dupes')) $('trade-btn-dupes').classList.remove('active');
+      if ($('trade-btn-reset-filters')) $('trade-btn-reset-filters').style.display = 'none';
+      
+      tradeCurrentPage = 1;
+      renderTradeInventory(currentTradeState === 'create' ? 'trade-inventory-grid' : 'trade-my-inventory-grid', currentTradeState === 'create');
+    }
+
+    async function submitTrade() {
+      const target = $('trade-target-name').value.trim();
+      const errDiv = $('trade-error-msg');
+      errDiv.style.display = 'none';
+      if (!target) { errDiv.textContent = 'Введите юзернейм получателя!'; errDiv.style.display = 'block'; return; }
+      if (selectedTradeCards.length === 0) { errDiv.textContent = 'Выберите хотя бы одну карту!'; errDiv.style.display = 'block'; return; }
+      if (selectedTradeCards.length > 30) { errDiv.textContent = 'Максимум 30 карт за один обмен!'; errDiv.style.display = 'block'; return; }
+
+      const selectedNames = selectedTradeCards.map(id => { const card = profile.cards.find(c => Number(c.id) === Number(id)); return card ? card.name : 'Карта'; });
+      const cardsText = selectedNames.join(', ');
+
+      showConfirm(`Вы действительно хотите отправить обмен пользователю <b>@${esc(target)}</b>?<br><br>Вы отдаете: <span style="color:#b775ff">${selectedTradeCards.length} шт.</span><br><span style="font-size: 12px; color:#8a8299;">${cardsText}</span>`, async () => {
+        try {
+          await api('trades/create', { receiver_username: target, sender_cards: selectedTradeCards });
+          $('notice').hidden = false; $('notice').textContent = 'Обмен успешно отправлен!'; setTimeout(() => { $('notice').hidden = true; }, 3000);
           await sync();
           tradesView();
         } catch (e) { 
