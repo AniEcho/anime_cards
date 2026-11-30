@@ -111,25 +111,20 @@
         overflow: hidden;
         border: 2px solid #3a304a;
         box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-        background: #0a0c10;
-        /* Убираем aspect-ratio, чтобы высота подстраивалась под картинку */
-        display: flex;
-        align-items: center;
-        justify-content: center;
     }
     .modal-big-img-container img {
         width: 100%;
-        height: auto; /* Картинка сохраняет свои родные пропорции */
-        max-height: 240px; /* Ограничиваем высоту, чтобы окно не стало гигантским */
-        object-fit: contain; /* Показываем целиком */
+        height: 100%;
+        object-fit: cover;
+        aspect-ratio: 1 / 1.35;
         display: block;
     }
     .modal-big-img-container .no-img {
         width: 100%;
-        aspect-ratio: 1 / 1.2;
+        aspect-ratio: 1 / 1.35;
         display: flex; align-items: center; justify-content: center; 
         text-align: center; padding: 10px; 
-        font-weight: bold; color: #fff; 
+        font-weight: bold; color: #fff; background: #0a0c10;
     }
 
     /* Правая часть: занимает оставшееся место, но не вылезает */
