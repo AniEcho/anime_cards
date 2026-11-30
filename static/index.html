@@ -100,10 +100,8 @@
     .reward-close:active { background: rgba(255,255,255,0.1); }
     .reward-title { font-size: 22px; font-weight: 900; color: #fbbf24; margin: 0 0 16px 0; text-shadow: 0 0 15px rgba(251,191,36,0.4); text-align: center; }
     .reward-body { display: flex; flex-direction: row; align-items: stretch; width: 100%; gap: 16px; }
-
-    /* Фото слева */
     .modal-big-img-container {
-        width: 220px;
+        width: 180px;
         flex-shrink: 0;
         position: relative;
         border-radius: 12px;
@@ -125,18 +123,10 @@
         text-align: center; padding: 10px; 
         font-weight: bold; color: #fff; background: #0a0c10;
     }
-
-    /* Правая часть с информацией */
-    .reward-right { width: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: left; justify-content: space-between; }
-    .reward-points { font-size: 16px; color: #fff; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 12px; width: 100%; font-weight: 700; }
-    .reward-info-block { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-bottom: 14px; }
-    .reward-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #8a8299; margin-bottom: 1px; }
-    .reward-value { font-size: 14px; font-weight: 700; color: #fff; }
-
-    /* Плашка редкости справа */
+    
+    /* Плашка редкости для правой части */
     .rarity-pill {
         display: inline-block;
-        align-self: flex-start;
         border: 2px solid currentColor;
         padding: 4px 14px;
         border-radius: 20px;
@@ -145,7 +135,15 @@
         text-transform: uppercase;
         letter-spacing: 0.5px;
         margin-top: 2px;
+        background: rgba(0,0,0,0.2);
     }
+
+    /* Правая часть с информацией */
+    .reward-right { width: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: left; justify-content: space-between; }
+    .reward-points { font-size: 16px; color: #fff; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 12px; width: 100%; font-weight: 700; }
+    .reward-info-block { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-bottom: 14px; }
+    .reward-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #8a8299; margin-bottom: 1px; }
+    .reward-value { font-size: 14px; font-weight: 700; color: #fff; }
     .puzzle-wrapper { position: relative; width: 100%; max-width: 100%; display: flex; flex-direction: column; align-items: center; padding: 0 10px; box-sizing: border-box; margin-top: 10px; margin-bottom: 60px; }
     .puzzle-area { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; background: rgba(0, 0, 0, 0.4); border: 1px dashed rgba(183, 117, 255, 0.5); border-radius: 12px; overflow: hidden; touch-action: none; z-index: 1; box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9); }
     .puzzle-grid { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; display: flex; flex-wrap: wrap; align-content: flex-start; }
@@ -242,14 +240,22 @@
         
         <!-- ПРАВАЯ ЧАСТЬ: ИНФОРМАЦИЯ -->
         <div class="reward-right">
-          <div class="reward-points" id="reward-subtitle"></div>
-          <div class="reward-info-block">
+          <div class="reward-points" id="reward-subtitle" style="border: none; padding-bottom: 0; margin-bottom: 5px;"></div>
+          <div class="reward-info-block" style="gap: 8px; margin-bottom: 10px;">
             <div><div class="reward-label">ПЕРСОНАЖ</div><div class="reward-value" id="reward-name"></div></div>
             <div><div class="reward-label">АНИМЕ</div><div class="reward-value" id="reward-anime" style="color: #b775ff;"></div></div>
-            <div><div class="reward-label">РЕДКОСТЬ</div><div id="reward-rarity" class="rarity-pill"></div></div>
-            <div><div class="reward-label">КОЛ-ВО</div><div class="reward-value" id="reward-count"></div></div>
+            <div style="display: flex; gap: 20px;">
+              <div style="flex: 1;">
+                <div class="reward-label">РЕДКОСТЬ</div>
+                <div id="reward-rarity" class="rarity-pill"></div>
+              </div>
+              <div style="flex: 1;">
+                <div class="reward-label">КОЛ-ВО</div>
+                <div class="reward-value" id="reward-count"></div>
+              </div>
+            </div>
           </div>
-          <button onclick="closeReward()" class="primary wide" style="margin: 0; padding: 12px; font-size: 15px; border-radius: 12px;">Забрать</button>
+          <button onclick="closeReward()" class="primary wide" style="margin-top: 10px; padding: 12px; font-size: 15px; border-radius: 12px;">Забрать</button>
         </div>
       </div>
     </div>
@@ -278,12 +284,20 @@
         
         <!-- ПРАВАЯ ЧАСТЬ: ИНФОРМАЦИЯ -->
         <div class="reward-right">
-          <div class="reward-points" id="info-card-points"></div>
-          <div class="reward-info-block">
+          <div class="reward-points" id="info-card-points" style="border: none; padding-bottom: 0; margin-bottom: 5px;"></div>
+          <div class="reward-info-block" style="gap: 8px; margin-bottom: 10px;">
             <div><div class="reward-label">ПЕРСОНАЖ</div><div class="reward-value" id="info-card-name"></div></div>
             <div><div class="reward-label">АНИМЕ</div><div class="reward-value" id="info-card-anime" style="color: #b775ff;"></div></div>
-            <div><div class="reward-label">РЕДКОСТЬ</div><div id="info-card-rarity" class="rarity-pill"></div></div>
-            <div><div class="reward-label">КОЛ-ВО</div><div class="reward-value" id="info-card-count"></div></div>
+            <div style="display: flex; gap: 20px;">
+              <div style="flex: 1;">
+                <div class="reward-label">РЕДКОСТЬ</div>
+                <div id="info-card-rarity" class="rarity-pill"></div>
+              </div>
+              <div style="flex: 1;">
+                <div class="reward-label">КОЛ-ВО</div>
+                <div class="reward-value" id="info-card-count"></div>
+              </div>
+            </div>
           </div>
           <button onclick="closeCardInfo()" class="primary wide" style="margin: 0; padding: 12px; font-size: 15px; border-radius: 12px;">Закрыть</button>
         </div>
@@ -1413,22 +1427,26 @@
       const ownedCard = profile.cards.find(item => Number(item.id) === Number(c.id));
       const count = ownedCard ? ownedCard.count : 1;
       const rarityColor = colors[c.rarity] || '#aaa';
+      
       c.count = count;
       
+      // Просто фото, без плашек
       const imgHtml = c.image 
         ? `<img src="${esc(c.image)}" alt="${esc(c.name)}">` 
         : `<div class="no-img">${esc(c.name)}</div>`;
         
-      // Фото без плашки
       $('reward-card-img-container').innerHTML = imgHtml;
+      
+      // Красим рамку в цвет редкости
       $('reward-card-img-container').style.borderColor = rarityColor;
-      $('reward-card-img-container').style.boxShadow = `0 0 20px ${rarityColor}66`;
+      $('reward-card-img-container').style.boxShadow = `0 0 15px ${rarityColor}66`;
 
-      // Информация справа + плашка редкости
       $('reward-subtitle').innerHTML = `<span style="color:#b775ff; font-weight:bold;">+${c.points}</span> рейтинга`;
       $('reward-name').textContent = c.name;
       $('reward-anime').textContent = c.anime;
-      $('reward-rarity').textContent = c.rarity;
+      
+      // Вставляем редкость в овал СПРАВА
+      $('reward-rarity').textContent = c.rarity; 
       $('reward-rarity').style.color = rarityColor;
       $('reward-count').textContent = `${count} шт.`; 
       $('reward-modal').classList.add('active');
@@ -1440,19 +1458,22 @@
 
       const rarityColor = colors[c.rarity] || '#aaa';
 
+      // Просто фото, без плашек
       const imgHtml = c.image 
         ? `<img src="${esc(c.image)}" alt="${esc(c.name)}">` 
         : `<div class="no-img">${esc(c.name)}</div>`;
         
-      // Фото без плашки
       $('info-card-img-container').innerHTML = imgHtml;
+      
+      // Красим рамку в цвет редкости
       $('info-card-img-container').style.borderColor = rarityColor;
-      $('info-card-img-container').style.boxShadow = `0 0 20px ${rarityColor}66`;
+      $('info-card-img-container').style.boxShadow = `0 0 15px ${rarityColor}66`;
 
-      // Информация справа + плашка редкости
       $('info-card-points').innerHTML = `<span style="color:#b775ff; font-weight:bold;">${c.points}</span> рейтинга`;
       $('info-card-name').textContent = c.name;
       $('info-card-anime').textContent = c.anime;
+      
+      // Вставляем редкость в овал СПРАВА
       $('info-card-rarity').textContent = c.rarity;
       $('info-card-rarity').style.color = rarityColor;
       $('info-card-count').textContent = `${c.count} шт.`;
