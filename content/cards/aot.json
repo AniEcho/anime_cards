@@ -150,7 +150,7 @@
     "anime_title": "Атака титанов",
     "name": "Оруо Бозард",
     "rarity": "Необычная",
-    "image": "/static/images/aot_ouro.jpg",
+    "image": "/static/images/aot_ouro.png",
     "description": "-"
   },
   {
@@ -178,7 +178,7 @@
     "anime_title": "Атака титанов",
     "name": "Митаби Ярнах",
     "rarity": "Необычная",
-    "image": "/static/images/aot_mitabi.jpg",
+    "image": "/static/images/aot_mitabi.png",
     "description": "-"
   },
   {
@@ -192,7 +192,7 @@
     "anime_title": "Атака титанов",
     "name": "Мина Каролина",
     "rarity": "Обычная",
-    "image": "/static/images/aot_mina.jpg",
+    "image": "/static/images/aot_mina.png",
     "description": "-"
   },
   {
