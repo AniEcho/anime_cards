@@ -95,7 +95,7 @@
     .fab-cards { font-size: 11px; font-weight: 700; color: #b775ff; background: rgba(183, 117, 255, 0.2); padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(183,117,255,0.4);}
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 12, 16, 0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 12px; }
     .modal-overlay.active { display: flex; }
-    .reward-content { background: #1a1225; border: 1px solid rgba(183, 117, 255, 0.3); border-radius: 20px; width: 100%; max-width: 480px; padding: 24px 20px; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+    .reward-content { background: #1a1225; border: 1px solid rgba(183, 117, 255, 0.3); border-radius: 20px; width: 100%; max-width: 520px; padding: 24px 20px; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
     .reward-close { position: absolute; top: 14px; right: 14px; background: transparent; border: none; color: #8a8299; font-size: 22px; cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
     .reward-close:active { background: rgba(255,255,255,0.1); }
     .reward-title { font-size: 22px; font-weight: 900; color: #fbbf24; margin: 0 0 16px 0; text-shadow: 0 0 15px rgba(251,191,36,0.4); text-align: center; }
@@ -115,7 +115,7 @@
     .reward-value { font-size: 12px; font-weight: 700; color: #fff; }
     /* Новые стили для модалок (фото + плашка) */
     .modal-big-img-container {
-        width: 160px;
+        width: 190px; /* Было 160px */
         flex-shrink: 0;
         position: relative;
         border-radius: 12px;
@@ -139,19 +139,19 @@
     }
     .modal-rarity-badge {
         position: absolute;
-        bottom: 8px;
+        bottom: 10px;
         left: 50%;
         transform: translateX(-50%);
-        background: rgba(10, 12, 16, 0.85);
-        backdrop-filter: blur(4px);
-        border: 1px solid currentColor;
-        padding: 4px 10px;
-        border-radius: 6px;
-        font-size: 10px;
+        background: rgba(10, 12, 16, 0.9);
+        backdrop-filter: blur(6px);
+        border: 2px solid currentColor; /* Было 1px */
+        padding: 6px 14px;              /* Было 4px 10px */
+        border-radius: 8px;             /* Было 6px */
+        font-size: 13px;                /* Было 10px */
         font-weight: 900;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.8);
         white-space: nowrap;
         z-index: 10;
     }
