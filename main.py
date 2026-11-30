@@ -103,9 +103,15 @@ def initialize():
                 sender_cards TEXT NOT NULL,
                 receiver_cards TEXT DEFAULT '',
                 status TEXT NOT NULL DEFAULT 'pending',
-                created_at REAL NOT NULL
+                created_at REAL NOT NULL,
+                updated_at REAL
             )
         ''')
+        # Миграция для старых баз (добавляем колонки, если их нет)
+        try: c.execute('ALTER TABLE trades ADD COLUMN receiver_cards TEXT DEFAULT ""')
+        except sqlite3.OperationalError: pass
+        try: c.execute('ALTER TABLE trades ADD COLUMN updated_at REAL')
+        except sqlite3.OperationalError: pass
         # ---------------------------
 
         # Читаем все JSON-файлы из папки content/cards/
@@ -499,6 +505,10 @@ class TradeAnswer(BaseModel):
 def create_trade(body: TradeCreate, authorization: str | None = Header(default=None)):
     if not body.sender_cards:
         raise HTTPException(400, 'Выберите хотя бы одну карту')
+    
+    # ЛИМИТ НА КОЛИЧЕСТВО КАРТ В ОДНОМ ОБМЕНЕ
+    if len(body.sender_cards) > 30:
+        raise HTTPException(400, 'Максимум 30 карт за один обмен')
         
     with db() as c:
         uid = player(c, authorization)
@@ -507,14 +517,19 @@ def create_trade(body: TradeCreate, authorization: str | None = Header(default=N
         receiver = c.execute('SELECT id, name FROM users WHERE LOWER(username) = LOWER(?)', (search_term,)).fetchone()
         
         if not receiver:
-            raise HTTPException(404, f'Игрок с юзернеймом @{search_term} не найден. Убедитесь, что он заходил в игру.')
+            raise HTTPException(404, f'Игрок с юзернеймом @{search_term} не найден.')
         if receiver['id'] == uid:
             raise HTTPException(400, 'Нельзя обмениваться с самим собой')
             
+        # Проверка на активные обмены (нельзя отправить карту, которая уже в обмене)
+        active_trades = c.execute('SELECT sender_cards FROM trades WHERE sender_id=? AND status IN ("pending", "waiting_confirm")', (uid,)).fetchall()
+        locked = []
+        for t in active_trades:
+            if t['sender_cards']:
+                locked.extend([int(x) for x in t['sender_cards'].split(',') if x])
         for card_id in body.sender_cards:
-            inv = c.execute('SELECT count FROM inventory WHERE user_id=? AND card_id=?', (uid, card_id)).fetchone()
-            if not inv or inv['count'] < 1:
-                raise HTTPException(400, 'У вас нет одной из выбранных карт')
+            if locked.count(card_id) >= c.execute('SELECT count FROM inventory WHERE user_id=? AND card_id=?', (uid, card_id)).fetchone()['count']:
+                raise HTTPException(400, 'Одна из выбранных карт уже участвует в другом обмене')
                 
         cards_str = ','.join(map(str, body.sender_cards))
         c.execute('''
@@ -562,27 +577,22 @@ def answer_trade(body: TradeAnswer, authorization: str | None = Header(default=N
         if not trade:
             raise HTTPException(404, 'Обмен не найден или уже обработан')
             
+        # Проверка карт у Игрока Б
         for card_id in body.receiver_cards:
             inv = c.execute('SELECT count FROM inventory WHERE user_id=? AND card_id=?', (uid, card_id)).fetchone()
             if not inv or inv['count'] < 1:
                 raise HTTPException(400, 'У вас нет одной из выбранных карт')
                 
+        # Проверка, что карты Игрока А всё еще у него (вдруг он их потратил)
         sender_card_ids = trade['sender_cards'].split(',')
         for cid in sender_card_ids:
             sender_inv = c.execute('SELECT count FROM inventory WHERE user_id=? AND card_id=?', (trade['sender_id'], cid)).fetchone()
             if not sender_inv or sender_inv['count'] < 1:
                 raise HTTPException(400, 'У отправителя больше нет одной из этих карт')
                 
-        for cid in sender_card_ids:
-            c.execute('UPDATE inventory SET count = count - 1 WHERE user_id=? AND card_id=?', (trade['sender_id'], cid))
-            c.execute('INSERT INTO inventory (user_id, card_id, count) VALUES (?, ?, 1) ON CONFLICT(user_id, card_id) DO UPDATE SET count = count + 1', (uid, cid))
-            
-        for cid in body.receiver_cards:
-            c.execute('UPDATE inventory SET count = count - 1 WHERE user_id=? AND card_id=?', (uid, cid))
-            c.execute('INSERT INTO inventory (user_id, card_id, count) VALUES (?, ?, 1) ON CONFLICT(user_id, card_id) DO UPDATE SET count = count + 1', (trade['sender_id'], cid))
-            
+        # Сохраняем карты Игрока Б и переводим в статус ожидания
         receiver_cards_str = ','.join(map(str, body.receiver_cards))
-        c.execute('UPDATE trades SET status="accepted", receiver_cards=? WHERE id=?', (receiver_cards_str, body.trade_id))
+        c.execute('UPDATE trades SET status="waiting_confirm", receiver_cards=?, updated_at=? WHERE id=?', (receiver_cards_str, time.time(), body.trade_id))
         
         return {'status': 'ok'}
 
@@ -705,6 +715,124 @@ def apply_promo(body: PromoRequest, authorization: str | None = Header(default=N
             'message': 'Промокод успешно активирован!', 
             'cards': cards_to_give
         }
+
+# ==========================================
+# НОВЫЕ ЭНДПОИНТЫ ДЛЯ ОБМЕНОВ (2.0)
+# ==========================================
+
+@app.post('/api/trades/confirm')
+def confirm_trade(body: dict, authorization: str | None = Header(default=None)):
+    """Игрок А подтверждает обмен. Тут карты наконец передаются."""
+    trade_id = body.get('trade_id')
+    with db() as c:
+        uid = player(c, authorization)
+        trade = c.execute('SELECT * FROM trades WHERE id=? AND sender_id=? AND status="waiting_confirm"', (trade_id, uid)).fetchone()
+        if not trade:
+            raise HTTPException(404, 'Обмен не найден или уже обработан')
+            
+        sender_card_ids = trade['sender_cards'].split(',')
+        receiver_card_ids = trade['receiver_cards'].split(',')
+        
+        # Передаем карты от А к Б
+        for cid in sender_card_ids:
+            c.execute('UPDATE inventory SET count = count - 1 WHERE user_id=? AND card_id=?', (trade['sender_id'], cid))
+            c.execute('INSERT INTO inventory (user_id, card_id, count) VALUES (?, ?, 1) ON CONFLICT(user_id, card_id) DO UPDATE SET count = count + 1', (trade['receiver_id'], cid))
+            
+        # Передаем карты от Б к А
+        for cid in receiver_card_ids:
+            c.execute('UPDATE inventory SET count = count - 1 WHERE user_id=? AND card_id=?', (trade['receiver_id'], cid))
+            c.execute('INSERT INTO inventory (user_id, card_id, count) VALUES (?, ?, 1) ON CONFLICT(user_id, card_id) DO UPDATE SET count = count + 1', (trade['sender_id'], cid))
+            
+        c.execute('UPDATE trades SET status="accepted", updated_at=? WHERE id=?', (time.time(), trade_id))
+        return {'status': 'ok'}
+
+@app.post('/api/trades/decline')
+def decline_trade(body: dict, authorization: str | None = Header(default=None)):
+    """Отмена обмена на любом этапе (pending или waiting_confirm)."""
+    trade_id = body.get('trade_id')
+    with db() as c:
+        uid = player(c, authorization)
+        trade = c.execute('SELECT * FROM trades WHERE id=? AND (sender_id=? OR receiver_id=?) AND status IN ("pending", "waiting_confirm")', (trade_id, uid, uid)).fetchone()
+        if trade:
+            c.execute('UPDATE trades SET status="declined", updated_at=? WHERE id=?', (time.time(), trade_id))
+        return {'status': 'ok'}
+
+@app.get('/api/trades/active')
+def get_active_trades(authorization: str | None = Header(default=None)):
+    """Возвращает список активных обменов (входящие и исходящие)."""
+    with db() as c:
+        uid = player(c, authorization)
+        
+        # Ищем обмены, где мы участник и статус pending или waiting_confirm
+        rows = c.execute('''
+            SELECT t.*, 
+                   u1.name as sender_name, u1.username as sender_username,
+                   u2.name as receiver_name, u2.username as receiver_username
+            FROM trades t
+            JOIN users u1 ON t.sender_id = u1.id
+            JOIN users u2 ON t.receiver_id = u2.id
+            WHERE (t.sender_id = ? OR t.receiver_id = ?) AND t.status IN ("pending", "waiting_confirm")
+            ORDER BY t.updated_at DESC, t.created_at DESC
+        ''', (uid, uid)).fetchall()
+        
+        result = []
+        for r in rows:
+            d = dict(r)
+            d['is_sender'] = (d['sender_id'] == uid)
+            
+            # Собираем инфу о картах
+            d['sender_cards_info'] = []
+            if d['sender_cards']:
+                for cid in d['sender_cards'].split(','):
+                    card = c.execute('SELECT * FROM cards WHERE id=?', (int(cid),)).fetchone()
+                    if card: d['sender_cards_info'].append(card_dict(card))
+                    
+            d['receiver_cards_info'] = []
+            if d['receiver_cards']:
+                for cid in d['receiver_cards'].split(','):
+                    card = c.execute('SELECT * FROM cards WHERE id=?', (int(cid),)).fetchone()
+                    if card: d['receiver_cards_info'].append(card_dict(card))
+                    
+            result.append(d)
+            
+        return {'trades': result}
+
+@app.get('/api/trades/history')
+def get_trade_history(authorization: str | None = Header(default=None)):
+    """Возвращает завершенные и отклоненные обмены."""
+    with db() as c:
+        uid = player(c, authorization)
+        rows = c.execute('''
+            SELECT t.*, 
+                   u1.name as sender_name, u1.username as sender_username,
+                   u2.name as receiver_name, u2.username as receiver_username
+            FROM trades t
+            JOIN users u1 ON t.sender_id = u1.id
+            JOIN users u2 ON t.receiver_id = u2.id
+            WHERE (t.sender_id = ? OR t.receiver_id = ?) AND t.status IN ("accepted", "declined")
+            ORDER BY t.updated_at DESC, t.created_at DESC
+            LIMIT 30
+        ''', (uid, uid)).fetchall()
+        
+        result = []
+        for r in rows:
+            d = dict(r)
+            d['is_sender'] = (d['sender_id'] == uid)
+            
+            d['sender_cards_info'] = []
+            if d['sender_cards']:
+                for cid in d['sender_cards'].split(','):
+                    card = c.execute('SELECT * FROM cards WHERE id=?', (int(cid),)).fetchone()
+                    if card: d['sender_cards_info'].append(card_dict(card))
+                    
+            d['receiver_cards_info'] = []
+            if d['receiver_cards']:
+                for cid in d['receiver_cards'].split(','):
+                    card = c.execute('SELECT * FROM cards WHERE id=?', (int(cid),)).fetchone()
+                    if card: d['receiver_cards_info'].append(card_dict(card))
+                    
+            result.append(d)
+        return {'trades': result}
 
 if __name__ == "__main__":
     import uvicorn
