@@ -680,18 +680,18 @@
           html += `<div class="grid" style="grid-template-columns: repeat(2, 1fr);">${pageCards.map(card).join('')}</div>`;
           
           if (totalPages > 1) {
-            // Кнопка "Назад" (неактивна, если мы на 1-й странице)
+            // Кнопка "Назад"
             const prevBtn = currentPage > 1 
-              ? `<button onclick="changePage(${currentPage - 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2);">← Назад</button>`
-              : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;">← Назад</button>`;
+              ? `<button onclick="changePage(${currentPage - 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2); min-width: 110px;">← Назад</button>`
+              : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; min-width: 110px;">← Назад</button>`;
 
-            // Кнопка "Далее" (неактивна, если мы на последней странице)
+            // Кнопка "Далее"
             const nextBtn = currentPage < totalPages 
-              ? `<button onclick="changePage(${currentPage + 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2);">Далее →</button>`
-              : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;">Далее →</button>`;
+              ? `<button onclick="changePage(${currentPage + 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2); min-width: 110px;">Далее →</button>`
+              : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; min-width: 110px;">Далее →</button>`;
 
-            // Центральный текст
-            const pageText = `<span style="color: #8a8299; font-size: 15px; font-weight: 700; text-align: center; letter-spacing: 0.5px;"><span style="color: #fff; font-size: 16px;">${currentPage}</span> из ${totalPages}</span>`;
+            // Центральный текст (стал больше и ярче)
+            const pageText = `<span style="color: #e0dce8; font-size: 18px; font-weight: 800; text-align: center; letter-spacing: 0.5px;"><span style="color: #b775ff; font-size: 22px;">${currentPage}</span> из ${totalPages}</span>`;
 
             // Собираем всё вместе
             html += `
