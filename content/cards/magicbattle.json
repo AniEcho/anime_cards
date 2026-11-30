@@ -1,0 +1,194 @@
+[
+  {
+    "anime_title": "Магическая битва",
+    "name": "Годжо Сатору",
+    "rarity": "Мифическая",
+    "image": "/static/images/magicbattle_sukuna.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Рёмен Сукуна",
+    "rarity": "Мифическая",
+    "image": "/static/images/magicbattle_gojo.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Итадори Юджи",
+    "rarity": "Легендарная",
+    "image": "/static/images/magicbattle_itadori.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Кендзяку",
+    "rarity": "Легендарная",
+    "image": "/static/images/magicbattle_kenjaku.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Мегуми Фушигуро",
+    "rarity": "Легендарная",
+    "image": "/static/images/magicbattle_megumi.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Нобара Кугисаки",
+    "rarity": "Легендарная",
+    "image": "/static/images/magicbattle_nobara.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Чосо",
+    "rarity": "Легендарная",
+    "image": "/static/images/magicbattle_choso.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Сугуру Гето",
+    "rarity": "Легендарная",
+    "image": "/static/images/magicbattle_geto.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Аой Тодо",
+    "rarity": "Эпическая",
+    "image": "/static/images/magicbattle_todo.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Эсо",
+    "rarity": "Эпическая",
+    "image": "/static/images/magicbattle_eso.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Махито",
+    "rarity": "Эпическая",
+    "image": "/static/images/magicbattle_mahito.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Сёко Иэйри",
+    "rarity": "Эпическая",
+    "image": "/static/images/magicbattle_shoko.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Кенто Нанами",
+    "rarity": "Эпическая",
+    "image": "/static/images/magicbattle_nanami.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Ханами",
+    "rarity": "Эпическая",
+    "image": "/static/images/magicbattle_hanami.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Маки Зенин",
+    "rarity": "Редкая",
+    "image": "/static/images/magicbattle_maki.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Инумаки Тогэ",
+    "rarity": "Редкая",
+    "image": "/static/images/magicbattle_inumaki.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Кечизу",
+    "rarity": "Редкая",
+    "image": "/static/images/magicbattle_kechizu.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Панда",
+    "rarity": "Редкая",
+    "image": "/static/images/magicbattle_panda.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Мехамару",
+    "rarity": "Редкая",
+    "image": "/static/images/magicbattle_mechamaru.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Рико Аманай",
+    "rarity": "Редкая",
+    "image": "/static/images/magicbattle_riko.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Мэй Мэй",
+    "rarity": "Необычная",
+    "image": "/static/images/magicbattle_mei.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Яга Масамичи",
+    "rarity": "Необычная",
+    "image": "/static/images/magicbattle_yaga.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Камо Норитоши",
+    "rarity": "Необычная",
+    "image": "/static/images/magicbattle_kamo.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Утахиме",
+    "rarity": "Необычная",
+    "image": "/static/images/magicbattle_utahime.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Киётака Идзити",
+    "rarity": "Необычная",
+    "image": "/static/images/magicbattle_ijichi.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Май Зенин",
+    "rarity": "Необычная",
+    "image": "/static/images/magicbattle_mai.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Ёсино Джумпей",
+    "rarity": "Обычная",
+    "image": "/static/images/magicbattle_yoshino.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Мива Касуми",
+    "rarity": "Обычная",
+    "image": "/static/images/magicbattle_miwa.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Акари Нитта",
+    "rarity": "Обычная",
+    "image": "/static/images/magicbattle_nitta.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Момо Нисимия",
+    "rarity": "Обычная",
+    "image": "/static/images/magicbattle_momo.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Такеши Игучи",
+    "rarity": "Обычная",
+    "image": "/static/images/magicbattle_iguchi.webp"
+  },
+  {
+    "anime_title": "Магическая битва",
+    "name": "Наги Еёсино",
+    "rarity": "Обычная",
+    "image": "/static/images/magicbattle_nagi.webp"
+  }
+]
