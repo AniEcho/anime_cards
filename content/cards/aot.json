@@ -164,7 +164,7 @@
     "anime_title": "Атака титанов",
     "name": "Петра Рал",
     "rarity": "Необычная",
-    "image": "/static/images/aot_petra.jpg",
+    "image": "/static/images/aot_petra.png",
     "description": "-"
   },
   {
@@ -199,7 +199,7 @@
     "anime_title": "Атака титанов",
     "name": "Ян Дитрих",
     "rarity": "Обычная",
-    "image": "/static/images/aot_ian.jpg",
+    "image": "/static/images/aot_ian.png",
     "description": "-"
   },
   {
