@@ -95,24 +95,57 @@
     .fab-cards { font-size: 11px; font-weight: 700; color: #b775ff; background: rgba(183, 117, 255, 0.2); padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(183,117,255,0.4);}
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 12, 16, 0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 12px; }
     .modal-overlay.active { display: flex; }
-    .reward-content { background: #1a1225; border: 1px solid rgba(183, 117, 255, 0.3); border-radius: 20px; width: 100%; max-width: 480px; padding: 24px 20px; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+    .reward-content { background: #1a1225; border: 1px solid rgba(183, 117, 255, 0.3); border-radius: 20px; width: 100%; max-width: 520px; padding: 24px 20px; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
     .reward-close { position: absolute; top: 14px; right: 14px; background: transparent; border: none; color: #8a8299; font-size: 22px; cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
     .reward-close:active { background: rgba(255,255,255,0.1); }
     .reward-title { font-size: 22px; font-weight: 900; color: #fbbf24; margin: 0 0 16px 0; text-shadow: 0 0 15px rgba(251,191,36,0.4); text-align: center; }
-    .reward-body { display: flex; flex-direction: row; align-items: center; width: 100%; gap: 16px; }
-    .reward-left { width: 140px; flex-shrink: 0; }
-    .reward-left .card { margin: 0; }
-    .reward-left .portrait { aspect-ratio: 1 / 1.2; }
-    .reward-left .info { padding: 8px 6px; min-height: auto; gap: 2px; }
-    .reward-left .name { font-size: 12px; }
-    .reward-left .tag { font-size: 8px; padding: 1px 4px; }
-    .reward-left .points { font-size: 11px; }
-    .reward-left .muted { font-size: 9px !important; }
-    .reward-right { width: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: left; }
-    .reward-points { font-size: 15px; color: #fff; margin-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; width: 100%; font-weight: 700; }
-    .reward-info-block { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-bottom: 14px; }
-    .reward-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #8a8299; margin-bottom: 1px; }
-    .reward-value { font-size: 12px; font-weight: 700; color: #fff; }
+    
+    .reward-body { display: flex; flex-direction: row; align-items: stretch; width: 100%; gap: 16px; }
+    
+    /* Стили для левой части (только фото) */
+    .modal-big-img-container {
+        width: 180px; /* Удобный размер, чтобы влезло на любой экран */
+        flex-shrink: 0;
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 2px solid #3a304a;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+    .modal-big-img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        aspect-ratio: 1 / 1.35;
+        display: block;
+    }
+    .modal-big-img-container .no-img {
+        width: 100%;
+        aspect-ratio: 1 / 1.35;
+        display: flex; align-items: center; justify-content: center; 
+        text-align: center; padding: 10px; 
+        font-weight: bold; color: #fff; background: #0a0c10;
+    }
+
+    /* Стили для правой части */
+    .reward-right { width: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: left; justify-content: space-between; }
+    .reward-points { font-size: 16px; color: #fff; margin-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; width: 100%; font-weight: 700; }
+    .reward-info-block { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-bottom: 14px; }
+    .reward-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #8a8299; margin-bottom: 2px; }
+    .reward-value { font-size: 14px; font-weight: 700; color: #fff; }
+
+    /* Плашка редкости СПРАВА */
+    .rarity-pill {
+        display: inline-block;
+        border: 1.5px solid currentColor; /* Обводка */
+        padding: 3px 10px;
+        border-radius: 12px; /* Овал */
+        font-size: 13px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: rgba(0,0,0,0.2);
+    }
     .puzzle-wrapper { position: relative; width: 100%; max-width: 100%; display: flex; flex-direction: column; align-items: center; padding: 0 10px; box-sizing: border-box; margin-top: 10px; margin-bottom: 60px; }
     .puzzle-area { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; background: rgba(0, 0, 0, 0.4); border: 1px dashed rgba(183, 117, 255, 0.5); border-radius: 12px; overflow: hidden; touch-action: none; z-index: 1; box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9); }
     .puzzle-grid { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; display: flex; flex-wrap: wrap; align-content: flex-start; }
@@ -204,18 +237,27 @@
     <div class="reward-content" onclick="event.stopPropagation()">
       <h2 class="reward-title">Карта получена!</h2>
       <div class="reward-body">
-        <div class="reward-left"><div id="reward-card-container"></div></div>
+        <!-- ЛЕВАЯ ЧАСТЬ: ТОЛЬКО ФОТО -->
+        <div id="reward-card-img-container" class="modal-big-img-container"></div>
+        
+        <!-- ПРАВАЯ ЧАСТЬ: ИНФОРМАЦИЯ -->
         <div class="reward-right">
-          <div class="reward-points" id="reward-subtitle" style="border: none; padding-bottom: 0; margin-bottom: 5px;"></div>
-          <div class="reward-info-block" style="gap: 8px; margin-bottom: 10px;">
+          <div class="reward-points" id="reward-subtitle"></div>
+          <div class="reward-info-block">
             <div><div class="reward-label">ПЕРСОНАЖ</div><div class="reward-value" id="reward-name"></div></div>
             <div><div class="reward-label">АНИМЕ</div><div class="reward-value" id="reward-anime" style="color: #b775ff;"></div></div>
             <div style="display: flex; gap: 20px;">
-              <div style="flex: 1;"><div class="reward-label">РЕДКОСТЬ</div><div class="reward-value" id="reward-rarity"></div></div>
-              <div style="flex: 1;"><div class="reward-label">КОЛ-ВО</div><div class="reward-value" id="reward-count"></div></div>
+              <div style="flex: 1;">
+                <div class="reward-label">РЕДКОСТЬ</div>
+                <div id="reward-rarity" class="rarity-pill"></div>
+              </div>
+              <div style="flex: 1;">
+                <div class="reward-label">КОЛ-ВО</div>
+                <div class="reward-value" id="reward-count"></div>
+              </div>
             </div>
           </div>
-          <button onclick="closeReward()" class="primary wide" style="margin-top: 10px; padding: 12px; font-size: 15px; border-radius: 12px;">Забрать</button>
+          <button onclick="closeReward()" class="primary wide" style="margin: 0; padding: 12px; font-size: 15px; border-radius: 12px;">Забрать</button>
         </div>
       </div>
     </div>
@@ -239,26 +281,27 @@
       <h2 class="reward-title" style="margin-bottom: 16px;">Информация о карте</h2>
       <div class="reward-body">
         
-        <!-- ЛЕВАЯ ЧАСТЬ: КАРТОЧКА -->
-        <div class="reward-left"><div id="info-card-container"></div></div>
+        <!-- ЛЕВАЯ ЧАСТЬ: ТОЛЬКО ФОТО -->
+        <div id="info-card-img-container" class="modal-big-img-container"></div>
         
         <!-- ПРАВАЯ ЧАСТЬ: ИНФОРМАЦИЯ -->
         <div class="reward-right">
-          <div class="reward-points" id="info-card-points" style="border: none; padding-bottom: 0; margin-bottom: 5px;"></div>
-          <div class="reward-info-block" style="gap: 8px; margin-bottom: 10px;">
+          <div class="reward-points" id="info-card-points"></div>
+          <div class="reward-info-block">
             <div><div class="reward-label">ПЕРСОНАЖ</div><div class="reward-value" id="info-card-name"></div></div>
             <div><div class="reward-label">АНИМЕ</div><div class="reward-value" id="info-card-anime" style="color: #b775ff;"></div></div>
             <div style="display: flex; gap: 20px;">
-              <div style="flex: 1;"><div class="reward-label">РЕДКОСТЬ</div><div class="reward-value" id="info-card-rarity"></div></div>
-              <div style="flex: 1;"><div class="reward-label">КОЛ-ВО</div><div class="reward-value" id="info-card-count"></div></div>
+              <div style="flex: 1;">
+                <div class="reward-label">РЕДКОСТЬ</div>
+                <div id="info-card-rarity" class="rarity-pill"></div>
+              </div>
+              <div style="flex: 1;">
+                <div class="reward-label">КОЛ-ВО</div>
+                <div class="reward-value" id="info-card-count"></div>
+              </div>
             </div>
           </div>
-
-          <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 12px; margin-bottom: 15px; border: 1px solid #3a304a;">
-            <div class="reward-label" style="margin-bottom: 5px;">О ПЕРСОНАЖЕ:</div>
-            <div id="info-card-desc" style="color: #e0dce8; font-size: 13px; line-height: 1.4; font-style: italic; max-height: 80px; overflow-y: auto;">Описание...</div>
-          </div>
-
+          <!-- Блок с описанием убран -->
           <button onclick="closeCardInfo()" class="primary wide" style="margin: 0; padding: 12px; font-size: 15px; border-radius: 12px;">Закрыть</button>
         </div>
       </div>
@@ -1387,13 +1430,22 @@
       const ownedCard = profile.cards.find(item => Number(item.id) === Number(c.id));
       const count = ownedCard ? ownedCard.count : 1;
       const rarityColor = colors[c.rarity] || '#aaa';
-      $('reward-name').textContent = c.name;
-      
       c.count = count;
       
-      $('reward-card-container').innerHTML = card(c);
+      // Вставляем ТОЛЬКО фото
+      const imgHtml = c.image 
+        ? `<img src="${esc(c.image)}" alt="${esc(c.name)}">` 
+        : `<div class="no-img">${esc(c.name)}</div>`;
+        
+      $('reward-card-img-container').innerHTML = imgHtml;
+      // Красим рамку вокруг фото
+      $('reward-card-img-container').style.borderColor = rarityColor;
+      $('reward-card-img-container').style.boxShadow = `0 0 15px ${rarityColor}66`;
+
       $('reward-subtitle').innerHTML = `<span style="color:#b775ff; font-weight:bold;">+${c.points}</span> рейтинга`;
+      $('reward-name').textContent = c.name;
       $('reward-anime').textContent = c.anime;
+      // Заполняем овал редкости СПРАВА
       $('reward-rarity').textContent = c.rarity; 
       $('reward-rarity').style.color = rarityColor;
       $('reward-count').textContent = `${count} шт.`; 
@@ -1404,19 +1456,25 @@
       const c = profile.cards.find(x => Number(x.id) === Number(cardId));
       if (!c) return;
 
-      $('info-card-container').innerHTML = card(c, true);
-      $('info-card-container').querySelector('.card').onclick = null;
-      
       const rarityColor = colors[c.rarity] || '#aaa';
+
+      // Вставляем ТОЛЬКО фото
+      const imgHtml = c.image 
+        ? `<img src="${esc(c.image)}" alt="${esc(c.name)}">` 
+        : `<div class="no-img">${esc(c.name)}</div>`;
+        
+      $('info-card-img-container').innerHTML = imgHtml;
+      // Красим рамку вокруг фото
+      $('info-card-img-container').style.borderColor = rarityColor;
+      $('info-card-img-container').style.boxShadow = `0 0 15px ${rarityColor}66`;
+
       $('info-card-points').innerHTML = `<span style="color:#b775ff; font-weight:bold;">${c.points}</span> рейтинга`;
       $('info-card-name').textContent = c.name;
       $('info-card-anime').textContent = c.anime;
+      // Заполняем овал редкости СПРАВА
       $('info-card-rarity').textContent = c.rarity;
       $('info-card-rarity').style.color = rarityColor;
       $('info-card-count').textContent = `${c.count} шт.`;
-      
-      const desc = c.description && c.description.trim() !== '' ? c.description : 'Описание для этого персонажа пока не добавлено.';
-      $('info-card-desc').textContent = desc;
 
       $('card-info-modal').classList.add('active');
     }
