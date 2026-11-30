@@ -100,11 +100,11 @@
     .reward-close:active { background: rgba(255,255,255,0.1); }
     .reward-title { font-size: 22px; font-weight: 900; color: #fbbf24; margin: 0 0 16px 0; text-shadow: 0 0 15px rgba(251,191,36,0.4); text-align: center; }
     
-    .reward-body { display: flex; flex-direction: row; align-items: stretch; width: 100%; gap: 16px; }
+    .reward-body { display: flex; flex-direction: row; align-items: stretch; width: 100%; gap: 14px; }
     
-    /* Стили для левой части (только фото) */
+    /* Фото фиксированной ширины */
     .modal-big-img-container {
-        width: 180px; /* Удобный размер, чтобы влезло на любой экран */
+        width: 160px; 
         flex-shrink: 0;
         position: relative;
         border-radius: 12px;
@@ -127,24 +127,46 @@
         font-weight: bold; color: #fff; background: #0a0c10;
     }
 
-    /* Стили для правой части */
-    .reward-right { width: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: left; justify-content: space-between; }
-    .reward-points { font-size: 16px; color: #fff; margin-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; width: 100%; font-weight: 700; }
-    .reward-info-block { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-bottom: 14px; }
+    /* Правая часть: занимает оставшееся место, но не вылезает */
+    .reward-right { 
+        flex: 1; /* Занимает всё оставшееся место */
+        min-width: 0; /* ВАЖНО: не дает контенту расширять блок */
+        display: flex; 
+        flex-direction: column; 
+        align-items: stretch; 
+        text-align: left; 
+        justify-content: space-between; 
+    }
+    
+    .reward-points { 
+        font-size: 15px; 
+        color: #fff; 
+        margin-bottom: 12px; 
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+        padding-bottom: 12px; 
+        width: 100%; 
+        font-weight: 700; 
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .reward-info-block { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-bottom: 16px; }
     .reward-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #8a8299; margin-bottom: 2px; }
-    .reward-value { font-size: 14px; font-weight: 700; color: #fff; }
+    .reward-value { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.2; }
 
-    /* Плашка редкости СПРАВА */
+    /* Плашка редкости СПРАВА (уменьшена) */
     .rarity-pill {
         display: inline-block;
-        border: 1.5px solid currentColor; /* Обводка */
-        padding: 3px 10px;
-        border-radius: 12px; /* Овал */
-        font-size: 13px;
+        border: 1px solid currentColor;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 11px;
         font-weight: 900;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         background: rgba(0,0,0,0.2);
+        white-space: nowrap;
     }
     .puzzle-wrapper { position: relative; width: 100%; max-width: 100%; display: flex; flex-direction: column; align-items: center; padding: 0 10px; box-sizing: border-box; margin-top: 10px; margin-bottom: 60px; }
     .puzzle-area { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; background: rgba(0, 0, 0, 0.4); border: 1px dashed rgba(183, 117, 255, 0.5); border-radius: 12px; overflow: hidden; touch-action: none; z-index: 1; box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9); }
@@ -237,25 +259,25 @@
     <div class="reward-content" onclick="event.stopPropagation()">
       <h2 class="reward-title">Карта получена!</h2>
       <div class="reward-body">
-        <!-- ЛЕВАЯ ЧАСТЬ: ТОЛЬКО ФОТО -->
         <div id="reward-card-img-container" class="modal-big-img-container"></div>
-        
-        <!-- ПРАВАЯ ЧАСТЬ: ИНФОРМАЦИЯ -->
         <div class="reward-right">
           <div class="reward-points" id="reward-subtitle"></div>
           <div class="reward-info-block">
             <div><div class="reward-label">ПЕРСОНАЖ</div><div class="reward-value" id="reward-name"></div></div>
             <div><div class="reward-label">АНИМЕ</div><div class="reward-value" id="reward-anime" style="color: #b775ff;"></div></div>
-            <div style="display: flex; gap: 20px;">
-              <div style="flex: 1;">
+            
+            <!-- Сетка для редкости и кол-ва -->
+            <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start;">
+              <div>
                 <div class="reward-label">РЕДКОСТЬ</div>
                 <div id="reward-rarity" class="rarity-pill"></div>
               </div>
-              <div style="flex: 1;">
+              <div style="text-align: right;">
                 <div class="reward-label">КОЛ-ВО</div>
-                <div class="reward-value" id="reward-count"></div>
+                <div class="reward-value" id="reward-count" style="white-space: nowrap;"></div>
               </div>
             </div>
+
           </div>
           <button onclick="closeReward()" class="primary wide" style="margin: 0; padding: 12px; font-size: 15px; border-radius: 12px;">Забрать</button>
         </div>
@@ -281,27 +303,27 @@
       <h2 class="reward-title" style="margin-bottom: 16px;">Информация о карте</h2>
       <div class="reward-body">
         
-        <!-- ЛЕВАЯ ЧАСТЬ: ТОЛЬКО ФОТО -->
         <div id="info-card-img-container" class="modal-big-img-container"></div>
         
-        <!-- ПРАВАЯ ЧАСТЬ: ИНФОРМАЦИЯ -->
         <div class="reward-right">
           <div class="reward-points" id="info-card-points"></div>
           <div class="reward-info-block">
             <div><div class="reward-label">ПЕРСОНАЖ</div><div class="reward-value" id="info-card-name"></div></div>
             <div><div class="reward-label">АНИМЕ</div><div class="reward-value" id="info-card-anime" style="color: #b775ff;"></div></div>
-            <div style="display: flex; gap: 20px;">
-              <div style="flex: 1;">
+            
+            <!-- Сетка для редкости и кол-ва -->
+            <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start;">
+              <div>
                 <div class="reward-label">РЕДКОСТЬ</div>
                 <div id="info-card-rarity" class="rarity-pill"></div>
               </div>
-              <div style="flex: 1;">
+              <div style="text-align: right;">
                 <div class="reward-label">КОЛ-ВО</div>
-                <div class="reward-value" id="info-card-count"></div>
+                <div class="reward-value" id="info-card-count" style="white-space: nowrap;"></div>
               </div>
             </div>
+
           </div>
-          <!-- Блок с описанием убран -->
           <button onclick="closeCardInfo()" class="primary wide" style="margin: 0; padding: 12px; font-size: 15px; border-radius: 12px;">Закрыть</button>
         </div>
       </div>
