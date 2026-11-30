@@ -680,20 +680,27 @@
           html += `<div class="grid" style="grid-template-columns: repeat(2, 1fr);">${pageCards.map(card).join('')}</div>`;
           
           if (totalPages > 1) {
-            let pagesHtml = '';
-            if (currentPage > 1) pagesHtml += `<button onclick="changePage(${currentPage - 1})" style="background: #1e1a26; border-color: #3a304a; color: #fff; padding: 8px 14px; font-size: 14px;">←</button>`;
-            
-            for (let i = 1; i <= totalPages; i++) {
-              if (i === currentPage) {
-                pagesHtml += `<button style="background: #b775ff; border-color: #8e44ad; color: #fff; font-weight: bold; padding: 8px 14px; font-size: 14px; cursor: default;">${i}</button>`;
-              } else {
-                pagesHtml += `<button onclick="changePage(${i})" style="background: transparent; border: 1px solid #3a304a; color: #aaa; padding: 8px 14px; font-size: 14px;">${i}</button>`;
-              }
-            }
-            
-            if (currentPage < totalPages) pagesHtml += `<button onclick="changePage(${currentPage + 1})" style="background: #1e1a26; border-color: #3a304a; color: #fff; padding: 8px 14px; font-size: 14px;">→</button>`;
-            
-            html += `<div style="display: flex; justify-content: center; gap: 6px; margin-top: 20px; flex-wrap: wrap;">${pagesHtml}</div>`;
+            // Кнопка "Назад" (неактивна, если мы на 1-й странице)
+            const prevBtn = currentPage > 1 
+              ? `<button onclick="changePage(${currentPage - 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2);">← Назад</button>`
+              : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;">← Назад</button>`;
+
+            // Кнопка "Далее" (неактивна, если мы на последней странице)
+            const nextBtn = currentPage < totalPages 
+              ? `<button onclick="changePage(${currentPage + 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2);">Далее →</button>`
+              : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;">Далее →</button>`;
+
+            // Центральный текст
+            const pageText = `<span style="color: #8a8299; font-size: 15px; font-weight: 700; text-align: center; letter-spacing: 0.5px;"><span style="color: #fff; font-size: 16px;">${currentPage}</span> из ${totalPages}</span>`;
+
+            // Собираем всё вместе
+            html += `
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; width: 100%; padding: 0 4px;">
+                ${prevBtn}
+                ${pageText}
+                ${nextBtn}
+              </div>
+            `;
           }
         }
         view.innerHTML = html;
@@ -708,6 +715,7 @@
         
         const cardsHtml = list.map(c => {
           const isMissing = c.count === 0;
+          const rarityColor = colors[c.rarity] || '#aaa';
           const bgHtml = c.image ? `<div class="set-card-bg" style="background-image: url('${esc(c.image)}')"></div>` : '';
           let contentHtml = '';
           if (c.image) contentHtml = `<img loading="lazy" src="${esc(c.image)}" alt="${esc(c.name)}">`;
@@ -715,7 +723,17 @@
           const holoHtml = (!isMissing && (c.rarity === 'Легендарная' || c.rarity === 'Мифическая')) ? `<div class="holo-effect"></div>` : '';
           const rarityClass = `rarity-${c.rarity.replace(/\s+/g, '')}`;
           
-          return `<div class="set-card ${rarityClass} ${isMissing ? 'missing' : ''}" onclick="openCardInfo(${c.id})"><div class="set-card-img">${bgHtml}${contentHtml}${holoHtml}</div><div class="set-card-info"><div class="set-card-name" style="color:${isMissing ? '#666' : '#eee'}">${esc(c.name)}</div><div class="set-card-points" style="opacity: ${isMissing ? 0.3 : 1}; color: #b775ff;">${c.points}</div><div class="muted" style="font-size:10px; margin-top:2px; font-weight:600; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div></div></div>`;
+          return `
+            <div class="set-card ${rarityClass} ${isMissing ? 'missing' : ''}" onclick="openCardInfo(${c.id})">
+              <div class="set-card-img">${bgHtml}${contentHtml}${holoHtml}</div>
+              <div class="set-card-info">
+                <div class="set-card-name" style="color:${isMissing ? '#666' : '#eee'}">${esc(c.name)}</div>
+                <span class="tag" style="color:${rarityColor}">${esc(c.rarity)}</span>
+                <div class="set-card-points" style="opacity: ${isMissing ? 0.3 : 1}; color: #b775ff; margin-top: 4px;">${c.points}</div>
+                <div class="muted" style="font-size:10px; margin-top:2px; font-weight:600; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div>
+              </div>
+            </div>
+          `;
         }).join('');
         
         view.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;"><button id="back-to-sets" style="padding:8px 12px; font-size:14px;">← Назад</button><div style="font-weight:bold; color:#aaa;">${esc(currentAnime)} · ${uniqueCollected}/${list.length}</div></div><div class="set-grid">${cardsHtml}</div>`;
