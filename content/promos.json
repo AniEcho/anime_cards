@@ -7,6 +7,10 @@
     "max_uses": 50,
     "anime": "Монстр"
   },
+  "DEATHNOTE": {
+    "max_uses": 50,
+    "anime": "Тетрадь смерти"
+  },
   "AOT": {
     "max_uses": 50,
     "anime": "Атака титанов"

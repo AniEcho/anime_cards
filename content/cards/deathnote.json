@@ -1,0 +1,134 @@
+[
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Лайт Ягами",
+    "rarity": "Мифическая",
+    "image": "/static/images/deathnote_light.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "L",
+    "rarity": "Мифическая",
+    "image": "/static/images/deathnote_L.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Рюк",
+    "rarity": "Легендарная",
+    "image": "/static/images/deathnote_ryuk.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Ниа",
+    "rarity": "Легендарная",
+    "image": "/static/images/deathnote_nua.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Миса Аманэ",
+    "rarity": "Легендарная",
+    "image": "/static/images/deathnote_misa.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Рэм",
+    "rarity": "Легендарная",
+    "image": "/static/images/deathnote_rem.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Мелло",
+    "rarity": "Эпическая",
+    "image": "/static/images/deathnote_mello.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Ватари",
+    "rarity": "Эпическая",
+    "image": "/static/images/deathnote_watari.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Соитиро Ягами",
+    "rarity": "Эпическая",
+    "image": "/static/images/deathnote_soichiro.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Тоута Мацуда",
+    "rarity": "Эпическая",
+    "image": "/static/images/deathnote_matsuda.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Теру Микамэ",
+    "rarity": "Эпическая",
+    "image": "/static/images/deathnote_mikami.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Хидеки",
+    "rarity": "Редкая",
+    "image": "/static/images/deathnote_hideki.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Киёми Такада",
+    "rarity": "Редкая",
+    "image": "/static/images/deathnote_takada.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Наоми Мисора",
+    "rarity": "Редкая",
+    "image": "/static/images/deathnote_naomi.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Сюити Аидзава",
+    "rarity": "Редкая",
+    "image": "/static/images/deathnote_aizawa.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Кандзо Моги",
+    "rarity": "Редкая",
+    "image": "/static/images/deathnote_mogi.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Рэй Пембер",
+    "rarity": "Необычная",
+    "image": "/static/images/deathnote_ray.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Кескэ Хигути",
+    "rarity": "Необычная",
+    "image": "/static/images/deathnote_higuchi.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Стивен Джованни",
+    "rarity": "Необычная",
+    "image": "/static/images/deathnote_giovanni.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Мэтт",
+    "rarity": "Необычная",
+    "image": "/static/images/deathnote_matt.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Сидо",
+    "rarity": "Обычная",
+    "image": "/static/images/deathnote_sido.webp"
+  },
+  {
+    "anime_title": "Тетрадь смерти",
+    "name": "Саю Ягами",
+    "rarity": "Обычная",
+    "image": "/static/images/deathnote_sayu.webp"
+  }
+]

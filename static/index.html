@@ -999,6 +999,14 @@
       }
     }
 
+    async function startCreateTrade() { 
+      $('view').innerHTML = '<p class="muted" style="text-align:center; margin-top: 40px;">Загрузка инвентаря...</p>';
+      await sync(); 
+      selectedTradeCards = []; 
+      currentTradeState = 'create'; 
+      await renderTradesScreen(); 
+    }
+
     function switchTradeTab(tab) {
       tradeTab = tab;
       renderTradesScreen();
