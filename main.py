@@ -326,7 +326,7 @@ def free(authorization: str | None = Header(default=None)):
         c.execute('UPDATE users SET last_free=? WHERE id=?',(now,uid))
         return {'card':result}
 
-def questions():
+def questions(c):
     items = json.loads((CONTENT_DIR / 'quotes.json').read_text(encoding='utf-8'))
     if len(items)<3: raise HTTPException(503,'Нужно минимум три вопроса')
     selected=[]
@@ -335,6 +335,44 @@ def questions():
         items.remove(q)
         if len(q['options'])!=4 or not 0<=q['correct']<4:
             raise HTTPException(503,'Неверный формат вопроса')
+        
+        # 1. Берем правильный ответ из JSON
+        correct_answer = q['options'][q['correct']]
+        
+        # 2. Собираем пул ВСЕХ персонажей из базы данных, чтобы найти неправильные
+        # (Ищем персонажей из того же аниме, что и правильный ответ)
+        # Получаем аниме для правильного ответа
+        anime_row = c.execute('SELECT anime FROM cards WHERE name=? LIMIT 1', (correct_answer,)).fetchone()
+        if anime_row:
+            anime_name = anime_row['anime']
+            # Берем всех персонажей из этого аниме, кроме правильного
+            all_chars = c.execute('SELECT name FROM cards WHERE anime=? AND name!=?', (anime_name, correct_answer)).fetchall()
+            wrong_pool = [row['name'] for row in all_chars]
+        else:
+            # Если вдруг персонаж не найден в базе (такое быть не должно), берем из других
+            all_chars = c.execute('SELECT name FROM cards WHERE name!=?', (correct_answer,)).fetchall()
+            wrong_pool = [row['name'] for row in all_chars]
+        
+        # Если в базе слишком мало персонажей, добиваем теми, кто есть
+        while len(wrong_pool) < 3:
+            wrong_pool.append(wrong_pool[0] if wrong_pool else "Неизвестный персонаж")
+            
+        # Выбираем 3 случайных неправильных ответа
+        wrong_answers = random.sample(wrong_pool, 3)
+        
+        # 3. Формируем итоговый список из 4 вариантов
+        new_options = [correct_answer] + wrong_answers
+        
+        # 4. ПЕРЕМЕШИВАЕМ их
+        random.shuffle(new_options)
+        
+        # 5. Запоминаем новый индекс правильного ответа
+        new_correct_index = new_options.index(correct_answer)
+        
+        # Перезаписываем объект вопроса с новыми вариантами
+        q['options'] = new_options
+        q['correct'] = new_correct_index
+        
         selected.append(q)
     return selected
 
@@ -359,7 +397,7 @@ def start_quotes(authorization: str | None = Header(default=None)):
         if active: return public_session(active)
         
         c.execute('UPDATE sessions SET done=1 WHERE user_id=? AND kind=? AND done=0',(uid,'quotes'))
-        state={'round':0,'questions':questions()}
+        state={'round':0,'questions':questions(c)}
         sid=secrets.token_urlsafe(24)
         now = time.time()
         deadline = now + 15
