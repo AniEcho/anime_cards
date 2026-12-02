@@ -333,7 +333,7 @@ def questions(c):
     for _ in range(3):
         q=secrets.choice(items)
         items.remove(q)
-        if len(q['options'])!=4 or not 0<=q['correct']<4:
+        if len(q['options']) < 1 or not 0<=q['correct']<len(q['options']):
             raise HTTPException(503,'Неверный формат вопроса')
         
         # 1. Берем правильный ответ из JSON
