@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
   
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -21,15 +20,15 @@
     .top-dashboard { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; margin-bottom: 16px; background: rgba(30, 26, 38, 0.6); border: 1px solid rgba(183, 117, 255, 0.2); border-radius: 16px; backdrop-filter: blur(10px); position: relative; z-index: 10; }    
     .dash-profile-row { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 10px; }
     .dash-timers-block { display: flex; flex-direction: column; gap: 8px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(183,117,255,0.15); }
-    .timer-text { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap; color: #b775ff; transition: color 0.25s ease; }
+    .timer-text { font-size: 13px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; color: #b775ff; transition: color 0.25s ease; }
     .timer-text.ready { color: #77cd91 !important; }
     .dash-controls-row { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 4px; }
     .tab-switcher { display: flex; background: #1e1a26; border-radius: 14px; padding: 4px; border: 1px solid #3a304a; width: 100%; }
-    .tab-switcher button { flex: 1; padding: 8px 12px; border: none; background: transparent; color: #8a8299; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s; text-align: center; }
+    .tab-switcher button { flex: 1; padding: 8px 12px; border: none; background: transparent; color: #8a8299; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s; text-align: center; }
     .tab-switcher button.active { background: #b775ff; color: #fff; box-shadow: 0 0 10px rgba(183, 117, 255, 0.4); }
     .filter-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; width: 100%; }
     .filter-dropdown-wrap { position: relative; flex: 1; min-width: 130px; }
-    .filter-chip { background: #1e1a26; border: 1px solid #3a304a; color: #e0dce8; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 4px; transition: 0.2s; width: 100%; }
+    .filter-chip { background: #1e1a26; border: 1px solid #3a304a; color: #e0dce8; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 4px; transition: 0.2s; width: 100%; }
     .filter-chip.active { border-color: #b775ff; color: #fff; background: rgba(183, 117, 255, 0.15); }
     .btn-reset { background: #2a1012; border: 1px solid #9b4c51; color: #ffc2c7; height: 36px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; font-weight: bold; gap: 4px; flex-shrink: 0; transition: 0.2s; }
     .btn-reset:active { transform: scale(0.95); }
@@ -67,10 +66,10 @@
     .card-bg, .set-card-bg { position: absolute; top: -10%; left: -10%; right: -10%; bottom: -10%; background-size: cover; background-position: center; filter: blur(15px) brightness(0.4); z-index: 0; }
     .portrait img, .set-card-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .info, .set-card-info { padding: 12px 10px; background: #16121c; display: flex; flex-direction: column; gap: 4px; z-index: 2; border-top: 1px solid rgba(183, 117, 255, 0.1); min-height: 95px; justify-content: flex-start; }
-    .name { font-weight: 700; font-size: 14px; color: #fff; margin: 0; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .name { font-weight: 600; font-size: 14px; color: #fff; margin: 0; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .set-card-name { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tag, .set-card-rarity { font-size: 9px; text-transform: uppercase; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; align-self: flex-start; font-weight: bold; }
-    .points, .set-card-points { color: #fbbf24; margin-top: 2px; font-size: 13px; font-weight: 900; display: flex; align-items: center; gap: 3px; }
+    .points, .set-card-points { color: #fbbf24; margin-top: 2px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 3px; }
     .missing { opacity: 0.8; }
     .missing .portrait img, .missing .set-card-img img { filter: grayscale(100%); opacity: 0.5; }
     .missing .info, .missing .set-card-info { opacity: 0.6; }
@@ -112,7 +111,7 @@
     .reward-content { background: #1a1225; border: 1px solid rgba(183, 117, 255, 0.3); border-radius: 20px; width: 100%; max-width: 520px; padding: 24px 16px; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
     .reward-close { position: absolute; top: 14px; right: 14px; background: transparent; border: none; color: #8a8299; font-size: 22px; cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
     .reward-close:active { background: rgba(255,255,255,0.1); }
-    .reward-title { font-size: 22px; font-weight: 900; color: #fbbf24; margin: 0 0 16px 0; text-shadow: 0 0 15px rgba(251,191,36,0.4); text-align: center; }
+    .reward-title { font-size: 22px; font-weight: 700; color: #fbbf24; margin: 0 0 16px 0; text-shadow: 0 0 15px rgba(251,191,36,0.4); text-align: center; }
     
     .reward-body { display: flex; flex-direction: row; align-items: stretch; width: 100%; gap: 14px; }
     
@@ -174,27 +173,10 @@
         margin-bottom: 2px; 
         white-space: nowrap; /* Запрещаем переносить текст */
     }
-    .reward-value { 
-        font-size: 13px; 
-        font-weight: 700; 
-        color: #fff; 
-        line-height: 1.2; 
-        white-space: nowrap; /* Запрещаем переносить текст */
-    }
+    .reward-value { font-size: 13px; font-weight: 500; color: #fff; line-height: 1.2; white-space: nowrap; }
 
     /* Плашка редкости СПРАВА (уменьшена) */
-    .rarity-pill {
-        display: inline-block;
-        border: 1.5px solid currentColor; /* Чуть тоньше обводка */
-        padding: 2px 8px;                 /* Меньше внутренние отступы */
-        border-radius: 12px;
-        font-size: 11px;                  /* Уменьшен шрифт, чтобы влезало */
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        background: rgba(0,0,0,0.2);
-        white-space: nowrap;
-    }
+    .rarity-pill { display: inline-block; border: 1.5px solid currentColor; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(0,0,0,0.2); white-space: nowrap; }
     .puzzle-wrapper { position: relative; width: 100%; max-width: 100%; display: flex; flex-direction: column; align-items: center; padding: 0 10px; box-sizing: border-box; margin-top: 10px; margin-bottom: 60px; }
     .puzzle-area { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; background: rgba(0, 0, 0, 0.4); border: 1px dashed rgba(183, 117, 255, 0.5); border-radius: 12px; overflow: hidden; touch-action: none; z-index: 1; box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9); }
     .puzzle-grid { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; display: flex; flex-wrap: wrap; align-content: flex-start; }
@@ -561,7 +543,7 @@
         else if (profile.rank === 2) { rankColor = '#cbd5e1'; rankGlow = 'text-shadow: 0 0 10px rgba(203, 213, 225, 0.6);'; }
         else if (profile.rank === 3) { rankColor = '#d49a43'; rankGlow = 'text-shadow: 0 0 10px rgba(212, 154, 67, 0.6);'; }
         let phraseHtml = phrase ? `<span style="color: #8a8299; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; max-width: 120px; vertical-align: middle; margin-left: 4px;">${phrase}</span>` : '';
-        $('header-rating').innerHTML = `<span style="color: ${rankColor}; ${rankGlow}">#${profile.rank}</span> <span style="color: #8a8299;">—</span> <span style="color: #fff;">${profile.rating.toLocaleString('ru-RU')}</span>${phraseHtml}`;
+        $('header-rating').innerHTML = `<span style="color: ${rankColor}; ${rankGlow}">#${profile.rank}</span> <span style="color: #8a8299;">—</span> <span style="color: #b775ff; text-shadow: 0 0 8px rgba(183,117,255,0.6); font-size: 14px;">✦</span> <span style="color: #fff;">${profile.rating.toLocaleString('ru-RU')}</span>${phraseHtml}`;
       }
       if ($('stat-cards')) $('stat-cards').textContent = `Собранных карт: ${profile.unique} / ${profile.cards.length}`;
       if ($('stat-animes')) {
@@ -578,7 +560,7 @@
         if (profile.rank === 1) { rankColor = '#fbbf24'; rankGlow = 'text-shadow: 0 0 10px rgba(251, 191, 36, 0.6);'; }
         else if (profile.rank === 2) { rankColor = '#cbd5e1'; rankGlow = 'text-shadow: 0 0 10px rgba(203, 213, 225, 0.6);'; }
         else if (profile.rank === 3) { rankColor = '#d49a43'; rankGlow = 'text-shadow: 0 0 10px rgba(212, 154, 67, 0.6);'; }
-        $('fab-rating').innerHTML = `<span style="color: ${rankColor}; ${rankGlow}">#${profile.rank}</span> <span style="color: #8a8299;">—</span> <span style="color: #fff;">${profile.rating.toLocaleString('ru-RU')}</span>`;
+        $('fab-rating').innerHTML = `<span style="color: ${rankColor}; ${rankGlow}">#${profile.rank}</span> <span style="color: #8a8299;">—</span> <span style="color: #b775ff; text-shadow: 0 0 8px rgba(183,117,255,0.6); font-size: 14px;">✦</span> <span style="color: #fff;">${profile.rating.toLocaleString('ru-RU')}</span>`;
       }
       if ($('fab-cards')) $('fab-cards').textContent = `${profile.unique} / ${profile.cards.length}`;
       updateCooldowns();
@@ -741,7 +723,7 @@
                 </div>
                 <div style="font-weight: 700; color: #fff; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(item.name)} ${item.is_me ? '<span style="font-size:10px; color:#b775ff;">(Вы)</span>' : ''}</div>
               </div>
-              <div style="font-weight: 900; color: #fff; font-size: 16px; flex-shrink: 0;">${item.rating.toLocaleString('ru-RU')}</div>
+              <div style="font-weight: 700; color: #fff; font-size: 16px; flex-shrink: 0; display: flex; align-items: center; gap: 4px;"><span style="color: #b775ff; text-shadow: 0 0 8px rgba(183,117,255,0.6); font-size: 14px;">✦</span> ${item.rating.toLocaleString('ru-RU')}</div>
             </div>`;
         }).join('');
         view.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 15px;"><div><h2 style="margin:0;">Рейтинг</h2><p class="muted" style="margin:4px 0 0 0;">Топ-50 игроков по рейтингу</p></div></div><div class="sets-list">${html}</div>`;
@@ -1999,7 +1981,7 @@
       $('reward-card-img-container').style.borderColor = rarityColor;
       $('reward-card-img-container').style.boxShadow = `0 0 15px ${rarityColor}66`;
 
-      $('reward-subtitle').innerHTML = `<span style="color:#b775ff; font-weight:bold;">+${c.points}</span> рейтинга`;
+      $('reward-subtitle').innerHTML = `<span style="color:#b775ff; text-shadow: 0 0 8px rgba(183,117,255,0.6); font-size: 14px;">✦</span> <span style="color:#b775ff; font-weight:600;">+${c.points}</span> рейтинга`;
       $('reward-name').textContent = c.name;
       $('reward-anime').textContent = c.anime;
       // Заполняем овал редкости СПРАВА
@@ -2025,7 +2007,7 @@
       $('info-card-img-container').style.borderColor = rarityColor;
       $('info-card-img-container').style.boxShadow = `0 0 15px ${rarityColor}66`;
 
-      $('info-card-points').innerHTML = `<span style="color:#b775ff; font-weight:bold;">${c.points}</span> рейтинга`;
+      $('info-card-points').innerHTML = `<span style="color:#b775ff; text-shadow: 0 0 8px rgba(183,117,255,0.6); font-size: 14px;">✦</span> <span style="color:#b775ff; font-weight:600;">${c.points}</span> рейтинга`;
       $('info-card-name').textContent = c.name;
       $('info-card-anime').textContent = c.anime;
       // Заполняем овал редкости СПРАВА
