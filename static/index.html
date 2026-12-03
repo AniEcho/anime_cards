@@ -206,6 +206,43 @@
     .puzzle-piece.dragging { position: fixed !important; z-index: 9999; pointer-events: none; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.9)); margin: 0 !important; padding: 0 !important; border-radius: 0; transform: none; }
     .puzzle-piece.placed { position: absolute !important; border-radius: 0; box-shadow: none; cursor: default; transform: none; }
     .puzzle-piece.locked { cursor: default; pointer-events: none; }
+    /* --- НОВЫЕ СТИЛИ ДЛЯ ИГРЫ ЦИТАТЫ --- */
+    .quiz-container { display: flex; flex-direction: column; width: 100%; max-width: 600px; margin: 0 auto; padding: 10px 4px; text-align: left; }
+    .quiz-header { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 20px; }
+    
+    .quiz-quote {
+        font-size: 18px;
+        line-height: 1.5;
+        color: #e0dce8;
+        margin-bottom: 24px;
+        white-space: pre-line;
+    }
+
+    .quiz-timer-wrap { display: flex; flex-direction: column; gap: 6px; margin-bottom: 30px; }
+    .quiz-timer-text { font-size: 13px; font-weight: 700; color: #b775ff; text-align: right; letter-spacing: 0.5px; }
+    .quiz-timer-bg { width: 100%; height: 4px; background: #2a2533; border-radius: 2px; overflow: hidden; }
+    .quiz-timer-bar { height: 100%; background: #b775ff; width: 100%; transition: width 0.2s linear; }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .quiz-btn {
+        background: #16121c;
+        border: 1px solid #3a304a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        text-align: left;
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+    }
+    .quiz-btn:active { background: #2a1e35; border-color: #b775ff; }
+
+    /* Экран проигрыша */
+    .quiz-end-screen { display: flex; flex-direction: column; text-align: left; width: 100%; padding: 10px 4px; }
+    .quiz-end-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .quiz-end-text { font-size: 15px; color: #8a8299; line-height: 1.5; margin-bottom: 24px; }
+    .quiz-end-btn { background: transparent; border: 1px solid #3a304a; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; align-self: flex-start; }
   </style>
 </head>
 <body>
@@ -565,6 +602,7 @@
 
     function show(next) {
       if (busy) return;
+      $('view').innerHTML = ''; 
       clearInterval(ticker); clearInterval(puzzleTicker);
       if (tradesTicker) { clearInterval(tradesTicker); tradesTicker = null; }
       if (leaderboardTicker) { clearInterval(leaderboardTicker); leaderboardTicker = null; }
@@ -1612,31 +1650,91 @@
       await run(async () => { session = await api('game/quotes/start', {}); await sync(); renderSession(); });
     }
     function renderSession() {
-      clearInterval(ticker); $('result').hidden = true;
-      $('view').innerHTML = `<h2>Цитаты: раунд ${session.round} / 3</h2><div class="quote">${esc(session.text)}</div><div id="timer" class="timer"></div><div class="choices">${session.options.map((o, i) => `<button data-choice="${i}">${esc(o)}</button>`).join('')}</div>`;
+      clearInterval(ticker); 
+      $('result').hidden = true;
+      
+      $('view').innerHTML = `
+        <div class="quiz-container">
+          <div class="quiz-header">Вопрос ${session.round} из 3</div>
+          
+          <div class="quiz-quote">${esc(session.text)}</div>
+          
+          <div class="quiz-timer-wrap">
+            <div class="quiz-timer-text"><span id="quiz-timer-num">15</span>с</div>
+            <div class="quiz-timer-bg">
+              <div id="quiz-timer-bar" class="quiz-timer-bar"></div>
+            </div>
+          </div>
+
+          <div class="quiz-options">
+            ${session.options.map((o, i) => `<button class="quiz-btn" data-choice="${i}">${esc(o)}</button>`).join('')}
+          </div>
+        </div>
+      `;
+
       const offset = session.server_time - Date.now()/1000;
+      const totalTime = 15; // Максимальное время на вопрос
+
       const tick = () => {
-        const left = Math.max(0, Math.ceil(session.deadline - (Date.now()/1000 + offset)));
-        if ($('timer')) $('timer').textContent = 'Осталось: ' + left + ' сек.';
-        if (left === 0) {
-          clearInterval(ticker); document.querySelectorAll('[data-choice]').forEach(b => b.disabled = true);
-          $('result').hidden = false; $('result').textContent = 'Время вышло. Начни новую попытку.';
-          const b = document.createElement('button'); b.className = 'wide'; b.textContent = 'К играм'; b.onclick = () => show('games'); $('result').appendChild(b);
+        const now = Date.now()/1000 + offset;
+        const left = Math.max(0, session.deadline - now);
+        
+        // Обновляем текст и полоску
+        const numEl = $('quiz-timer-num');
+        const barEl = $('quiz-timer-bar');
+        
+        if (numEl) numEl.textContent = Math.ceil(left);
+        if (barEl) barEl.style.width = `${(left / totalTime) * 100}%`;
+
+        // Если время вышло
+        if (left <= 0) {
+          clearInterval(ticker); 
+          document.querySelectorAll('.quiz-btn').forEach(b => b.disabled = true);
+          showGameOver('Время вышло', 'Вы не успели ответить.');
         }
       };
-      tick(); ticker = setInterval(tick, 200);
-      document.querySelectorAll('[data-choice]').forEach(b => b.onclick = () => submit(Number(b.dataset.choice)));
+      
+      tick(); // Запускаем сразу
+      ticker = setInterval(tick, 50); // Обновляем плавно
+      
+      document.querySelectorAll('.quiz-btn').forEach(b => {
+        b.onclick = () => submit(Number(b.dataset.choice));
+      });
     }
+
     async function submit(choice) {
+      clearInterval(ticker); // Останавливаем таймер
+      document.querySelectorAll('.quiz-btn').forEach(b => b.disabled = true);
+
       await run(async () => {
         const r = await api('game/answer', { session_id: session.id, choice, round: session.round || 1 });
-        if (r.status === 'next') { session = r.session; renderSession(); return; }
-        clearInterval(ticker); document.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
+        
+        if (r.status === 'next') { 
+          session = r.session; 
+          renderSession(); 
+          return; 
+        }
+        
         await sync();
-        if (r.status === 'won') prize(r.card);
-        else { $('result').hidden = false; $('result').textContent = r.reason + (r.correct ? '\nПравильный ответ: ' + r.correct : ''); }
-        const b = document.createElement('button'); b.textContent = 'К играм'; b.className = 'wide'; b.onclick = () => show('games'); $('result').appendChild(b);
+        
+        if (r.status === 'won') {
+          prize(r.card);
+        } else {
+          // Если проигрыш (неверный ответ)
+          showGameOver('Раунд окончен', 'Неверный ответ. Попробуйте снова после кулдауна.', r.correct);
+        }
       });
+    }
+
+    function showGameOver(title, text, correctAnswer = null) {
+      $('view').innerHTML = `
+        <div class="quiz-end-screen">
+          <div class="quiz-end-title">${title}</div>
+          <div class="quiz-end-text">${text}</div>
+          ${correctAnswer ? `<div style="color: #77cd91; font-weight: 700; margin-bottom: 24px;">Правильный ответ: ${esc(correctAnswer)}</div>` : ''}
+          <button class="quiz-end-btn" onclick="show('games')">Назад</button>
+        </div>
+      `;
     }
 
     async function startPuzzleGame() {
@@ -2128,8 +2226,17 @@
     }
 
     (async () => {
-      try { await sync(); show('collection'); setInterval(updateCooldowns, 1000); }
-      catch (e) { console.error(e); $('result').hidden = false; $('result').textContent = 'Не удалось войти: ' + e.message; }
+      try { 
+        await sync(); 
+        show('collection'); 
+        switchTab('mine'); 
+        setInterval(updateCooldowns, 1000); 
+      }
+      catch (e) { 
+        console.error(e); 
+        $('result').hidden = false; 
+        $('result').textContent = 'Не удалось войти: ' + e.message; 
+      }
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && tab === 'leaderboard') leaderboardView();
       });
