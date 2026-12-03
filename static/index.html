@@ -372,7 +372,7 @@
   <main>
      <header class="top-dashboard">
       <div class="dash-profile-row">
-        <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+        <div onclick="profileView(profile.id)" style="display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer;">
           <div id="header-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; color: #fff; flex-shrink: 0; overflow: hidden;"></div>
           <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0;">
             <div id="header-name" style="font-size: 14px; font-weight: 600; color: #fff; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Загрузка...</div>
@@ -900,14 +900,108 @@
                 </div>
             </div>
 
-            ${!isMe ? `
+            ${isMe ? `
+            <button class="primary wide" style="margin-top: 10px; padding: 14px; font-size: 15px;" onclick="openShowcaseSetup()">Настроить витрину</button>
+            ` : `
             <button class="primary wide" style="margin-top: 10px; padding: 14px; font-size: 15px;" onclick="startExchange('${esc(data.username)}')">Предложить обмен</button>
-            ` : ''}
+            `}
           </div>
         `;
       } catch (e) {
         $('view').innerHTML = `<div style="text-align:center; margin-top: 40px;"><p style="color: #ff6b6b;">Ошибка: ${e.message}</p><button class="primary wide" onclick="show('leaderboard')" style="margin-top: 20px;">Назад</button></div>`;
       }
+    }
+
+    let showcaseSelected = []; // Массив для выбранных карт (максимум 3)
+
+    async function openShowcaseSetup() {
+      await sync(); // Обновляем данные
+      showcaseSelected = [];
+      
+      // Находим текущие карты в витрине (из глобального profile)
+      // Но проще начать с чистого листа или предзаполнить текущими
+      // Для простоты попросим пользователя выбрать заново.
+      
+      renderShowcaseSetup();
+    }
+
+    function renderShowcaseSetup() {
+      // Берем все карты игрока, где count > 0
+      let myCards = profile.cards.filter(c => c.count > 0);
+      
+      // Сортируем по редкости (как в коллекции)
+      const rarityWeight = { 'Мифическая': 6, 'Легендарная': 5, 'Эпическая': 4, 'Редкая': 3, 'Необычная': 2, 'Обычная': 1 };
+      myCards.sort((a, b) => (rarityWeight[b.rarity] || 0) - (rarityWeight[a.rarity] || 0));
+
+      const cardsHtml = myCards.map(c => {
+        const selectedIndex = showcaseSelected.indexOf(c.id);
+        const isSelected = selectedIndex !== -1;
+        const borderColor = colors[c.rarity] || '#aaa';
+        
+        return `
+          <div onclick="toggleShowcaseCard(${c.id})" style="border: 2px solid ${isSelected ? '#b775ff' : borderColor}; background: #16121c; cursor: pointer; border-radius: 10px; overflow: hidden; position: relative; transition: 0.2s; box-shadow: ${isSelected ? '0 0 15px rgba(183,117,255,0.4)' : 'none'};">
+            ${isSelected ? `<div style="position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">${selectedIndex + 1}</div>` : ''}
+            <div style="width: 100%; aspect-ratio: 1/1.2; background: #0a0c10; position: relative;">
+               ${c.image ? `<img src="${esc(c.image)}" style="width:100%; height:100%; object-fit:cover; object-position:top;">` : ''}
+            </div>
+            <div style="padding: 8px 6px; text-align: center; background: #16121c;">
+              <div style="font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
+              <div style="margin-top: 2px;">${rarityBadgeHTML(c.rarity, true)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      $('view').innerHTML = `
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+          <button onclick="profileView(profile.id)" style="padding: 6px 10px; font-size: 13px; border-radius: 8px;">← Назад</button>
+          <h2 style="margin:0; font-size: 18px; color: #fff;">Настройка витрины</h2>
+        </div>
+        <div style="font-size: 13px; color: #8a8299; margin-bottom: 15px;">Выберите до 3 карт. Они будут отображаться в вашем профиле.</div>
+        
+        <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 8px;">${cardsHtml}</div>
+        
+        <button class="primary wide" onclick="saveShowcase()" style="margin-top: 20px;">Сохранить</button>
+      `;
+    }
+
+    function toggleShowcaseCard(cardId) {
+      const index = showcaseSelected.indexOf(cardId);
+      if (index !== -1) {
+        // Если уже выбрана — убираем
+        showcaseSelected.splice(index, 1);
+      } else {
+        // Если не выбрана — добавляем, но не больше 3
+        if (showcaseSelected.length >= 3) {
+          alert('Можно выбрать максимум 3 карты');
+          return;
+        }
+        showcaseSelected.push(cardId);
+      }
+      renderShowcaseSetup(); // Перерисовываем экран
+    }
+
+    async function saveShowcase() {
+      if (showcaseSelected.length !== 3) {
+        alert('Нужно выбрать ровно 3 карты (или оставить пустые слоты, если карт меньше)');
+        // В идеале разрешить меньше 3, но текущий бэкенд ждет ровно 3.
+        // Для упрощения пока требуем 3.
+      }
+      
+      await run(async () => {
+        try {
+          // Дополняем пустыми слотами (null), если выбрано меньше 3
+          const payload = [...showcaseSelected];
+          while (payload.length < 3) payload.push(null);
+          
+          await api('profile/showcase', { card_ids: payload });
+          $('notice').hidden = false; $('notice').textContent = 'Витрина обновлена!'; setTimeout(() => { $('notice').hidden = true; }, 3000);
+          await sync();
+          profileView(profile.id);
+        } catch (e) {
+          alert('Ошибка: ' + e.message);
+        }
+      });
     }
 
     function switchTab(nextTab) {
