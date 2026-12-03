@@ -1659,31 +1659,42 @@
       if (gameTicker) clearInterval(gameTicker);
       $('view').innerHTML = `
       <!-- ПАНЕЛЬ ПРОМОКОДА -->
-        <div style="background: #1e1a26; padding: 16px; border-radius: 16px; border: 1px solid #3a304a; margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; align-items: center;">
-          <div style="font-size: 15px; font-weight: 600; color: #fff;">Ввести промокод</div>
-          <input type="text" id="promo-code-input" placeholder="Ваш код..." style="width: 100%; padding: 12px; background: #0a0c10; border: 1px solid #3a304a; border-radius: 10px; color: #fff; font-family: 'Exo 2'; font-size: 16px; outline: none; text-align: center; text-transform: uppercase;">
-          <button id="promo-submit-btn" onclick="applyPromoCode()" class="primary wide" style="margin: 0; padding: 10px; border-radius: 10px;">Активировать</button>
+        <div style="background: #1e1a26; padding: 12px 16px; border-radius: 16px; border: 1px solid #3a304a; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+          <div style="font-size: 14px; font-weight: 600; color: #fff;">Ввести промокод</div>
+          <input type="text" id="promo-code-input" placeholder="Ваш код..." style="width: 100%; padding: 10px; background: #0a0c10; border: 1px solid #3a304a; border-radius: 10px; color: #fff; font-family: 'Exo 2'; font-size: 15px; outline: none; text-align: center; text-transform: uppercase;">
+          <button id="promo-submit-btn" onclick="applyPromoCode()" class="primary wide" style="margin: 0; padding: 8px; border-radius: 10px; font-size: 14px;">Активировать</button>
         </div>
-        <h2 style="margin-bottom: 20px;">Мини-игры</h2>
-        <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px;">
-          <div id="free-card-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
-            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 600; color: #fff; font-size: 18px;">Получить бесплатную карту</div><div style="font-size: 32px;">✨</div></div>
-            <div class="muted" id="game-wait" style="margin:0; font-size: 14px; font-weight: 600; color: #8a8299;">Загрузка...</div>
+        
+        <h2 style="margin-bottom: 12px; font-size: 18px;">Мини-игры</h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
+          
+          <!-- БЕСПЛАТНАЯ КАРТА -->
+          <div id="free-card-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
+            <div style="font-weight: 600; color: #fff; font-size: 15px;">Получить бесплатную карту</div>
+            <div class="muted" id="game-wait" style="margin:0; font-size: 12px; font-weight: 500; color: #8a8299;">Загрузка...</div>
           </div>
-          <div id="puzzle-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; position: relative; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
-            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 600; color: #fff; font-size: 18px;">Пазл</div><div style="font-size: 32px;">🧩</div></div>
-            <div style="font-size: 13px; color: #8a8299; line-height: 1.4;">Собери картинку из кусочков. Чем реже карта — тем больше кусков и сложнее собрать!</div>
-            <div id="game-puzzle-wait" style="font-size: 13px; font-weight: 600; color: #77cd91; margin-top: 4px;">Загрузка...</div>
+          
+          <!-- ПАЗЛ -->
+          <div id="puzzle-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; position: relative; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
+            <div style="font-weight: 600; color: #fff; font-size: 15px;">Пазл</div>
+            <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Собери картинку из кусочков.</div>
+            <div id="game-puzzle-wait" style="font-size: 12px; font-weight: 600; color: #77cd91; margin-top: 2px;">Загрузка...</div>
           </div>
-          <div id="quotes-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; position: relative; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
-            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 600; color: #fff; font-size: 18px;">Цитаты</div><div style="font-size: 32px;">💬</div></div>
-            <div style="font-size: 13px; color: #8a8299; line-height: 1.4;">Угадай персонажа по его фразе. Всего 3 раунда, но у тебя будет только 15 секунд на ответ!</div>
-            <div id="game-quotes-wait" style="font-size: 13px; font-weight: 600; color: #fbbf24; margin-top: 4px;">Загрузка...</div>
+          
+          <!-- ЦИТАТЫ -->
+          <div id="quotes-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; position: relative; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
+            <div style="font-weight: 600; color: #fff; font-size: 15px;">Цитаты</div>
+            <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Угадай персонажа по фразе.</div>
+            <div id="game-quotes-wait" style="font-size: 12px; font-weight: 600; color: #fbbf24; margin-top: 2px;">Загрузка...</div>
           </div>
-          <div id="craft-btn" class="game-card" onclick="craftView()" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; position: relative; transition: transform 0.1s;">
-            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 600; color: #fff; font-size: 18px;">Крафт карт</div><div style="font-size: 32px;">⚗️</div></div>
-            <div style="font-size: 13px; color: #8a8299; line-height: 1.4;">Обменивай повторки на карты более высокой редкости.</div>
+          
+          <!-- КРАФТ -->
+          <div id="craft-btn" class="game-card" onclick="craftView()" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; position: relative; transition: transform 0.1s;">
+            <div style="font-weight: 600; color: #fff; font-size: 15px;">Крафт карт</div>
+            <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Обменивай повторки на редкие карты.</div>
           </div>
+
         </div>
       `;
       let isOpening = false;
