@@ -252,7 +252,7 @@ def me(authorization: str | None = Header(default=None)):
 
         # Ищем самую последнюю сессию пазла (активную или завершенную — неважно)
         last_puzzle = c.execute('SELECT started_at FROM sessions WHERE user_id=? AND kind=? ORDER BY started_at DESC LIMIT 1', (uid, 'puzzle')).fetchone()
-        last_quotes = c.execute('SELECT started_at FROM sessions WHERE user_id=? AND kind=? AND done=1 ORDER BY started_at DESC LIMIT 1', (uid, 'quotes')).fetchone()
+        last_quotes = c.execute('SELECT started_at FROM sessions WHERE user_id=? AND kind=? ORDER BY started_at DESC LIMIT 1', (uid, 'quotes')).fetchone()
         
         # Кулдаун пазла считается от момента СТАРТА последней сессии
         puzzle_at = (last_puzzle['started_at'] + PUZZLE_COOLDOWN) if last_puzzle and last_puzzle['started_at'] else 0

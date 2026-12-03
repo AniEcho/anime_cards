@@ -714,9 +714,10 @@
       
       // Отменяем цитаты, если они были начаты и не завершены
       if (tab === 'games' && session) {
-        api('game/quotes/cancel', { session_id: session.id }).catch(() => {});
+        api('game/quotes/cancel', { session_id: session.id })
+          .then(() => sync())
+          .catch(() => {});
         session = null;
-        sync();
       }
 
       document.querySelectorAll('.puzzle-piece').forEach(el => {
@@ -1747,7 +1748,24 @@
     }
 
     async function startQuotesGame() {
-      await run(async () => { session = await api('game/quotes/start', {}); await sync(); renderSession(); });
+      const btn = $('quotes-btn');
+      if (btn) {
+          btn.style.pointerEvents = 'none';
+          btn.style.opacity = '0.5';
+          const waitText = $('game-quotes-wait');
+          if (waitText) waitText.innerHTML = 'Загрузка...';
+      }
+      
+      await run(async () => { 
+        try {
+          session = await api('game/quotes/start', {}); 
+          await sync(); 
+          renderSession(); 
+        } catch (e) {
+          if (btn) { btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }
+          error(e);
+        }
+      });
     }
      function renderSession() {
       clearInterval(ticker); 
