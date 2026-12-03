@@ -18,7 +18,9 @@
     html, body { margin: 0; padding: 0; background: radial-gradient(circle at top, #141824 0%, #0a0c10 100%); color: #e0dce8; font-family: 'Exo 2', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: 0.3px; overscroll-behavior-y: none; min-height: 100vh; width: 100%; max-width: 100vw; overflow-x: hidden; position: relative; }
     main { max-width: 650px; margin: 0 auto; padding: 18px 14px 120px; padding-top: max(18px, env(safe-area-inset-top)); width: 100%; max-width: 100vw; overflow-x: hidden; }
     .top-dashboard { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; margin-bottom: 16px; background: rgba(30, 26, 38, 0.6); border: 1px solid rgba(183, 117, 255, 0.2); border-radius: 16px; backdrop-filter: blur(10px); position: relative; z-index: 10; }
-    h2 { font-weight: 600; letter-spacing: 0.5px; }   
+    h1, h2, h3, h4, b, strong, th { font-weight: 600; }
+    button, input, select, textarea { font-family: 'Exo 2', system-ui, sans-serif; font-weight: 600; letter-spacing: 0.3px; }
+    h3 { font-weight: 600; letter-spacing: 0.3px; }
     .dash-profile-row { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 10px; }
     .dash-timers-block { display: flex; flex-direction: column; gap: 8px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(183,117,255,0.15); }
     .timer-text { font-size: 13px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; color: #b775ff; transition: color 0.25s ease; }
@@ -31,13 +33,13 @@
     .filter-dropdown-wrap { position: relative; flex: 1; min-width: 130px; }
     .filter-chip { background: #1e1a26; border: 1px solid #3a304a; color: #e0dce8; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 4px; transition: 0.2s; width: 100%; }
     .filter-chip.active { border-color: #b775ff; color: #fff; background: rgba(183, 117, 255, 0.15); }
-    .btn-reset { background: #2a1012; border: 1px solid #9b4c51; color: #ffc2c7; height: 36px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; font-weight: bold; gap: 4px; flex-shrink: 0; transition: 0.2s; }
+    .btn-reset { background: #2a1012; border: 1px solid #9b4c51; color: #ffc2c7; height: 36px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; font-weight: 600; gap: 4px; flex-shrink: 0; transition: 0.2s; }
     .btn-reset:active { transform: scale(0.95); }
     .filter-menu { display: none; position: absolute; top: 100%; left: 0; margin-top: 6px; width: 220px; background: #16121c; border: 1px solid #3a304a; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 9999; padding: 8px; flex-direction: column; max-height: 50vh; overflow-y: auto; }
     .filter-menu.active { display: flex; }
     .filter-option { padding: 8px 10px; cursor: pointer; border-radius: 6px; color: #8a8299; font-size: 13px; }
     .filter-option.active { background: #3a1a4a; color: #fff; }
-    button, select { font-family: 'Exo 2', inherit; font-weight: 600; font-size: 15px; color: #e0dce8; background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px; cursor: pointer; outline: none; transition: all 0.2s; }
+    button, select { font-family: 'Exo 2', system-ui, sans-serif; font-weight: 600; font-size: 15px; color: #e0dce8; background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px; cursor: pointer; outline: none; transition: all 0.2s; }
     button:active { transform: scale(0.98); }
     button:disabled { opacity: .5; cursor: default; }
     .primary { background: linear-gradient(135deg, #5a2a6e 0%, #3a1a4a 100%); border-color: #8e44ad; color: #fff; box-shadow: 0 4px 15px rgba(90, 42, 110, 0.4); }
@@ -47,7 +49,7 @@
     #result { margin-top: 14px; padding: 14px; border: 1px solid rgba(183, 117, 255, 0.3); border-radius: 12px; white-space: pre-line; background: #1a1225; }
     .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
     .quote { font-size: 18px; line-height: 1.5; padding: 18px; background: #1e1a26; border-left: 4px solid #b775ff; border-radius: 0 12px 12px 0; }
-    .timer { color: #de8aff; margin: 12px 0; font-size: 14px; font-weight: bold; }
+    .timer { color: #de8aff; margin: 12px 0; font-size: 14px; font-weight: 600; }
     footer { margin-top: 24px; color: #5a5066; font-size: 12px; text-align: center; }
     .card, .set-card { background: #16121c; border-radius: 12px; overflow: hidden; position: relative; display: flex; flex-direction: column; transition: transform 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
     .portrait, .set-card-img { aspect-ratio: 1 / 1.2; display: flex; align-items: flex-start; justify-content: center; position: relative; overflow: hidden; background: #0a0c10; }
@@ -82,9 +84,9 @@
       text-transform: uppercase;
       white-space: nowrap;
       padding: var(--rb-py) var(--rb-px);
-      border: 1px solid currentColor; /* Обводка берет цвет текста */
+      border: 1px solid currentColor;
       border-radius: 4px;
-      background: transparent !important; /* Убираем темный фон */
+      background: transparent !important;
       box-shadow: none;
       text-shadow: none;
     }
@@ -95,7 +97,6 @@
       --rb-px: 4px;
       letter-spacing: 0.2px;
     }
-
     /* Во флекс-карточках плашка не должна растягиваться */
     .tag, .set-card-rarity { align-self: flex-start; }
     .points, .set-card-points { color: #fbbf24; margin-top: 2px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 3px; }
@@ -113,11 +114,11 @@
     .sets-list { display: flex; flex-direction: column; gap: 8px; margin-top: 15px; }
     .set-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #1e1a26; border-radius: 12px; cursor: pointer; border: 1px solid #3a304a; transition: all 0.2s; }
     .set-row-title { font-weight: 600; font-size: 15px; color: #fff; }
-    .set-row-progress { font-weight: 900; font-size: 14px; }
+    .set-row-progress { font-weight: 600; font-size: 14px; }
     .set-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 15px; }
     .fab-main { position: fixed; bottom: 20px; right: 20px; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); border: 2px solid #de8aff; box-shadow: 0 0 20px rgba(183, 117, 255, 0.6); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 100; transition: transform 0.3s; }
     .fab-main.active { transform: rotate(45deg); }
-    .fab-avatar { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #fff; }
+    .fab-avatar { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; color: #fff; }
     .fab-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 12, 16, 0.8); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 90; }
     .fab-overlay.active { opacity: 1; pointer-events: auto; }
     .fab-menu { position: fixed; bottom: 20px; right: 20px; width: 64px; height: 64px; z-index: 99; pointer-events: none; }
@@ -131,10 +132,10 @@
     .fab-menu.active .fab-btn[data-tab="shop"] { transform: translate(-230px, -30px); }
     .fab-profile { position: fixed; bottom: 110px; right: 20px; display: flex; flex-direction: column; align-items: flex-end; z-index: 100; opacity: 0; pointer-events: none; transform: translateY(20px); transition: all 0.3s; max-width: 200px; background: rgba(22, 18, 28, 0.95); padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(183, 117, 255, 0.5); box-shadow: 0 5px 15px rgba(0,0,0,0.8); }
     .fab-profile.active { opacity: 1; transform: translateY(0); }
-    .fab-profile-name { font-size: 18px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fab-profile-name { font-size: 18px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fab-profile-stats { display: flex; gap: 8px; margin-top: 4px; width: 100%; justify-content: flex-end; }
-    .fab-rating { font-size: 14px; font-weight: 900; color: #fbbf24; }
-    .fab-cards { font-size: 11px; font-weight: 700; color: #b775ff; background: rgba(183, 117, 255, 0.2); padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(183,117,255,0.4);}
+    .fab-rating { font-size: 14px; font-weight: 600; color: #fbbf24; }
+    .fab-cards { font-size: 11px; font-weight: 600; color: #b775ff; background: rgba(183, 117, 255, 0.2); padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(183,117,255,0.4);}
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 12, 16, 0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 12px; }
     .modal-overlay.active { display: flex; }
     .reward-content { background: #1a1225; border: 1px solid rgba(183, 117, 255, 0.3); border-radius: 20px; width: 100%; max-width: 520px; padding: 24px 16px; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
@@ -166,7 +167,7 @@
         aspect-ratio: 1 / 1.35;
         display: flex; align-items: center; justify-content: center; 
         text-align: center; padding: 10px; 
-        font-weight: bold; color: #fff; background: #0a0c10;
+        font-weight: 600; color: #fff; background: #0a0c10;
     }
 
     /* Правая часть: занимает оставшееся место, но не вылезает */
@@ -187,7 +188,7 @@
         border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
         padding-bottom: 12px; 
         width: 100%; 
-        font-weight: 700; 
+        font-weight: 600; 
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -200,12 +201,13 @@
         letter-spacing: 0.5px; 
         color: #8a8299; 
         margin-bottom: 2px; 
-        white-space: nowrap; /* Запрещаем переносить текст */
+        white-space: nowrap;
+        font-weight: 500;
     }
     .reward-value { font-size: 13px; font-weight: 500; color: #fff; line-height: 1.2; white-space: nowrap; }
 
     /* Плашка редкости СПРАВА (уменьшена) */
-    .rarity-pill { display: inline-block; border: 1.5px solid currentColor; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(0,0,0,0.2); white-space: nowrap; }
+    .rarity-pill { display: inline-block; border: 1.5px solid currentColor; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(0,0,0,0.2); white-space: nowrap; }
     .puzzle-wrapper { position: relative; width: 100%; max-width: 100%; display: flex; flex-direction: column; align-items: center; padding: 0 10px; box-sizing: border-box; margin-top: 10px; margin-bottom: 60px; }
     .puzzle-area { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; background: rgba(0, 0, 0, 0.4); border: 1px dashed rgba(183, 117, 255, 0.5); border-radius: 12px; overflow: hidden; touch-action: none; z-index: 1; box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9); }
     .puzzle-grid { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; display: flex; flex-wrap: wrap; align-content: flex-start; }
@@ -236,7 +238,7 @@
     
     .quiz-header { 
         font-size: 12px; 
-        font-weight: 700; 
+        font-weight: 600; 
         color: #8a8299; 
         margin-bottom: 12px; 
         text-transform: uppercase;
@@ -260,7 +262,7 @@
     }
     .quiz-timer-text { 
         font-size: 12px; 
-        font-weight: 700; 
+        font-weight: 600; 
         color: #b775ff; 
         text-align: right; 
         letter-spacing: 0.5px; 
@@ -330,6 +332,7 @@
       gap: 0.1em; /* Расстояние между цифрой и искрой */
       line-height: 1;
     }
+    .locked-badge { position: absolute; top: 6px; left: 6px; z-index: 10; padding: 2px 6px; font-size: 9px; font-weight: 600; letter-spacing: 0.3px; line-height: 1.2; text-transform: uppercase; color: #ff6b6b; border: 1px solid #ff6b6b; border-radius: 4px; background: rgba(10,12,16,0.8); }
   </style>
 </head>
 <body>
@@ -337,21 +340,21 @@
      <header class="top-dashboard">
       <div class="dash-profile-row">
         <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
-          <div id="header-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; flex-shrink: 0; overflow: hidden;"></div>
+          <div id="header-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; color: #fff; flex-shrink: 0; overflow: hidden;"></div>
           <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0;">
-            <div id="header-name" style="font-size: 14px; font-weight: 700; color: #fff; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Загрузка...</div>
-            <div style="font-size: 12px; font-weight: 700; color: #fff; display: flex; gap: 4px; align-items: center; white-space: nowrap;"><span id="header-rating">#0 — 0</span></div>
+            <div id="header-name" style="font-size: 14px; font-weight: 600; color: #fff; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Загрузка...</div>
+            <div style="font-size: 12px; font-weight: 600; color: #fff; display: flex; gap: 4px; align-items: center; white-space: nowrap;"><span id="header-rating">#0 — 0</span></div>
           </div>
         </div>
         <div style="text-align: right; display: flex; flex-direction: column; gap: 1px; flex-shrink: 0;">
-          <div style="font-size: 13px; font-weight: 700; color: #e0dce8; text-transform: uppercase; letter-spacing: 0.5px;">Коллекция</div>
+          <div style="font-size: 13px; font-weight: 600; color: #e0dce8; text-transform: uppercase; letter-spacing: 0.5px;">Коллекция</div>
           <div id="stat-cards" style="font-size: 11px; font-weight: 500; color: #8a8299;">Собранных карт: 0 / 0</div>
           <div id="stat-animes" style="font-size: 11px; font-weight: 500; color: #8a8299;">Собранных аниме: 0 / 0</div>
         </div>
       </div>
       <div id="timers-header" class="dash-timers-block">
         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; background: rgba(183,117,255,0.05); border-radius: 8px; border: 1px solid rgba(183,117,255,0.1);">
-          <span style="font-size: 11px; font-weight: 700; color: #8a8299; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px;">Бесплатная карта</span>
+          <span style="font-size: 11px; font-weight: 600; color: #8a8299; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px;">Бесплатная карта</span>
           <span id="cd-free" class="timer-text">Загрузка...</span>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -487,7 +490,7 @@
       <h2 class="reward-title" style="color: #fbbf24; font-size: 20px; margin-bottom: 10px;">Промокод активирован!</h2>
       
       <!-- ИНФО ПАНЕЛЬ -->
-      <div id="promo-info-panel" style="text-align: center; font-size: 16px; margin-bottom: 15px; font-weight: bold;">
+      <div id="promo-info-panel" style="text-align: center; font-size: 16px; margin-bottom: 15px; font-weight: 600;">
         <div style="color: #8a8299; font-size: 13px; margin-bottom: 4px;">Осталось: <span id="promo-cards-left" style="color: #fff;">0</span></div>
         <div id="promo-result-rating" style="color: #fbbf24;">+0 Рейтинга</div>
       </div>
@@ -592,7 +595,7 @@
       const photoUrl = profile.photo_url;
       const getAvatarHtml = (size, fontSize) => {
         if (photoUrl) return `<img src="${esc(photoUrl)}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" alt="Avatar">`;
-        return `<div style="width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: ${fontSize}px; font-weight: 700; color: #fff;">${initial}</div>`;
+        return `<div style="width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: ${fontSize}px; font-weight: 600; color: #fff;">${initial}</div>`;
       };
       if ($('header-avatar')) $('header-avatar').innerHTML = getAvatarHtml(40, 18);
       if ($('header-name')) $('header-name').textContent = profile.name;
@@ -642,7 +645,7 @@
       const holoHtml = (!isMissing && (c.rarity === 'Легендарная' || c.rarity === 'Мифическая')) ? `<div class="holo-effect"></div>` : '';
       const rarityClass = `rarity-${c.rarity.replace(/\s+/g, '')}`;
       const lockedCount = (profile && profile.locked_cards && profile.locked_cards[c.id]) ? profile.locked_cards[c.id] : 0;
-      const lockedBadge = lockedCount > 0 ? `<div style="position: absolute; top: 6px; left: 6px; background: rgba(10,12,16,0.8); border: 2px solid #ff4444; color: #ff4444; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 900; z-index: 10; text-transform: uppercase;">В обмене</div>` : '';
+      const lockedBadge = lockedCount > 0 ? `<div class="locked-badge">В обмене</div>` : '';
 
       return `
         <article class="card ${rarityClass} ${isMissing ? 'missing' : ''}" onclick="openCardInfo(${c.id})">
@@ -674,7 +677,7 @@
             <div style="font-size: 13px; font-weight: 600; color: #fff; letter-spacing: 0.3px;">
               ${amount} <span style="color: #e0dce8;">${source}</span> <span style="color: #8a8299; margin: 0 4px;">→</span> 1 <span style="color: #e0dce8;">${target}</span>
             </div>
-            <div style="background: ${canCraft ? '#1b3a28' : '#2a1012'}; color: ${canCraft ? '#77cd91' : '#ffc2c7'}; padding: 3px 6px; border-radius: 6px; font-size: 11px; font-weight: bold; border: 1px solid ${canCraft ? '#4a7c59' : '#9b4c51'};">
+            <div style="background: ${canCraft ? '#1b3a28' : '#2a1012'}; color: ${canCraft ? '#77cd91' : '#ffc2c7'}; padding: 3px 6px; border-radius: 6px; font-size: 11px; font-weight: 600; border: 1px solid ${canCraft ? '#4a7c59' : '#9b4c51'};">
               ${totalDupes} дубл.
             </div>
           </div>
@@ -759,13 +762,13 @@
         const list = data.leaderboard;
         if (list.length === 0) { view.innerHTML = `<h2>Рейтинг</h2><p class="muted" style="text-align:center; margin-top: 20px;">Пока никто не собрал карт.</p>`; return; }
         const html = list.map(item => {
-          let rankStyle = 'color: #8a8299; font-size: 18px; font-weight: 900;'; 
-          if (item.rank === 1) rankStyle = 'color: #fbbf24; font-size: 24px; font-weight: 900; text-shadow: 0 0 15px rgba(251, 191, 36, 1), 0 0 30px rgba(251, 191, 36, 0.6);';
-          else if (item.rank === 2) rankStyle = 'color: #cbd5e1; font-size: 22px; font-weight: 900; text-shadow: 0 0 12px rgba(203, 213, 225, 1), 0 0 20px rgba(203, 213, 225, 0.5);';
-          else if (item.rank === 3) rankStyle = 'color: #d49a43; font-size: 20px; font-weight: 900; text-shadow: 0 0 8px rgba(212, 154, 67, 0.8);';
+          let rankStyle = 'color: #8a8299; font-size: 18px; font-weight: 600;'; 
+          if (item.rank === 1) rankStyle = 'color: #fbbf24; font-size: 24px; font-weight: 600; text-shadow: 0 0 15px rgba(251, 191, 36, 1), 0 0 30px rgba(251, 191, 36, 0.6);';
+          else if (item.rank === 2) rankStyle = 'color: #cbd5e1; font-size: 22px; font-weight: 600; text-shadow: 0 0 12px rgba(203, 213, 225, 1), 0 0 20px rgba(203, 213, 225, 0.5);';
+          else if (item.rank === 3) rankStyle = 'color: #d49a43; font-size: 20px; font-weight: 600; text-shadow: 0 0 8px rgba(212, 154, 67, 0.8);';
           let avatarSize = 32; if (item.rank === 1) avatarSize = 48; else if (item.rank === 2) avatarSize = 42; else if (item.rank === 3) avatarSize = 36;
           const initial = item.name.charAt(0).toUpperCase();
-          const avatarHtml = item.photo_url ? `<img src="${esc(item.photo_url)}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" alt="">` : `<span style="font-size: ${avatarSize * 0.45}px; font-weight: 700; color: #fff;">${initial}</span>`;
+          const avatarHtml = item.photo_url ? `<img src="${esc(item.photo_url)}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" alt="">` : `<span style="font-size: ${avatarSize * 0.45}px; font-weight: 600; color: #fff;">${initial}</span>`;
           return `
             <div class="set-row" style="padding: 10px 14px; gap: 10px; ${item.is_me ? 'border-color: #b775ff; background: rgba(183, 117, 255, 0.1);' : ''}">
               <div style="display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;">
@@ -773,9 +776,9 @@
                 <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                   <div style="width: ${avatarSize}px; height: ${avatarSize}px; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">${avatarHtml}</div>
                 </div>
-                <div style="font-weight: 700; color: #fff; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(item.name)} ${item.is_me ? '<span style="font-size:10px; color:#b775ff;">(Вы)</span>' : ''}</div>
+                <div style="font-weight: 600; color: #fff; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(item.name)} ${item.is_me ? '<span style="font-size:10px; color:#b775ff;">(Вы)</span>' : ''}</div>
               </div>
-              <div class="stars" style="font-weight: 700; color: #fff; font-size: 16px;">${item.rating.toLocaleString('ru-RU')}<i class="spark"></i></div>
+              <div class="stars" style="font-weight: 600; color: #fff; font-size: 16px;">${item.rating.toLocaleString('ru-RU')}<i class="spark"></i></div>
             </div>`;
         }).join('');
         view.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 15px;"><div><h2 style="margin:0;">Рейтинг</h2><p class="muted" style="margin:4px 0 0 0;">Топ-50 игроков по рейтингу</p></div></div><div class="sets-list">${html}</div>`;
@@ -835,14 +838,14 @@
           
           if (totalPages > 1) {
             const prevBtn = currentPage > 1 
-              ? `<button onclick="changePage(${currentPage - 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2); min-width: 110px;">← Назад</button>`
-              : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; min-width: 110px;">← Назад</button>`;
+              ? `<button onclick="changePage(${currentPage - 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 600; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2); min-width: 110px;">← Назад</button>`
+              : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 600; min-width: 110px;">← Назад</button>`;
 
             const nextBtn = currentPage < totalPages 
-              ? `<button onclick="changePage(${currentPage + 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2); min-width: 110px;">Далее →</button>`
-              : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; min-width: 110px;">Далее →</button>`;
+              ? `<button onclick="changePage(${currentPage + 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 600; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2); min-width: 110px;">Далее →</button>`
+              : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 600; min-width: 110px;">Далее →</button>`;
 
-            const pageText = `<span style="color: #e0dce8; font-size: 16px; font-weight: 800; text-align: center; letter-spacing: 0.5px;">${currentPage} из ${totalPages}</span>`;
+            const pageText = `<span style="color: #e0dce8; font-size: 16px; font-weight: 600; text-align: center; letter-spacing: 0.5px;">${currentPage} из ${totalPages}</span>`;
             
             html += `
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; width: 100%; padding: 0 4px;">
@@ -886,7 +889,7 @@
           `;
         }).join('');
         
-        view.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;"><button id="back-to-sets" style="padding:8px 12px; font-size:14px;">← Назад</button><div style="font-weight:bold; color:#aaa;">${esc(currentAnime)} · ${uniqueCollected}/${list.length}</div></div><div class="set-grid">${cardsHtml}</div>`;
+        view.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;"><button id="back-to-sets" style="padding:8px 12px; font-size:14px;">← Назад</button><div style="font-weight: 600; color:#aaa;">${esc(currentAnime)} · ${uniqueCollected}/${list.length}</div></div><div class="set-grid">${cardsHtml}</div>`;
         $('back-to-sets').onclick = () => { currentAnime = null; collection(); };
         return;
       }
@@ -1043,11 +1046,11 @@
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
             <h3 style="margin:0; font-size: 16px;">Выберите карты</h3>
-            <span id="trade-selected-count" style="font-size: 13px; color: #b775ff; font-weight: bold; background: rgba(183,117,255,0.1); padding: 4px 8px; border-radius: 6px;">Выбрано: 0 / 30</span>
+            <span id="trade-selected-count" style="font-size: 13px; color: #b775ff; font-weight: 600; background: rgba(183,117,255,0.1); padding: 4px 8px; border-radius: 6px;">Выбрано: 0 / 30</span>
           </div>
           ${filtersHtml}
           <div id="trade-inventory-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px;"></div>
-          <div id="trade-error-msg" style="color: #ff6b6b; font-size: 14px; text-align: center; font-weight: bold; display: none; margin-bottom: 10px;"></div>
+          <div id="trade-error-msg" style="color: #ff6b6b; font-size: 14px; text-align: center; font-weight: 600; display: none; margin-bottom: 10px;"></div>
           <button class="primary wide" onclick="submitTrade()" style="margin-top: 15px; box-shadow: 0 4px 20px rgba(183,117,255,0.4);">Предложить обмен</button>
         `;
         renderTradeInventory('trade-inventory-grid', true);
@@ -1063,7 +1066,7 @@
           
           <div style="background: #1e1a26; padding: 16px; border-radius: 16px; border: 1px solid #3a304a; margin-bottom: 20px;">
             <div style="font-size: 14px; color: #8a8299; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-              От: <span style="color: #b775ff; font-weight: 700; font-size: 15px; letter-spacing: 0.5px;">${activeTradeToAnswer.sender_username ? '@' + esc(activeTradeToAnswer.sender_username) : esc(activeTradeToAnswer.sender_name)}</span>
+              От: <span style="color: #b775ff; font-weight: 600; font-size: 15px; letter-spacing: 0.5px;">${activeTradeToAnswer.sender_username ? '@' + esc(activeTradeToAnswer.sender_username) : esc(activeTradeToAnswer.sender_name)}</span>
             </div>
             <div class="reward-label" style="font-size: 11px; margin-bottom: 10px; display: block;">ВАМ ПРЕДЛАГАЮТ (${activeTradeToAnswer.sender_cards_info.length}):</div>
             
@@ -1071,11 +1074,11 @@
               ${activeTradeToAnswer.sender_cards_info.map(c => `
                 <div style="width: 100px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; background: #16121c; position: relative;">
                    <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
-                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: 600; color: #fff;">${esc(c.name)}</div>`}
                    </div>
                    <div style="padding: 6px 4px; text-align: center; background: #16121c;">
-                     <div style="font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div>
-                     <div style="font-size: 9px; color: ${colors[c.rarity]}; font-weight: bold; margin-top: 4px;">${c.rarity}</div>
+                     <div style="font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div>
+                     <div style="font-size: 9px; color: ${colors[c.rarity]}; font-weight: 600; margin-top: 4px;">${c.rarity}</div>
                    </div>
                 </div>
               `).join('')}
@@ -1085,7 +1088,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;"><h3 style="margin:0; font-size: 16px;">Выберите карты взамен</h3></div>
           ${filtersHtml}
           <div id="trade-my-inventory-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px;"></div>
-          <div id="trade-answer-error" style="color: #ff6b6b; font-size: 14px; text-align: center; font-weight: bold; display: none; margin-bottom: 10px;"></div>
+          <div id="trade-answer-error" style="color: #ff6b6b; font-size: 14px; text-align: center; font-weight: 600; display: none; margin-bottom: 10px;"></div>
           <div style="display: flex; gap: 10px; width: 100%;">
             <button class="wide" style="background: #2a1012; border-color: #9b4c51; color: #ffc2c7; flex: 1; margin: 0;" onclick="declineTrade(currentTradeId)">Отклонить</button>
             <button class="primary wide" style="flex: 1; margin: 0;" onclick="acceptTrade()">Предложить</button>
@@ -1104,7 +1107,7 @@
           
           <div style="background: #1e1a26; padding: 16px; border-radius: 16px; border: 1px solid #3a304a; margin-bottom: 20px;">
             <div style="font-size: 14px; color: #8a8299; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-              Обмен с: <span style="color: #b775ff; font-weight: 700; font-size: 15px; letter-spacing: 0.5px;">${activeTradeToConfirm.receiver_username ? '@' + esc(activeTradeToConfirm.receiver_username) : esc(activeTradeToConfirm.receiver_name)}</span>
+              Обмен с: <span style="color: #b775ff; font-weight: 600; font-size: 15px; letter-spacing: 0.5px;">${activeTradeToConfirm.receiver_username ? '@' + esc(activeTradeToConfirm.receiver_username) : esc(activeTradeToConfirm.receiver_name)}</span>
             </div>
             
             <div class="reward-label" style="font-size: 11px; margin-bottom: 10px; display: block;">ВЫ ОТДАЕТЕ:</div>
@@ -1112,9 +1115,9 @@
               ${activeTradeToConfirm.sender_cards_info.map(c => `
                 <div style="width: 100px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; background: #16121c;">
                    <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
-                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: 600; color: #fff;">${esc(c.name)}</div>`}
                    </div>
-                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
+                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
                 </div>
               `).join('')}
             </div>
@@ -1124,9 +1127,9 @@
               ${activeTradeToConfirm.receiver_cards_info.map(c => `
                 <div style="width: 100px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; background: #16121c;">
                    <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
-                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: 600; color: #fff;">${esc(c.name)}</div>`}
                    </div>
-                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
+                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
                 </div>
               `).join('')}
             </div>
@@ -1148,7 +1151,7 @@
           
           <div style="background: #1e1a26; padding: 16px; border-radius: 16px; border: 1px solid #3a304a; margin-bottom: 20px;">
             <div style="font-size: 14px; color: #8a8299; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-              Обмен с: <span style="color: #b775ff; font-weight: 700; font-size: 15px; letter-spacing: 0.5px;">${activeTradeToConfirm.receiver_username ? '@' + esc(activeTradeToConfirm.receiver_username) : esc(activeTradeToConfirm.receiver_name)}</span>
+              Обмен с: <span style="color: #b775ff; font-weight: 600; font-size: 15px; letter-spacing: 0.5px;">${activeTradeToConfirm.receiver_username ? '@' + esc(activeTradeToConfirm.receiver_username) : esc(activeTradeToConfirm.receiver_name)}</span>
             </div>
             
             <div class="reward-label" style="font-size: 11px; margin-bottom: 10px; display: block;">ВЫ ОТДАЕТЕ:</div>
@@ -1156,9 +1159,9 @@
               ${activeTradeToConfirm.sender_cards_info.map(c => `
                 <div style="width: 100px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; background: #16121c;">
                    <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
-                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: 600; color: #fff;">${esc(c.name)}</div>`}
                    </div>
-                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
+                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
                 </div>
               `).join('')}
             </div>
@@ -1186,7 +1189,7 @@
           
           <div style="background: #1e1a26; padding: 16px; border-radius: 16px; border: 1px solid #3a304a; margin-bottom: 20px;">
             <div style="font-size: 14px; color: #8a8299; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-              Обмен с: <span style="color: #b775ff; font-weight: 700; font-size: 15px; letter-spacing: 0.5px;">${activeTradeToConfirm.sender_username ? '@' + esc(activeTradeToConfirm.sender_username) : esc(activeTradeToConfirm.sender_name)}</span>
+              Обмен с: <span style="color: #b775ff; font-weight: 600; font-size: 15px; letter-spacing: 0.5px;">${activeTradeToConfirm.sender_username ? '@' + esc(activeTradeToConfirm.sender_username) : esc(activeTradeToConfirm.sender_name)}</span>
             </div>
             
             <div class="reward-label" style="font-size: 11px; margin-bottom: 10px; display: block;">ВЫ ОТДАЕТЕ:</div>
@@ -1194,9 +1197,9 @@
               ${activeTradeToConfirm.receiver_cards_info.map(c => `
                 <div style="width: 100px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; background: #16121c;">
                    <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
-                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: 600; color: #fff;">${esc(c.name)}</div>`}
                    </div>
-                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
+                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
                 </div>
               `).join('')}
             </div>
@@ -1206,9 +1209,9 @@
               ${activeTradeToConfirm.sender_cards_info.map(c => `
                 <div style="width: 100px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; background: #16121c;">
                    <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
-                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+                     ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; padding: 4px; font-weight: 600; color: #fff;">${esc(c.name)}</div>`}
                    </div>
-                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
+                   <div style="padding: 6px 4px; text-align: center; background: #16121c;"><div style="font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">${esc(c.name)}</div></div>
                 </div>
               `).join('')}
             </div>
@@ -1216,7 +1219,7 @@
           
           <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
             <div style="text-align: center; padding: 15px; background: rgba(183,117,255,0.1); border: 1px solid #b775ff; border-radius: 12px;">
-              <div style="color: #b775ff; font-weight: 700; font-size: 15px;">Ожидайте ответа от отправителя</div>
+              <div style="color: #b775ff; font-weight: 600; font-size: 15px;">Ожидайте ответа от отправителя</div>
               <div style="color: #8a8299; font-size: 13px; margin-top: 4px;">Отменить обмен на этом этапе уже нельзя</div>
             </div>
           </div>
@@ -1277,17 +1280,17 @@
           const renderMiniCards = (cards, limit = 3) => {
             if (!cards.length) return '<span class="muted" style="font-size:12px;">Ожидается выбор</span>';
             let html = cards.slice(0, limit).map(c => `<div style="width: 35px; height: 45px; border-radius: 4px; overflow: hidden; border: 1px solid ${colors[c.rarity]}; flex-shrink: 0;"><img src="${esc(c.image)}" style="width:100%; height:100%; object-fit:cover;"></div>`).join('');
-            if (cards.length > limit) html += `<div style="width: 35px; height: 45px; border-radius: 4px; background: #2a2533; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; color: #fff; flex-shrink: 0; border: 1px solid #3a304a;">+${cards.length - limit}</div>`;
+            if (cards.length > limit) html += `<div style="width: 35px; height: 45px; border-radius: 4px; background: #2a2533; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #fff; flex-shrink: 0; border: 1px solid #3a304a;">+${cards.length - limit}</div>`;
             return html;
           };
 
           return `
             <div class="set-row" style="flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; cursor: pointer; border-color: ${statusColor}; background: ${isActionRequired ? 'rgba(183,117,255,0.05)' : '#1e1a26'};" onclick="openTradeDetails(${t.id})">
               <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div style="font-weight: 700; color: #fff; font-size: 14px;">
+                <div style="font-weight: 600; color: #fff; font-size: 14px;">
                   ${t.is_sender ? 'Вы ➔ ' + (t.receiver_username ? '@' + esc(t.receiver_username) : esc(t.receiver_name)) : (t.sender_username ? '@' + esc(t.sender_username) : esc(t.sender_name)) + ' ➔ Вы'}
                 </div>
-                <div style="font-size: 11px; color: ${statusColor}; font-weight: bold; text-transform: uppercase;">
+                <div style="font-size: 11px; color: ${statusColor}; font-weight: 600; text-transform: uppercase;">
                   ${statusText}
                 </div>
               </div>
@@ -1469,7 +1472,7 @@
         const borderColor = colors[c.rarity] || '#aaa';
         
         const isLocked = c.locked > 0;
-        const lockedBadge = isLocked ? `<div style="position: absolute; top: 6px; left: 6px; background: rgba(10,12,16,0.8); border: 2px solid #ff4444; color: #ff4444; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 900; z-index: 3; text-transform: uppercase;">В обмене</div>` : '';
+        const lockedBadge = isLocked ? `<div class="locked-badge" style="z-index:3">В обмене</div>` : '';
         
         let clickAction = '';
         if (isCreating && c.available === 0) {
@@ -1481,12 +1484,12 @@
         return `
           <div ${clickAction} style="border-radius: 10px; overflow: hidden; border: 2px solid ${isSelected ? '#b775ff' : borderColor}; background: #16121c; cursor: pointer; position: relative; transition: 0.2s; box-shadow: ${isSelected ? '0 0 15px rgba(183,117,255,0.4)' : 'none'};">
             ${lockedBadge}
-            ${isSelected ? `<div style="position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">${selectedCount}</div>` : ''}
+            ${isSelected ? `<div style="position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">${selectedCount}</div>` : ''}
             <div style="position: relative; width: 100%; aspect-ratio: 1/1.2; background: #0a0c10;">
-              ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; padding: 6px; font-weight: bold; color: #fff;">${esc(c.name)}</div>`}
+              ${c.image ? `<img src="${esc(c.image)}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">` : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; padding: 6px; font-weight: 600; color: #fff;">${esc(c.name)}</div>`}
             </div>
             <div style="padding: 8px 6px; text-align: center; background: #16121c;">
-              <div style="font-size: 12px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
+              <div style="font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
               <div style="margin-top: 2px;">${rarityBadgeHTML(c.rarity, true)}</div>
               <div style="font-size: 11px; color: #8a8299; margin-top: 2px;">Осталось: ${c.available - selectedCount}</div>
             </div>
@@ -1497,17 +1500,17 @@
       let paginationHtml = '';
       if (totalPages > 1) {
         const prevBtn = tradeCurrentPage > 1 
-          ? `<button onclick="changeTradePage(${tradeCurrentPage - 1}, '${containerId}', ${isCreating})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; min-width: 90px;">← Назад</button>`
-          : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; min-width: 90px;">← Назад</button>`;
+          ? `<button onclick="changeTradePage(${tradeCurrentPage - 1}, '${containerId}', ${isCreating})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; min-width: 90px;">← Назад</button>`
+          : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; min-width: 90px;">← Назад</button>`;
 
         const nextBtn = tradeCurrentPage < totalPages 
-          ? `<button onclick="changeTradePage(${tradeCurrentPage + 1}, '${containerId}', ${isCreating})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; min-width: 90px;">Далее →</button>`
-          : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; min-width: 90px;">Далее →</button>`;
+          ? `<button onclick="changeTradePage(${tradeCurrentPage + 1}, '${containerId}', ${isCreating})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; min-width: 90px;">Далее →</button>`
+          : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; min-width: 90px;">Далее →</button>`;
 
         paginationHtml = `
           <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; grid-column: 1/-1; width: 100%;">
             ${prevBtn}
-            <span style="color: #e0dce8; font-size: 14px; font-weight: 800;">${tradeCurrentPage} из ${totalPages}</span>
+            <span style="color: #e0dce8; font-size: 14px; font-weight: 600;">${tradeCurrentPage} из ${totalPages}</span>
             ${nextBtn}
           </div>
         `;
@@ -1655,28 +1658,28 @@
       $('view').innerHTML = `
       <!-- ПАНЕЛЬ ПРОМОКОДА -->
         <div style="background: #1e1a26; padding: 16px; border-radius: 16px; border: 1px solid #3a304a; margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; align-items: center;">
-          <div style="font-size: 15px; font-weight: 700; color: #fff;">Ввести промокод</div>
+          <div style="font-size: 15px; font-weight: 600; color: #fff;">Ввести промокод</div>
           <input type="text" id="promo-code-input" placeholder="Ваш код..." style="width: 100%; padding: 12px; background: #0a0c10; border: 1px solid #3a304a; border-radius: 10px; color: #fff; font-family: 'Exo 2'; font-size: 16px; outline: none; text-align: center; text-transform: uppercase;">
           <button id="promo-submit-btn" onclick="applyPromoCode()" class="primary wide" style="margin: 0; padding: 10px; border-radius: 10px;">Активировать</button>
         </div>
         <h2 style="margin-bottom: 20px;">Мини-игры</h2>
         <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px;">
           <div id="free-card-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
-            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 700; color: #fff; font-size: 18px;">Получить бесплатную карту</div><div style="font-size: 32px;">✨</div></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 600; color: #fff; font-size: 18px;">Получить бесплатную карту</div><div style="font-size: 32px;">✨</div></div>
             <div class="muted" id="game-wait" style="margin:0; font-size: 14px; font-weight: 600; color: #8a8299;">Загрузка...</div>
           </div>
           <div id="puzzle-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; position: relative; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
-            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 700; color: #fff; font-size: 18px;">Пазл</div><div style="font-size: 32px;">🧩</div></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 600; color: #fff; font-size: 18px;">Пазл</div><div style="font-size: 32px;">🧩</div></div>
             <div style="font-size: 13px; color: #8a8299; line-height: 1.4;">Собери картинку из кусочков. Чем реже карта — тем больше кусков и сложнее собрать!</div>
-            <div id="game-puzzle-wait" style="font-size: 13px; font-weight: bold; color: #77cd91; margin-top: 4px;">Загрузка...</div>
+            <div id="game-puzzle-wait" style="font-size: 13px; font-weight: 600; color: #77cd91; margin-top: 4px;">Загрузка...</div>
           </div>
           <div id="quotes-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; position: relative; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
-            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 700; color: #fff; font-size: 18px;">Цитаты</div><div style="font-size: 32px;">💬</div></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 600; color: #fff; font-size: 18px;">Цитаты</div><div style="font-size: 32px;">💬</div></div>
             <div style="font-size: 13px; color: #8a8299; line-height: 1.4;">Угадай персонажа по его фразе. Всего 3 раунда, но у тебя будет только 15 секунд на ответ!</div>
-            <div id="game-quotes-wait" style="font-size: 13px; font-weight: bold; color: #fbbf24; margin-top: 4px;">Загрузка...</div>
+            <div id="game-quotes-wait" style="font-size: 13px; font-weight: 600; color: #fbbf24; margin-top: 4px;">Загрузка...</div>
           </div>
           <div id="craft-btn" class="game-card" onclick="craftView()" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; position: relative; transition: transform 0.1s;">
-            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 700; color: #fff; font-size: 18px;">Крафт карт</div><div style="font-size: 32px;">⚗️</div></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-weight: 600; color: #fff; font-size: 18px;">Крафт карт</div><div style="font-size: 32px;">⚗️</div></div>
             <div style="font-size: 13px; color: #8a8299; line-height: 1.4;">Обменивай повторки на карты более высокой редкости.</div>
           </div>
         </div>
@@ -1701,7 +1704,7 @@
           } else {
             freeCard.onclick = null;
             const h = Math.floor(freeLeft / 3600); const m = Math.floor((freeLeft % 3600) / 60); const s = freeLeft % 60;
-            freeWait.innerHTML = `Следующая карта через: <span style="color:#b775ff; font-size: 16px; font-weight: 800;">${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}</span>`;
+            freeWait.innerHTML = `Следующая карта через: <span style="color:#b775ff; font-size: 16px; font-weight: 600;">${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}</span>`;
           }
         }
         const puzzleLeft = Math.ceil(Math.max(0, (profile.puzzle_at || 0) - now));
@@ -1717,7 +1720,7 @@
           if (isPuzzleReady) { puzzleWait.innerHTML = `Можно играть`; puzzleWait.style.color = '#77cd91'; puzzleWait.style.fontSize = '16px'; puzzleWait.style.fontWeight = 'bold'; }
           else {
             const h = Math.floor(puzzleLeft / 3600); const m = Math.floor((puzzleLeft % 3600) / 60); const s = puzzleLeft % 60;
-            puzzleWait.innerHTML = `Следующая игра через: <span style="color:#b775ff; font-size: 16px; font-weight: 800;">${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}</span>`;
+            puzzleWait.innerHTML = `Следующая игра через: <span style="color:#b775ff; font-size: 16px; font-weight: 600;">${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}</span>`;
             puzzleWait.style.color = '#8a8299';
           }
         }
@@ -1734,7 +1737,7 @@
           if (isQuotesReady) { quotesWait.innerHTML = `Можно играть`; quotesWait.style.color = '#fbbf24'; quotesWait.style.fontSize = '16px'; quotesWait.style.fontWeight = 'bold'; }
           else {
             const h = Math.floor(quotesLeft / 3600); const m = Math.floor((quotesLeft % 3600) / 60); const s = quotesLeft % 60;
-            quotesWait.innerHTML = `Следующая игра через: <span style="color:#b775ff; font-size: 16px; font-weight: 800;">${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}</span>`;
+            quotesWait.innerHTML = `Следующая игра через: <span style="color:#b775ff; font-size: 16px; font-weight: 600;">${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}</span>`;
             quotesWait.style.color = '#8a8299';
           }
         }
@@ -2113,10 +2116,10 @@
           <div style="border: 2px solid ${isSelected ? '#b775ff' : (colors[c.rarity] || '#aaa')}; background: #16121c; cursor: pointer; border-radius: 10px; overflow: hidden; opacity: ${isSelected ? 1 : 0.8};" onclick="toggleCraftCard(${c.id}, ${maxAllowed})">
             <div style="width: 100%; aspect-ratio: 1/1.2; background: #0a0c10; position: relative;">
                ${c.image ? `<img src="${esc(c.image)}" style="width:100%; height:100%; object-fit:cover; object-position:top;">` : ''}
-               ${selectedCount > 0 ? `<div style="position: absolute; top: 5px; right: 5px; background: #b775ff; color: #fff; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 10px;">${selectedCount}</div>` : ''}
+               ${selectedCount > 0 ? `<div style="position: absolute; top: 5px; right: 5px; background: #b775ff; color: #fff; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 10px;">${selectedCount}</div>` : ''}
             </div>
             <div style="padding: 6px 4px; text-align: center;">
-              <div style="font-size: 10px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
+              <div style="font-size: 10px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
               <div style="font-size: 9px; color: ${colors[c.rarity]}; margin-top: 2px;">${c.rarity}</div>
               <div style="font-size: 9px; color: #8a8299; margin-top: 2px;">${dupesText}</div>
             </div>
@@ -2131,11 +2134,11 @@
             ${amount} <span style="color:${colors[source]}; opacity: 0.9;">${source}</span> <span style="color:#8a8299; margin: 0 4px;">→</span> 1 <span style="color:${colors[target]}; opacity: 0.9;">${target}</span>
           </h2>
         </div>
-        <div style="font-size: 12px; margin-bottom: 10px; color: #b775ff; font-weight: bold;">Выбрано: ${craftSelected.length} / ${amount}</div>
+        <div style="font-size: 12px; margin-bottom: 10px; color: #b775ff; font-weight: 600;">Выбрано: ${craftSelected.length} / ${amount}</div>
         
         <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 8px;">${cardsHtml}</div>
         
-        <div id="craft-error" style="color: #ff6b6b; text-align: center; margin-top: 15px; font-size: 12px; font-weight: bold; display: none;"></div>
+        <div id="craft-error" style="color: #ff6b6b; text-align: center; margin-top: 15px; font-size: 12px; font-weight: 600; display: none;"></div>
         
         <button class="primary wide" style="margin-top: 15px; padding: 10px; font-size: 14px; border-radius: 10px; ${craftSelected.length === amount ? '' : 'opacity: 0.5; pointer-events: none;'}" onclick="doCraft()">Скрафтить</button>
         <button class="wide" style="margin-top: 8px; padding: 10px; font-size: 13px; background: #1e1a26; color: #aaa; border-radius: 10px;" onclick="openCraftSelection('${source}', '${target}', ${amount})">Сбросить выбор</button>
