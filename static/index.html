@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -207,36 +208,91 @@
     .puzzle-piece.placed { position: absolute !important; border-radius: 0; box-shadow: none; cursor: default; transform: none; }
     .puzzle-piece.locked { cursor: default; pointer-events: none; }
     /* --- НОВЫЕ СТИЛИ ДЛЯ ИГРЫ ЦИТАТЫ --- */
-    .quiz-container { display: flex; flex-direction: column; width: 100%; max-width: 600px; margin: 0 auto; padding: 10px 4px; text-align: left; }
-    .quiz-header { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 20px; }
+    .quiz-container { 
+        display: flex; 
+        flex-direction: column; 
+        width: 100%; 
+        max-width: 600px; 
+        margin: 0 auto; 
+        background: rgba(30, 26, 38, 0.4); 
+        border: 1px solid rgba(183, 117, 255, 0.15); 
+        border-radius: 20px; 
+        padding: 20px 16px; 
+        text-align: left; 
+        font-family: 'Manrope', sans-serif; 
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+    
+    .quiz-header { 
+        font-size: 12px; 
+        font-weight: 700; 
+        color: #8a8299; 
+        margin-bottom: 12px; 
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
     
     .quiz-quote {
-        font-size: 18px;
+        font-size: 16px;
         line-height: 1.5;
         color: #e0dce8;
-        margin-bottom: 24px;
+        margin-bottom: 20px;
         white-space: pre-line;
+        font-weight: 600;
     }
 
-    .quiz-timer-wrap { display: flex; flex-direction: column; gap: 6px; margin-bottom: 30px; }
-    .quiz-timer-text { font-size: 13px; font-weight: 700; color: #b775ff; text-align: right; letter-spacing: 0.5px; }
-    .quiz-timer-bg { width: 100%; height: 4px; background: #2a2533; border-radius: 2px; overflow: hidden; }
-    .quiz-timer-bar { height: 100%; background: #b775ff; width: 100%; transition: width 0.2s linear; }
+    .quiz-timer-wrap { 
+        display: flex; 
+        flex-direction: column; 
+        gap: 6px; 
+        margin-bottom: 24px; 
+    }
+    .quiz-timer-text { 
+        font-size: 12px; 
+        font-weight: 700; 
+        color: #b775ff; 
+        text-align: right; 
+        letter-spacing: 0.5px; 
+    }
+    .quiz-timer-bg { 
+        width: 100%; 
+        height: 4px; 
+        background: #2a2533; 
+        border-radius: 2px; 
+        overflow: hidden; 
+    }
+    .quiz-timer-bar { 
+        height: 100%; 
+        background: #b775ff; 
+        width: 100%; 
+        transition: width 0.2s linear; 
+    }
 
-    .quiz-options { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .quiz-options { 
+        display: flex; 
+        flex-direction: column; 
+        gap: 8px;
+        width: 100%; 
+    }
+    
     .quiz-btn {
-        background: #16121c;
-        border: 1px solid #3a304a;
-        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
         padding: 14px 16px;
         text-align: left;
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 600;
-        color: #fff;
+        color: #d1d5db;
         cursor: pointer;
-        transition: background 0.2s, border-color 0.2s;
+        transition: all 0.2s;
+        font-family: 'Manrope', sans-serif; 
     }
-    .quiz-btn:active { background: #2a1e35; border-color: #b775ff; }
+    .quiz-btn:active { 
+        background: rgba(183, 117, 255, 0.15); 
+        border-color: rgba(183, 117, 255, 0.4); 
+        color: #fff;
+    }
 
     /* Экран проигрыша */
     .quiz-end-screen { display: flex; flex-direction: column; text-align: left; width: 100%; padding: 10px 4px; }
@@ -1658,7 +1714,7 @@
     async function startQuotesGame() {
       await run(async () => { session = await api('game/quotes/start', {}); await sync(); renderSession(); });
     }
-    function renderSession() {
+     function renderSession() {
       clearInterval(ticker); 
       $('result').hidden = true;
       
@@ -1682,20 +1738,18 @@
       `;
 
       const offset = session.server_time - Date.now()/1000;
-      const totalTime = 15; // Максимальное время на вопрос
+      const totalTime = 15; 
 
       const tick = () => {
         const now = Date.now()/1000 + offset;
         const left = Math.max(0, session.deadline - now);
         
-        // Обновляем текст и полоску
         const numEl = $('quiz-timer-num');
         const barEl = $('quiz-timer-bar');
         
         if (numEl) numEl.textContent = Math.ceil(left);
         if (barEl) barEl.style.width = `${(left / totalTime) * 100}%`;
 
-        // Если время вышло
         if (left <= 0) {
           clearInterval(ticker); 
           document.querySelectorAll('.quiz-btn').forEach(b => b.disabled = true);
@@ -1703,8 +1757,8 @@
         }
       };
       
-      tick(); // Запускаем сразу
-      ticker = setInterval(tick, 50); // Обновляем плавно
+      tick(); 
+      ticker = setInterval(tick, 50); 
       
       document.querySelectorAll('.quiz-btn').forEach(b => {
         b.onclick = () => submit(Number(b.dataset.choice));
@@ -2238,7 +2292,7 @@
       // Применяем полученные карты (если нужно)
       sync(); 
     };
-    
+
     (async () => {
       try { 
         await sync(); 
