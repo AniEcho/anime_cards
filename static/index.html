@@ -863,10 +863,10 @@
             }
             const isMissing = c.count === 0;
             const rarityColor = colors[c.rarity] || '#aaa';
-            const bgHtml = c.image ? `<div class="card-bg" style="background-image: url('${esc(c.image)}')"></div>` : '';
+            const bgHtml = '';
             const contentHtml = c.image 
-                ? `<img src="${esc(c.image)}" style="width:100%; height:100%; object-fit:cover; object-position:top;">` 
-                : `<div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:10px; text-align:center; padding:4px;">${esc(c.name)}</div>`;
+                ? `<img src="${esc(c.image)}" style="width:100%; height:100%; object-fit:cover; object-position:top; position: relative; z-index: 1;">` 
+                : `<div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:10px; text-align:center; padding:4px; color: #fff; position: relative; z-index: 1;">${esc(c.name)}</div>`;
             const holoHtml = (!isMissing && (c.rarity === 'Легендарная' || c.rarity === 'Мифическая')) ? `<div class="holo-effect"></div>` : '';
 
             return `
@@ -1023,7 +1023,7 @@
           await api('profile/showcase', { card_ids: payload });
           $('notice').hidden = false; $('notice').textContent = 'Витрина обновлена!'; setTimeout(() => { $('notice').hidden = true; }, 3000);
           await sync();
-          profileView(profile.id);
+          openMyProfile();
         } catch (e) {
           alert('Ошибка: ' + e.message);
         }
