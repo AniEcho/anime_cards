@@ -602,7 +602,9 @@
 
     function show(next) {
       if (busy) return;
-      $('view').innerHTML = ''; 
+      
+      $('view').innerHTML = ''; // Очищаем экран
+
       clearInterval(ticker); clearInterval(puzzleTicker);
       if (tradesTicker) { clearInterval(tradesTicker); tradesTicker = null; }
       if (leaderboardTicker) { clearInterval(leaderboardTicker); leaderboardTicker = null; }
@@ -2227,9 +2229,17 @@
 
     (async () => {
       try { 
+        // 1. Сначала загружаем данные профиля
         await sync(); 
+        
+        // 2. Принудительно переключаем переменную на коллекцию
+        tab = 'collection';
+        
+        // 3. Показываем интерфейс
         show('collection'); 
         switchTab('mine'); 
+        
+        // 4. Запускаем таймеры
         setInterval(updateCooldowns, 1000); 
       }
       catch (e) { 
