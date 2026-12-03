@@ -489,20 +489,29 @@ def start_puzzle(body: PuzzleStart = None, authorization: str | None = Header(de
         if not img_path.exists(): raise HTTPException(404, f"Файл не найден: {card['image']}")
             
         img = Image.open(img_path).convert("RGBA")
+        
+        # --- ОПТИМИЗАЦИЯ ДЛЯ WEBP И СКОРОСТИ ---
+        # 1. Центрируем и обрезаем до квадрата
         width, height = img.size
         min_dim = min(width, height)
         img = img.crop(((width-min_dim)/2, (height-min_dim)/2, (width+min_dim)/2, (height+min_dim)/2))
         
-        piece_w = min_dim // grid_size
-        piece_h = min_dim // grid_size
+        # 2. Принудительно уменьшаем до 600x600 (быстро грузится и легко режется)
+        img = img.resize((600, 600), Image.Resampling.LANCZOS)
+        
+        # 3. Режем на куски и сохраняем в WEBP (сжатие 80%)
+        piece_w = 600 // grid_size
+        piece_h = 600 // grid_size
         pieces_b64 = []
         for r in range(grid_size):
             for c_idx in range(grid_size):
                 box = (c_idx*piece_w, r*piece_h, (c_idx+1)*piece_w, (r+1)*piece_h)
                 piece = img.crop(box)
                 buffered = io.BytesIO()
-                piece.save(buffered, format="PNG")
-                pieces_b64.append(f"data:image/png;base64,{base64.b64encode(buffered.getvalue()).decode()}")
+                # Сохраняем в WebP, качество 80 (идеальный баланс веса и качества)
+                piece.save(buffered, format="WEBP", quality=80, method=6)
+                # На фронтенде тоже нужно будет указать data:image/webp
+                pieces_b64.append(f"data:image/webp;base64,{base64.b64encode(buffered.getvalue()).decode()}")
                 
         shuffled_indices = list(range(grid_size * grid_size))
         random.shuffle(shuffled_indices)
