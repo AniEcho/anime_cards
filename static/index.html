@@ -333,6 +333,39 @@
       line-height: 1;
     }
     .locked-badge { position: absolute; top: 6px; left: 6px; z-index: 10; padding: 2px 6px; font-size: 9px; font-weight: 600; letter-spacing: 0.3px; line-height: 1.2; text-transform: uppercase; color: #ff6b6b; border: 1px solid #ff6b6b; border-radius: 4px; background: rgba(10,12,16,0.8); }
+    .game-card-new {
+        background: #1e1a26; 
+        border: 1px solid #3a304a; 
+        border-radius: 12px; 
+        padding: 12px 16px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: space-between;
+        cursor: pointer; 
+        position: relative; 
+        transition: transform 0.1s, filter 0.3s, opacity 0.3s;
+    }
+    .game-card-left {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+        min-width: 0;
+    }
+    .game-card-icon {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        color: #b775ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 12px;
+    }
+    .game-card-icon svg {
+        width: 100%;
+        height: 100%;
+    }
   </style>
 </head>
 <body>
@@ -1670,31 +1703,59 @@
         <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
           
           <!-- БЕСПЛАТНАЯ КАРТА -->
-          <div id="free-card-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
-            <div style="font-weight: 600; color: #fff; font-size: 15px;">Бесплатная карта</div>
-            <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Забери свою бесплатную карту.</div>
-            <div class="muted" id="game-wait" style="margin:0; font-size: 12px; font-weight: 500; color: #8a8299;">Загрузка...</div>
+          <div id="free-card-btn" class="game-card-new">
+            <div class="game-card-left">
+              <div style="font-weight: 600; color: #fff; font-size: 15px;">Бесплатная карта</div>
+              <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Забери свою бесплатную карту.</div>
+              <div class="muted" id="game-wait" style="margin-top: 4px; font-size: 12px; font-weight: 600; color: #8a8299;">Загрузка...</div>
+            </div>
+            <div class="game-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001" />
+                <path d="M15 4h1a1 1 0 0 1 1 1v3.5" />
+                <path d="M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374" />
+              </svg>
+            </div>
           </div>
           
           <!-- ПАЗЛ -->
-          <div id="puzzle-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; position: relative; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
-            <div style="font-weight: 600; color: #fff; font-size: 15px;">Пазл</div>
-            <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Собери картинку из кусочков.</div>
-            <div id="game-puzzle-wait" style="font-size: 12px; font-weight: 600; color: #77cd91; margin-top: 2px;">Загрузка...</div>
+          <div id="puzzle-btn" class="game-card-new">
+            <div class="game-card-left">
+              <div style="font-weight: 600; color: #fff; font-size: 15px;">Пазл</div>
+              <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Собери картинку из кусочков.</div>
+              <div id="game-puzzle-wait" style="margin-top: 4px; font-size: 12px; font-weight: 600; color: #77cd91;">Загрузка...</div>
+            </div>
+            <div class="game-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12">
+                <path fill="none" stroke="currentColor" stroke-linejoin="round" d="M11.39 5.73L9.73 4.07c.67-.15 1.17-.75 1.17-1.47 0-.83-.68-1.51-1.51-1.51-.72 0-1.31.5-1.47 1.17L6.27.61a.368.368 0 00-.53 0L4.07 2.27c.67.15 1.17.75 1.17 1.47 0 .83-.68 1.51-1.51 1.51-.72 0-1.31-.5-1.47-1.17L.61 5.73c-.15.15-.15.39 0 .53l1.66 1.66c-.67.16-1.17.76-1.17 1.47 0 .83.68 1.51 1.51 1.51.72 0 1.31-.5 1.47-1.17l1.66 1.66c.15.15.39.15.53 0l1.66-1.66c-.67-.15-1.18-.75-1.18-1.47 0-.83.68-1.51 1.51-1.51.72 0 1.31.5 1.47 1.17l1.66-1.66c.15-.14.15-.38 0-.53z"/>
+              </svg>
+            </div>
           </div>
           
           <!-- ЦИТАТЫ -->
-          <div id="quotes-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; position: relative; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
-            <div style="font-weight: 600; color: #fff; font-size: 15px;">Цитаты</div>
-            <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Угадай персонажа по фразе.</div>
-            <div id="game-quotes-wait" style="font-size: 12px; font-weight: 600; color: #fbbf24; margin-top: 2px;">Загрузка...</div>
+          <div id="quotes-btn" class="game-card-new">
+            <div class="game-card-left">
+              <div style="font-weight: 600; color: #fff; font-size: 15px;">Цитаты</div>
+              <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Угадай персонажа по фразе.</div>
+              <div id="game-quotes-wait" style="margin-top: 4px; font-size: 12px; font-weight: 600; color: #fbbf24;">Загрузка...</div>
+            </div>
+            <div class="game-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 612" fill="currentColor">
+                <path d="M153,229.5c-21.133,0-38.25,17.117-38.25,38.25S131.867,306,153,306c21.114,0,38.25-17.117,38.25-38.25S174.133,229.5,153,229.5z M306,229.5c-21.133,0-38.25,17.117-38.25,38.25S284.867,306,306,306c21.114,0,38.25-17.117,38.25-38.25S327.133,229.5,306,229.5z M459,229.5c-21.133,0-38.25,17.117-38.25,38.25S437.867,306,459,306s38.25-17.117,38.25-38.25S480.133,229.5,459,229.5z M306,0C137.012,0,0,119.875,0,267.75c0,84.514,44.848,159.751,114.75,208.826V612l134.047-81.339c18.552,3.061,37.638,4.839,57.203,4.839c169.008,0,306-119.875,306-267.75C612,119.875,475.008,0,306,0z M306,497.25c-22.338,0-43.911-2.601-64.643-7.019l-90.041,54.123l1.205-88.701C83.5,414.133,38.25,345.513,38.25,267.75c0-126.741,119.875-229.5,267.75-229.5c147.875,0,267.75,102.759,267.75,229.5S453.875,497.25,306,497.25z"/>
+              </svg>
+            </div>
           </div>
           
           <!-- КРАФТ -->
-          <div id="craft-btn" class="game-card" onclick="craftView()" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; position: relative; transition: transform 0.1s;">
-            <div style="font-weight: 600; color: #fff; font-size: 15px;">Крафт карт</div>
-            <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Обменивай повторки на редкие карты.</div>
-            <div style="font-size: 16px; font-weight: 600; color: #14b8a6; margin-top: 2px;">Нажми, что бы создать карту</div>
+          <div id="craft-btn" class="game-card-new" onclick="craftView()">
+            <div class="game-card-left">
+              <div style="font-weight: 600; color: #fff; font-size: 15px;">Крафт карт</div>
+              <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Обменивай повторки на редкие карты.</div>
+              <div style="margin-top: 4px; font-size: 16px; font-weight: 600; color: #14b8a6;">Нажми, чтобы создать карту</div>
+            </div>
+            <div class="game-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M241.91,118.1l-16-16a14,14,0,0,0-19.55-.23L154.13,49.64a14,14,0,0,0-.23-19.55l-16-16a14,14,0,0,0-19.8,0l-64,64a14,14,0,0,0,0,19.8l16,16a14,14,0,0,0,19.55.23L99.52,124,32.73,190.79a23,23,0,0,0,32.48,32.49L132,156.49l9.87,9.87a14,14,0,0,0,.23,19.55l16,16a14,14,0,0,0,19.8,0l64-64A14,14,0,0,0,241.91,118.1Zm-91.56,39.76-52.21-52.2,47.52-47.52,52.2,52.2ZM78.59,105.41l-16-16a2,2,0,0,1,0-2.83l64-64a2,2,0,0,1,2.83,0l16,16a2,2,0,0,1,0,2.83l-64,64A2,2,0,0,1,78.59,105.41ZM56.73,214.8a11,11,0,0,1-15.52-15.52L108,132.49,123.52,148Zm176.69-85.38-64,64a2,2,0,0,1-2.83,0l-16-16a2,2,0,0,1,0-2.83l64-64a2,2,0,0,1,2.83,0l16,16A2,2,0,0,1,233.42,129.42Z"/></svg>
+            </div>
           </div>
 
         </div>
@@ -1732,7 +1793,7 @@
           puzzleBtn.onclick = () => { if (isPuzzleReady) startPuzzleGame(); };
         }
         if (puzzleWait) {
-          if (isPuzzleReady) { puzzleWait.innerHTML = `Нажми, что бы играть`; puzzleWait.style.color = '#77cd91'; puzzleWait.style.fontSize = '16px'; puzzleWait.style.fontWeight = 'bold'; }
+          if (isPuzzleReady) { puzzleWait.innerHTML = `Нажми, чтобы играть`; puzzleWait.style.color = '#77cd91'; puzzleWait.style.fontSize = '16px'; puzzleWait.style.fontWeight = 'bold'; }
           else {
             const h = Math.floor(puzzleLeft / 3600); const m = Math.floor((puzzleLeft % 3600) / 60); const s = puzzleLeft % 60;
             puzzleWait.innerHTML = `Следующая игра через: <span style="color:#b775ff; font-size: 16px; font-weight: 600;">${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}</span>`;
@@ -1749,7 +1810,7 @@
           quotesBtn.onclick = () => { if (isQuotesReady) startQuotesGame(); };
         }
         if (quotesWait) {
-          if (isQuotesReady) { quotesWait.innerHTML = `Нажми, что бы играть`; quotesWait.style.color = '#fbbf24'; quotesWait.style.fontSize = '16px'; quotesWait.style.fontWeight = 'bold'; }
+          if (isQuotesReady) { quotesWait.innerHTML = `Нажми, чтобы играть`; quotesWait.style.color = '#fbbf24'; quotesWait.style.fontSize = '16px'; quotesWait.style.fontWeight = 'bold'; }
           else {
             const h = Math.floor(quotesLeft / 3600); const m = Math.floor((quotesLeft % 3600) / 60); const s = quotesLeft % 60;
             quotesWait.innerHTML = `Следующая игра через: <span style="color:#b775ff; font-size: 16px; font-weight: 600;">${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}</span>`;
