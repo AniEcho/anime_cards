@@ -585,8 +585,8 @@
         }
       };
       renderTimer('cd-free', profile.free_at, 'Можно получить карту');
-      renderTimer('cd-puzzle', profile.puzzle_at || 0, 'Можно играть');
-      renderTimer('cd-quotes', profile.quotes_at || 0, 'Можно играть');
+      renderTimer('cd-puzzle', profile.puzzle_at || 0, 'Нажми, что бы играть');
+      renderTimer('cd-quotes', profile.quotes_at || 0, 'Нажми, что бы играть');
     }
     
     async function refresh() {
@@ -1671,7 +1671,8 @@
           
           <!-- БЕСПЛАТНАЯ КАРТА -->
           <div id="free-card-btn" class="game-card" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; transition: transform 0.1s, filter 0.3s, opacity 0.3s;">
-            <div style="font-weight: 600; color: #fff; font-size: 15px;">Получить бесплатную карту</div>
+            <div style="font-weight: 600; color: #fff; font-size: 15px;">Бесплатная карта</div>
+            <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Забери свою бесплатную карту.</div>
             <div class="muted" id="game-wait" style="margin:0; font-size: 12px; font-weight: 500; color: #8a8299;">Загрузка...</div>
           </div>
           
@@ -1693,6 +1694,7 @@
           <div id="craft-btn" class="game-card" onclick="craftView()" style="background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; position: relative; transition: transform 0.1s;">
             <div style="font-weight: 600; color: #fff; font-size: 15px;">Крафт карт</div>
             <div style="font-size: 12px; color: #8a8299; line-height: 1.2;">Обменивай повторки на редкие карты.</div>
+            <div style="font-size: 16px; font-weight: 600; color: #14b8a6; margin-top: 2px;">Нажми, что бы создать карту</div>
           </div>
 
         </div>
@@ -1730,7 +1732,7 @@
           puzzleBtn.onclick = () => { if (isPuzzleReady) startPuzzleGame(); };
         }
         if (puzzleWait) {
-          if (isPuzzleReady) { puzzleWait.innerHTML = `Можно играть`; puzzleWait.style.color = '#77cd91'; puzzleWait.style.fontSize = '16px'; puzzleWait.style.fontWeight = 'bold'; }
+          if (isPuzzleReady) { puzzleWait.innerHTML = `Нажми, что бы играть`; puzzleWait.style.color = '#77cd91'; puzzleWait.style.fontSize = '16px'; puzzleWait.style.fontWeight = 'bold'; }
           else {
             const h = Math.floor(puzzleLeft / 3600); const m = Math.floor((puzzleLeft % 3600) / 60); const s = puzzleLeft % 60;
             puzzleWait.innerHTML = `Следующая игра через: <span style="color:#b775ff; font-size: 16px; font-weight: 600;">${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}</span>`;
@@ -1747,7 +1749,7 @@
           quotesBtn.onclick = () => { if (isQuotesReady) startQuotesGame(); };
         }
         if (quotesWait) {
-          if (isQuotesReady) { quotesWait.innerHTML = `Можно играть`; quotesWait.style.color = '#fbbf24'; quotesWait.style.fontSize = '16px'; quotesWait.style.fontWeight = 'bold'; }
+          if (isQuotesReady) { quotesWait.innerHTML = `Нажми, что бы играть`; quotesWait.style.color = '#fbbf24'; quotesWait.style.fontSize = '16px'; quotesWait.style.fontWeight = 'bold'; }
           else {
             const h = Math.floor(quotesLeft / 3600); const m = Math.floor((quotesLeft % 3600) / 60); const s = quotesLeft % 60;
             quotesWait.innerHTML = `Следующая игра через: <span style="color:#b775ff; font-size: 16px; font-weight: 600;">${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}</span>`;
