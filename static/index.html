@@ -544,49 +544,6 @@
       renderTimer('cd-quotes', profile.quotes_at || 0, 'Можно играть');
     }
 
-    function globalTick() {
-        if (!profile || !profile.server_time) return;
-        
-        // 1. Обновляем кулдауны в шапке (они есть всегда)
-        updateCooldowns();
-
-        // 2. Если мы в играх, обновляем таймер активной игры
-        if (tab === 'games') {
-            // Таймер цитат (обновляем, если есть активная сессия и мы на экране игры)
-            if (session && $('quiz-timer-num')) {
-                const offset = session.server_time - (Date.now() / 1000);
-                const left = Math.max(0, session.deadline - (Date.now() / 1000 + offset));
-                const numEl = $('quiz-timer-num');
-                const barEl = $('quiz-timer-bar');
-                if (numEl) numEl.textContent = Math.ceil(left);
-                if (barEl) barEl.style.width = `${(left / 15) * 100}%`;
-                
-                if (left <= 0) {
-                    // Время вышло
-                    session = null;
-                    document.querySelectorAll('.quiz-btn').forEach(b => b.disabled = true);
-                    showGameOver('Время вышло', 'Вы не успели ответить.');
-                }
-            }
-
-            // Таймер пазла
-            const puzzleTimerEl = $('puzzle-timer');
-            if (puzzleTimerEl && puzzleState && puzzleState.deadline) {
-                const offset = puzzleState.server_time - (Date.now() / 1000);
-                const left = Math.max(0, Math.ceil(puzzleState.deadline - (Date.now() / 1000 + offset)));
-                puzzleTimerEl.textContent = `Осталось: ${left} сек.`;
-                
-                if (left === 0) {
-                    puzzleState = null;
-                    document.querySelectorAll('.puzzle-piece').forEach(el => {
-                        if (el.parentElement === document.body) el.remove();
-                    });
-                    $('view').innerHTML = `<div style="text-align:center; padding: 40px 20px;"><h2 style="color: #ff6b6b;">Время вышло!</h2><p class="muted">Ты не успел собрать карту.</p><button class="primary wide" onclick="show('games')" style="margin-top: 20px;">Попробовать снова</button></div>`;
-                }
-            }
-        }
-    }
-
     async function refresh() {
       profile = await api('me');
       const initial = profile.name.charAt(0).toUpperCase();
@@ -1740,12 +1697,13 @@
           }
         }
       };
+      updateGameTimers(); gameTicker = setInterval(updateGameTimers, 1000); 
     }
 
     async function startQuotesGame() {
       await run(async () => { session = await api('game/quotes/start', {}); await sync(); renderSession(); });
     }
-     function renderSession() {
+    function renderSession() {
       clearInterval(ticker); 
       $('result').hidden = true;
       
@@ -1787,6 +1745,9 @@
           showGameOver('Время вышло', 'Вы не успели ответить.');
         }
       };
+      
+      tick(); 
+      ticker = setInterval(tick, 50); 
       
       document.querySelectorAll('.quiz-btn').forEach(b => {
         b.onclick = () => submit(Number(b.dataset.choice));
@@ -1872,7 +1833,24 @@
         el.addEventListener('mousedown', startDrag); el.addEventListener('touchstart', startDrag, { passive: false });
         tray.appendChild(el); puzzleState.items[i] = { el, placed: false, placedCell: null, originalIndex: i, locked: false };
       });
+      const offset = server_time - Date.now()/1000;
+      puzzleTicker = setInterval(() => {
+        const left = Math.max(0, Math.ceil(deadline - (Date.now()/1000 + offset)));
+        const timerEl = $('puzzle-timer');
+        if (timerEl) timerEl.textContent = `Осталось: ${left} сек.`;
+         if (left === 0) {
+          clearInterval(puzzleTicker); 
+          puzzleState = null;
+          
+          document.querySelectorAll('.puzzle-piece').forEach(el => {
+            if (el.parentElement === document.body) el.remove();
+          });
+          
+          $('view').innerHTML = `<div style="text-align:center; padding: 40px 20px;"><h2 style="color: #ff6b6b;">Время вышло!</h2><p class="muted">Ты не успел собрать карту.</p><button class="primary wide" onclick="show('games')" style="margin-top: 20px;">Попробовать снова</button></div>`;
+        }
+      }, 200);
     }
+
     let dragElement = null; let dragOffsetX = 0; let dragOffsetY = 0; let hoveredCell = null; let draggedFromCell = null;
     function startDrag(e) {
       if (!puzzleState) return;
@@ -2306,7 +2284,7 @@
         // Вместо ручного управления — просто вызываем switchTab
         switchTab('mine');
         
-        setInterval(globalTick, 1000);
+        setInterval(updateCooldowns, 1000); 
       }
       catch (e) { 
         console.error(e); 
