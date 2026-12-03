@@ -9,14 +9,14 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
   
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     
-    html, body { margin: 0; padding: 0; background: radial-gradient(circle at top, #141824 0%, #0a0c10 100%); color: #e0dce8; font-family: 'Rajdhani', system-ui, -apple-system, sans-serif; overscroll-behavior-y: none; min-height: 100vh; width: 100%; max-width: 100vw; overflow-x: hidden; position: relative; }
+    html, body { margin: 0; padding: 0; background: radial-gradient(circle at top, #141824 0%, #0a0c10 100%); color: #e0dce8; font-family: 'Exo 2', system-ui, -apple-system, sans-serif; overscroll-behavior-y: none; min-height: 100vh; width: 100%; max-width: 100vw; overflow-x: hidden; position: relative; }
     main { max-width: 650px; margin: 0 auto; padding: 18px 14px 120px; padding-top: max(18px, env(safe-area-inset-top)); width: 100%; max-width: 100vw; overflow-x: hidden; }
     .top-dashboard { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; margin-bottom: 16px; background: rgba(30, 26, 38, 0.6); border: 1px solid rgba(183, 117, 255, 0.2); border-radius: 16px; backdrop-filter: blur(10px); position: relative; z-index: 10; }    
     .dash-profile-row { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 10px; }
@@ -37,7 +37,7 @@
     .filter-menu.active { display: flex; }
     .filter-option { padding: 8px 10px; cursor: pointer; border-radius: 6px; color: #8a8299; font-size: 13px; }
     .filter-option.active { background: #3a1a4a; color: #fff; }
-    button, select { font-family: 'Rajdhani', inherit; font-weight: 600; font-size: 16px; color: #e0dce8; background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px; cursor: pointer; outline: none; transition: all 0.2s; }
+    button, select { font-family: 'Exo 2', inherit; font-weight: 600; font-size: 16px; color: #e0dce8; background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px; cursor: pointer; outline: none; transition: all 0.2s; }
     button:active { transform: scale(0.98); }
     button:disabled { opacity: .5; cursor: default; }
     .primary { background: linear-gradient(135deg, #5a2a6e 0%, #3a1a4a 100%); border-color: #8e44ad; color: #fff; box-shadow: 0 4px 15px rgba(90, 42, 110, 0.4); }
@@ -735,7 +735,7 @@
           return `
             <div class="set-row" style="padding: 10px 14px; gap: 10px; ${item.is_me ? 'border-color: #b775ff; background: rgba(183, 117, 255, 0.1);' : ''}">
               <div style="display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;">
-                <div style="${rankStyle} width: 28px; text-align: center; font-family: 'Rajdhani', sans-serif; flex-shrink: 0;">${item.rank}</div>
+                <div style="${rankStyle} width: 28px; text-align: center; font-family: 'Exo 2', sans-serif; flex-shrink: 0;">${item.rank}</div>
                 <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                   <div style="width: ${avatarSize}px; height: ${avatarSize}px; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">${avatarHtml}</div>
                 </div>
@@ -1007,7 +1007,7 @@
             <label class="reward-label" style="font-size: 11px; display: block; margin-bottom: 8px;">ВВЕДИТЕ @USERNAME</label>
             <div style="display: flex; align-items: center; background: #0a0c10; border: 1px solid #3a304a; border-radius: 12px; padding: 0 14px; transition: border-color 0.2s;" onfocusin="this.style.borderColor='#b775ff'" onfocusout="this.style.borderColor='#3a304a'">
               <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: #8a8299; margin-right: 8px; flex-shrink: 0;"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-              <input type="text" id="trade-target-name" placeholder="@username" style="flex: 1; background: transparent; border: none; color: #fff; font-family: 'Rajdhani'; font-size: 16px; outline: none; padding: 14px 0; font-weight: 600;">
+              <input type="text" id="trade-target-name" placeholder="@username" style="flex: 1; background: transparent; border: none; color: #fff; font-family: 'Exo 2'; font-size: 16px; outline: none; padding: 14px 0; font-weight: 600;">
             </div>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
@@ -1625,7 +1625,7 @@
       <!-- ПАНЕЛЬ ПРОМОКОДА -->
         <div style="background: #1e1a26; padding: 16px; border-radius: 16px; border: 1px solid #3a304a; margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; align-items: center;">
           <div style="font-size: 15px; font-weight: 700; color: #fff;">Ввести промокод</div>
-          <input type="text" id="promo-code-input" placeholder="Ваш код..." style="width: 100%; padding: 12px; background: #0a0c10; border: 1px solid #3a304a; border-radius: 10px; color: #fff; font-family: 'Rajdhani'; font-size: 16px; outline: none; text-align: center; text-transform: uppercase;">
+          <input type="text" id="promo-code-input" placeholder="Ваш код..." style="width: 100%; padding: 12px; background: #0a0c10; border: 1px solid #3a304a; border-radius: 10px; color: #fff; font-family: 'Exo 2'; font-size: 16px; outline: none; text-align: center; text-transform: uppercase;">
           <button id="promo-submit-btn" onclick="applyPromoCode()" class="primary wide" style="margin: 0; padding: 10px; border-radius: 10px;">Активировать</button>
         </div>
         <h2 style="margin-bottom: 20px;">Мини-игры</h2>
