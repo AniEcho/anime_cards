@@ -542,6 +542,7 @@
     if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor('#0a0c10'); tg.setBackgroundColor('#0a0c10'); }
     const auth = tg?.initData ? 'tma ' + tg.initData : 'dev';
 
+    let isSelectingShowcase = false;
     let profile, tab = 'collection', session = null, ticker = null, busy = false;
     let currentPage = 1;
     const CARDS_PER_PAGE = 8;
@@ -941,70 +942,28 @@
     let showcaseSelected = []; // Массив для выбранных карт (максимум 3)
 
     async function openShowcaseSetup() {
-      await sync(); // Обновляем данные
+      await sync();
       showcaseSelected = [];
+      isSelectingShowcase = true; // Включаем режим выбора
       
-      // Находим текущие карты в витрине (из глобального profile)
-      // Но проще начать с чистого листа или предзаполнить текущими
-      // Для простоты попросим пользователя выбрать заново.
+      if ($('timers-header')) $('timers-header').style.display = 'none';
+      if ($('collection-controls')) $('collection-controls').style.display = 'flex'; // Оставляем фильтры!
       
-      renderShowcaseSetup();
-    }
-
-    function renderShowcaseSetup() {
-      // Берем все карты игрока, где count > 0
-      let myCards = profile.cards.filter(c => c.count > 0);
-      
-      // Сортируем по редкости (как в коллекции)
-      const rarityWeight = { 'Мифическая': 6, 'Легендарная': 5, 'Эпическая': 4, 'Редкая': 3, 'Необычная': 2, 'Обычная': 1 };
-      myCards.sort((a, b) => (rarityWeight[b.rarity] || 0) - (rarityWeight[a.rarity] || 0));
-
-      const cardsHtml = myCards.map(c => {
-        const selectedIndex = showcaseSelected.indexOf(c.id);
-        const isSelected = selectedIndex !== -1;
-        const borderColor = colors[c.rarity] || '#aaa';
-        
-        return `
-          <div onclick="toggleShowcaseCard(${c.id})" style="border: 2px solid ${isSelected ? '#b775ff' : borderColor}; background: #16121c; cursor: pointer; border-radius: 10px; overflow: hidden; position: relative; transition: 0.2s; box-shadow: ${isSelected ? '0 0 15px rgba(183,117,255,0.4)' : 'none'};">
-            ${isSelected ? `<div style="position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">${selectedIndex + 1}</div>` : ''}
-            <div style="width: 100%; aspect-ratio: 1/1.2; background: #0a0c10; position: relative;">
-               ${c.image ? `<img src="${esc(c.image)}" style="width:100%; height:100%; object-fit:cover; object-position:top;">` : ''}
-            </div>
-            <div style="padding: 8px 6px; text-align: center; background: #16121c;">
-              <div style="font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
-              <div style="margin-top: 2px;">${rarityBadgeHTML(c.rarity, true)}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      $('view').innerHTML = `
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
-          <button onclick="profileView(profile.id)" style="padding: 6px 10px; font-size: 13px; border-radius: 8px;">← Назад</button>
-          <h2 style="margin:0; font-size: 18px; color: #fff;">Настройка витрины</h2>
-        </div>
-        <div style="font-size: 13px; color: #8a8299; margin-bottom: 15px;">Выберите до 3 карт. Они будут отображаться в вашем профиле.</div>
-        
-        <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 8px;">${cardsHtml}</div>
-        
-        <button class="primary wide" onclick="saveShowcase()" style="margin-top: 20px;">Сохранить</button>
-      `;
+      collection(); // Вызываем твою родную функцию коллекции!
     }
 
     function toggleShowcaseCard(cardId) {
       const index = showcaseSelected.indexOf(cardId);
       if (index !== -1) {
-        // Если уже выбрана — убираем
         showcaseSelected.splice(index, 1);
       } else {
-        // Если не выбрана — добавляем, но не больше 3
         if (showcaseSelected.length >= 3) {
           alert('Можно выбрать максимум 3 карты');
           return;
         }
         showcaseSelected.push(cardId);
       }
-      renderShowcaseSetup(); // Перерисовываем экран
+      collection(); // Перерисовываем коллекцию, чтобы обновились циферки
     }
 
     async function saveShowcase() {
@@ -1079,7 +1038,15 @@
           const startIdx = (currentPage - 1) * CARDS_PER_PAGE;
           const pageCards = myCards.slice(startIdx, startIdx + CARDS_PER_PAGE);
           
-          html += `<div class="grid" style="grid-template-columns: repeat(2, 1fr);">${pageCards.map(card).join('')}</div>`;
+          if (isSelectingShowcase) {
+            html += `<div class="grid" style="grid-template-columns: repeat(2, 1fr);">${pageCards.map(c => {
+                const selectedIdx = showcaseSelected.indexOf(c.id);
+                const isSel = selectedIdx !== -1;
+                return `<div onclick="toggleShowcaseCard(${c.id})" style="position: relative; cursor: pointer; border-radius: 12px; overflow: hidden; border: 2px solid ${isSel ? '#b775ff' : 'transparent'}; box-shadow: ${isSel ? '0 0 15px rgba(183,117,255,0.5)' : 'none'};">${card(c)}${isSel ? `<div style="position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; z-index: 10;">${selectedIdx+1}</div>` : ''}</div>`;
+            }).join('')}</div>`;
+          } else {
+            html += `<div class="grid" style="grid-template-columns: repeat(2, 1fr);">${pageCards.map(card).join('')}</div>`;
+          }
           
           if (totalPages > 1) {
             const prevBtn = currentPage > 1 
@@ -1100,6 +1067,10 @@
               </div>
             `;
           }
+        }
+        if (isSelectingShowcase) {
+          html += `<button class="primary wide" onclick="saveShowcase()" style="margin-top: 24px; box-shadow: 0 4px 20px rgba(183,117,255,0.4);">Сохранить витрину (${showcaseSelected.length}/3)</button>`;
+          html += `<button class="wide" onclick="isSelectingShowcase = false; show('collection')" style="margin-top: 8px; background: #1e1a26; border-color: #3a304a; color: #aaa;">Отмена</button>`;
         }
         view.innerHTML = html;
         return;
