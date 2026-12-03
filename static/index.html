@@ -36,7 +36,7 @@
     .filter-menu.active { display: flex; }
     .filter-option { padding: 8px 10px; cursor: pointer; border-radius: 6px; color: #8a8299; font-size: 13px; }
     .filter-option.active { background: #3a1a4a; color: #fff; }
-    button, select { font-family: 'Exo 2', inherit; font-weight: 600; font-size: 16px; color: #e0dce8; background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px; cursor: pointer; outline: none; transition: all 0.2s; }
+    button, select { font-family: 'Exo 2', inherit; font-weight: 600; font-size: 15px; color: #e0dce8; background: #1e1a26; border: 1px solid #3a304a; border-radius: 12px; padding: 12px; cursor: pointer; outline: none; transition: all 0.2s; }
     button:active { transform: scale(0.98); }
     button:disabled { opacity: .5; cursor: default; }
     .primary { background: linear-gradient(135deg, #5a2a6e 0%, #3a1a4a 100%); border-color: #8e44ad; color: #fff; box-shadow: 0 4px 15px rgba(90, 42, 110, 0.4); }
@@ -67,9 +67,9 @@
     .portrait img, .set-card-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .info, .set-card-info { padding: 12px 10px; background: #16121c; display: flex; flex-direction: column; gap: 4px; z-index: 2; border-top: 1px solid rgba(183, 117, 255, 0.1); min-height: 95px; justify-content: flex-start; }
     .name { font-weight: 600; font-size: 14px; color: #fff; margin: 0; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .set-card-name { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tag, .set-card-rarity { font-size: 9px; text-transform: uppercase; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; align-self: flex-start; font-weight: bold; }
-    .points, .set-card-points { color: #fbbf24; margin-top: 2px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 3px; }
+    .set-card-name { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tag, .set-card-rarity { font-size: 10px; text-transform: uppercase; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; align-self: flex-start; font-weight: 600; letter-spacing: 0.3px; }
+    .points, .set-card-points { color: #fbbf24; margin-top: 2px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 3px; }
     .missing { opacity: 0.8; }
     .missing .portrait img, .missing .set-card-img img { filter: grayscale(100%); opacity: 0.5; }
     .missing .info, .missing .set-card-info { opacity: 0.6; }
@@ -612,7 +612,7 @@
             <div class="name">${esc(c.name)}</div>
             <span class="tag" style="color:${rarityColor}">${esc(c.rarity)}</span>
             <div class="points" style="color: #b775ff;"><span class="stars">${c.points}<i class="spark"></i></span></div>
-            <div class="muted" style="font-size:10px; margin-top:2px; font-weight:600; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div>
+            <div class="muted" style="font-size:10px; margin-top:2px; font-weight:500; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div>
           </div>
         </article>
       `;
@@ -838,7 +838,7 @@
                 <div class="set-card-name" style="color:${isMissing ? '#666' : '#eee'}">${esc(c.name)}</div>
                 <span class="tag" style="color:${rarityColor}">${esc(c.rarity)}</span>
                 <div class="set-card-points" style="opacity: ${isMissing ? 0.3 : 1}; color: #b775ff; margin-top: 4px;"><span class="stars">${c.points}<i class="spark"></i></span></div>
-                <div class="muted" style="font-size:10px; margin-top:2px; font-weight:600; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div>
+                <div class="muted" style="font-size:10px; margin-top:2px; font-weight:500; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div>
               </div>
             </div>
           `;
