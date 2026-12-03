@@ -426,7 +426,7 @@
     <footer>Карты и цитаты в комплекте — тестовые. Анимаций нет.</footer>
   </main>
   
-  <div class="fab-overlay" id="fab-overlay" onclick="toggleFab(false)"></div>
+    <div class="fab-overlay" id="fab-overlay" onclick="event.stopPropagation(); toggleFab(false)"></div>
   <div class="fab-menu" id="fab-menu">
     <button class="fab-btn" data-tab="collection" onclick="show('collection'); toggleFab(false)"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 11H9v-2h8v2zm0-4H9V7h8v2z"/></svg></button>
     <button class="fab-btn" data-tab="games" onclick="show('games'); toggleFab(false)"><svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></button>
@@ -435,10 +435,9 @@
     <button class="fab-btn" data-tab="shop" onclick="show('shop'); toggleFab(false)"><svg viewBox="0 0 24 24"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg></button>
   </div>
   <div class="fab-main" id="fab-main" onclick="toggleFab()"><div class="fab-avatar" id="fab-avatar" style="overflow: hidden;">?</div></div>
-  <div class="fab-profile" id="fab-profile">
-    <div class="fab-profile-name" id="fab-name">Загрузка…</div>
-    <div class="fab-profile-stats"><span class="fab-rating" id="fab-rating">#0 — 0</span><span class="fab-cards" id="fab-cards">0/0</span></div>
-    <button onclick="profileView(profile.id); toggleFab(false);" class="primary wide" style="margin-top: 10px; padding: 8px; font-size: 13px;">Настроить витрину</button>
+    <div class="fab-profile" id="fab-profile" onclick="event.stopPropagation()">
+    <div class="fab-profile-name" id="fab-name" style="margin-bottom: 8px;">Загрузка…</div>
+    <button onclick="profileView(profile.id); toggleFab(false);" class="primary wide" style="margin-top: 0; padding: 10px; font-size: 14px; box-shadow: 0 4px 15px rgba(183, 117, 255, 0.4);">Настроить витрину</button>
   </div>
 
   <!-- МОДАЛКА НАГРАДЫ -->
