@@ -437,7 +437,7 @@
   <div class="fab-main" id="fab-main" onclick="toggleFab()"><div class="fab-avatar" id="fab-avatar" style="overflow: hidden;">?</div></div>
     <div class="fab-profile" id="fab-profile" onclick="event.stopPropagation()">
     <div class="fab-profile-name" id="fab-name" style="margin-bottom: 8px;">Загрузка…</div>
-    <button onclick="profileView(profile.id); toggleFab(false);" class="primary wide" style="margin-top: 0; padding: 10px; font-size: 14px; box-shadow: 0 4px 15px rgba(183, 117, 255, 0.4);">Настроить витрину</button>
+    <button onclick="openMyProfile(); toggleFab(false);" class="primary wide" style="margin-top: 0; padding: 10px; font-size: 14px; box-shadow: 0 4px 15px rgba(183, 117, 255, 0.4);">Настроить витрину</button>
   </div>
 
   <!-- МОДАЛКА НАГРАДЫ -->
@@ -820,6 +820,15 @@
       } catch (e) { console.error('Ошибка обновления лидерборда:', e); }
     }
     
+    async function openMyProfile() {
+        await sync(); // Обновляем данные с сервера (получаем актуальный profile.id)
+        if (profile && profile.id) {
+            profileView(profile.id);
+        } else {
+            alert("Ошибка загрузки профиля");
+        }
+    }
+
     async function profileView(userId) {
       // Останавливаем все фоновые обновления, чтобы нас не выкинуло
       if (tradesTicker) { clearInterval(tradesTicker); tradesTicker = null; }
