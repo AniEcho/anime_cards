@@ -703,12 +703,13 @@
       if (tradesTicker) { clearInterval(tradesTicker); tradesTicker = null; }
       if (leaderboardTicker) { clearInterval(leaderboardTicker); leaderboardTicker = null; }
       
-      // Отменяем пазл, если он был начат
+      // Отменяем пазл, если он был начат (и сразу обновляем таймеры)
       if (tab === 'games' && puzzleSession) { 
-        api('game/puzzle/cancel', { session_id: puzzleSession.session_id }).catch(() => {}); 
+        api('game/puzzle/cancel', { session_id: puzzleSession.session_id })
+          .then(() => sync()) // Ждем ответа сервера и обновляем профиль
+          .catch(() => {}); 
         puzzleSession = null; 
         puzzleState = null; 
-        sync(); 
       }
       
       // Отменяем цитаты, если они были начаты и не завершены
@@ -1836,7 +1837,12 @@
 
     async function startPuzzleGame() {
       const btn = $('puzzle-btn');
-      if (btn) { btn.style.pointerEvents = 'none'; btn.style.opacity = '0.5'; }
+      if (btn) { 
+          btn.style.pointerEvents = 'none'; 
+          btn.style.opacity = '0.5'; 
+          const waitText = $('game-puzzle-wait');
+          if (waitText) waitText.innerHTML = 'Генерация...'; 
+      }
       await run(async () => {
         try {
           const data = await api('game/puzzle/start', {});
