@@ -349,16 +349,23 @@ def get_profile(user_id: int, authorization: str | None = Header(default=None)):
         # Считаем аниме
         anime_stats = {}
         for card in cards:
+            if card['anime'] not in anime_stats:
+                anime_stats[card['anime']] = {'total': 0, 'collected': 0}
+            anime_stats[card['anime']]['total'] += 1
             if card['count'] > 0:
-                if card['anime'] not in anime_stats:
-                    anime_stats[card['anime']] = 0
-                anime_stats[card['anime']] += card['count']
+                anime_stats[card['anime']]['collected'] += 1
                 
-        total_animes = len(set(card['anime'] for card in cards))
-        collected_animes = len(anime_stats)
+        total_animes = len(anime_stats)
+        collected_animes = sum(1 for a in anime_stats.values() if a['collected'] == a['total'])
         
-        # Любимое аниме (то, где больше всего копий карт)
-        favorite_anime = max(anime_stats, key=anime_stats.get) if anime_stats else "Нет карт"
+        # Любимое аниме (считаем по общему количеству карт)
+        favorite_anime = "Нет карт"
+        max_cards = 0
+        for anime, stats in anime_stats.items():
+            total_cards_in_anime = sum(c['count'] for c in cards if c['anime'] == anime)
+            if total_cards_in_anime > max_cards:
+                max_cards = total_cards_in_anime
+                favorite_anime = anime
         
         # Собираем витрину
         showcase = []

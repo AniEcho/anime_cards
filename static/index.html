@@ -883,7 +883,11 @@
             `;
         };
 
-        const isMe = data.id === profile.id; // profile - глобальная переменная текущего юзера
+        let myTgId = profile?.id;
+        if (window.Telegram?.WebApp?.initDataUnsafe?.user?.id) {
+            myTgId = window.Telegram.WebApp.initDataUnsafe.user.id;
+        }
+        const isMe = Number(data.id) === Number(myTgId);
 
         $('view').innerHTML = `
           <div style="display: flex; flex-direction: column; gap: 15px;">
@@ -898,8 +902,8 @@
                     <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); overflow: hidden; border: 2px solid rgba(183, 117, 255, 0.4); box-shadow: 0 0 15px rgba(183, 117, 255, 0.2);">
                         ${avatarHtml}
                     </div>
-                    <div style="font-size: 15px; font-weight: 600; color: #fff; margin-top: 8px; word-break: break-word;">${esc(data.name)}</div>
-                    <div style="font-size: 12px; color: #8a8299; margin-top: 2px;">${data.username ? '@' + esc(data.username) : ''}</div>
+                    <div style="font-size: 15px; font-weight: 600; color: #fff; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-align: center;">${esc(data.name)}</div>
+                    <div style="font-size: 12px; color: #8a8299; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-align: center;">${data.username ? '@' + esc(data.username) : ''}</div>
                 </div>
 
                 <!-- Правая колонка: Карты -->
