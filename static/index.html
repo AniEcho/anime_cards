@@ -699,6 +699,11 @@
       if ($('tab-sets')) $('tab-sets').classList.toggle('active', nextTab === 'sets');
       const filterBar = $('filter-bar');
       if (filterBar) filterBar.style.display = nextTab === 'sets' ? 'none' : 'flex';
+  
+      const collectionControls = $('collection-controls');
+      const timersHeader = $('timers-header');
+      if (collectionControls) collectionControls.style.display = 'flex';
+      if (timersHeader) timersHeader.style.display = 'flex';
 
       collection(); 
     }
@@ -2236,31 +2241,15 @@
 
     (async () => {
       try { 
-        // 1. Ждем полной загрузки профиля с сервера
         await sync(); 
-        
-        // 2. Принудительно ставим вкладку в 'collection'
+    
         tab = 'collection';
         session = null;
         puzzleState = null;
         
-        // 3. Делаем видимыми панели управления и таймеры
-        const collectionControls = $('collection-controls'); 
-        const timersHeader = $('timers-header');
-        if (collectionControls) collectionControls.style.display = 'flex';
-        if (timersHeader) timersHeader.style.display = 'flex';
+        // Вместо ручного управления — просто вызываем switchTab
+        switchTab('mine');
         
-        // 4. Принудительно активируем вкладку "Мои карты"
-        collectionTab = 'mine';
-        currentAnime = null;
-        if ($('tab-mine')) $('tab-mine').classList.add('active');
-        if ($('tab-sets')) $('tab-sets').classList.remove('active');
-        if ($('filter-bar')) $('filter-bar').style.display = 'flex';
-        
-        // 5. Отрисовываем карточки напрямую!
-        collection(); 
-        
-        // 6. Запускаем таймеры
         setInterval(updateCooldowns, 1000); 
       }
       catch (e) { 
@@ -2272,7 +2261,6 @@
         if (document.visibilityState === 'visible' && tab === 'leaderboard') leaderboardView();
       });
     })();
-    
   </script>
 </body>
 </html>
