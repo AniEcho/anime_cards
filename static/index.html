@@ -2237,35 +2237,23 @@
       $('promo-modal').classList.remove('active');
       // Применяем полученные карты (если нужно)
       sync(); 
-    }
-
+    };
+    
     (async () => {
       try { 
         await sync(); 
-        
-        console.log('=== ДИАГНОСТИКА ===');
-        console.log('profile:', profile);
-        console.log('profile.cards:', profile?.cards);
-        console.log('collection-controls:', $('collection-controls'));
-        console.log('timers-header:', $('timers-header'));
-        console.log('filter-bar:', $('filter-bar'));
-        console.log('view:', $('view'));
-        
+    
         tab = 'collection';
         session = null;
         puzzleState = null;
         
+        // Вместо ручного управления — просто вызываем switchTab
         switchTab('mine');
-        
-        console.log('После switchTab:');
-        console.log('collection-controls style:', $('collection-controls')?.style.display);
-        console.log('filter-bar style:', $('filter-bar')?.style.display);
-        console.log('view.innerHTML:', $('view')?.innerHTML?.slice(0, 200));
         
         setInterval(updateCooldowns, 1000); 
       }
       catch (e) { 
-        console.error('ОШИБКА ИНИЦИАЛИЗАЦИИ:', e);
+        console.error(e); 
         $('result').hidden = false; 
         $('result').textContent = 'Не удалось войти: ' + e.message; 
       }
