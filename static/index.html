@@ -543,7 +543,7 @@
       renderTimer('cd-puzzle', profile.puzzle_at || 0, 'Можно играть');
       renderTimer('cd-quotes', profile.quotes_at || 0, 'Можно играть');
     }
-
+    
     async function refresh() {
       profile = await api('me');
       const initial = profile.name.charAt(0).toUpperCase();
@@ -1703,7 +1703,7 @@
     async function startQuotesGame() {
       await run(async () => { session = await api('game/quotes/start', {}); await sync(); renderSession(); });
     }
-    function renderSession() {
+     function renderSession() {
       clearInterval(ticker); 
       $('result').hidden = true;
       
@@ -1850,7 +1850,6 @@
         }
       }, 200);
     }
-
     let dragElement = null; let dragOffsetX = 0; let dragOffsetY = 0; let hoveredCell = null; let draggedFromCell = null;
     function startDrag(e) {
       if (!puzzleState) return;
