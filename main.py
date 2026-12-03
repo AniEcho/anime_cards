@@ -90,6 +90,19 @@ def initialize():
             pass
 
         try:
+            c.execute('ALTER TABLE users ADD COLUMN showcase_1 INTEGER DEFAULT NULL')
+        except sqlite3.OperationalError:
+            pass
+        try:
+            c.execute('ALTER TABLE users ADD COLUMN showcase_2 INTEGER DEFAULT NULL')
+        except sqlite3.OperationalError:
+            pass
+        try:
+            c.execute('ALTER TABLE users ADD COLUMN showcase_3 INTEGER DEFAULT NULL')
+        except sqlite3.OperationalError:
+            pass
+
+        try:
             c.execute('ALTER TABLE sessions ADD COLUMN started_at REAL')
         except sqlite3.OperationalError:
             pass
@@ -296,7 +309,7 @@ def leaderboard(authorization: str | None = Header(default=None)):
     with db() as c:
         uid = player(c, authorization)
         query = '''
-            SELECT u.id, u.name, u.photo_url, 
+            SELECT u.id, u.name, u.username, u.photo_url, 
                    SUM(CASE cards.rarity
                        WHEN 'Обычная' THEN 100 WHEN 'Необычная' THEN 250
                        WHEN 'Редкая' THEN 500 WHEN 'Эпическая' THEN 750
@@ -311,10 +324,93 @@ def leaderboard(authorization: str | None = Header(default=None)):
         result = []
         for i, row in enumerate(rows):
             result.append({
-                'rank': i + 1, 'name': row['name'], 'photo_url': row['photo_url'] or '',
+                'rank': i + 1, 'id': row['id'], 'name': row['name'], 'photo_url': row['photo_url'] or '',
+                'username': row['username'] or '',
                 'rating': row['rating'], 'is_me': row['id'] == uid
             })
         return {'leaderboard': result}
+
+@app.get('/api/profile/{user_id}')
+def get_profile(user_id: int, authorization: str | None = Header(default=None)):
+    with db() as c:
+        # Проверяем, что тот, кто запрашивает, авторизован
+        player(c, authorization)
+        
+        user_row = c.execute('SELECT * FROM users WHERE id=?', (user_id,)).fetchone()
+        if not user_row:
+            raise HTTPException(404, 'Игрок не найден')
+            
+        # Считаем рейтинг и собираем карты для витрины
+        cards = [card_dict(r) for r in c.execute('SELECT cards.*,COALESCE(inventory.count,0) AS count FROM cards LEFT JOIN inventory ON cards.id=inventory.card_id AND inventory.user_id=?', (user_id,))]
+        
+        total_rating = sum(x['count']*x['points'] for x in cards)
+        unique_cards = sum(x['count']>0 for x in cards)
+        
+        # Считаем аниме
+        anime_stats = {}
+        for card in cards:
+            if card['count'] > 0:
+                if card['anime'] not in anime_stats:
+                    anime_stats[card['anime']] = 0
+                anime_stats[card['anime']] += card['count']
+                
+        total_animes = len(set(card['anime'] for card in cards))
+        collected_animes = len(anime_stats)
+        
+        # Любимое аниме (то, где больше всего копий карт)
+        favorite_anime = max(anime_stats, key=anime_stats.get) if anime_stats else "Нет карт"
+        
+        # Собираем витрину
+        showcase = []
+        for slot in ['showcase_1', 'showcase_2', 'showcase_3']:
+            cid = user_row[slot]
+            if cid:
+                # Ищем карту в уже полученном списке cards
+                card = next((c for c in cards if c['id'] == cid), None)
+                if card:
+                    showcase.append(card)
+                else:
+                    showcase.append(None)
+            else:
+                showcase.append(None)
+                
+        return {
+            'id': user_row['id'],
+            'name': user_row['name'],
+            'username': user_row['username'] or '',
+            'photo_url': user_row['photo_url'] or '',
+            'rating': total_rating,
+            'unique_cards': unique_cards,
+            'total_cards': len(cards),
+            'animes': collected_animes,
+            'total_animes': total_animes,
+            'favorite_anime': favorite_anime,
+            'showcase': showcase
+        }
+
+@app.post('/api/profile/showcase')
+def save_showcase(body: dict, authorization: str | None = Header(default=None)):
+    with db() as c:
+        uid = player(c, authorization)
+        
+        # body должен содержать card_ids: [1, 2, 3] (где null означает пустой слот)
+        card_ids = body.get('card_ids', [])
+        
+        if len(card_ids) != 3:
+            raise HTTPException(400, 'Нужно передать ровно 3 карты (или null)')
+            
+        # Проверяем, что у игрока есть эти карты
+        for cid in card_ids:
+            if cid is not None:
+                inv = c.execute('SELECT count FROM inventory WHERE user_id=? AND card_id=?', (uid, cid)).fetchone()
+                if not inv or inv['count'] < 1:
+                    raise HTTPException(400, 'У вас нет одной из выбранных карт')
+                    
+        # Сохраняем
+        c.execute('UPDATE users SET showcase_1=?, showcase_2=?, showcase_3=? WHERE id=?', 
+                  (card_ids[0], card_ids[1], card_ids[2], uid))
+                  
+        return {'status': 'ok'}
 
 @app.post('/api/free')
 def free(authorization: str | None = Header(default=None)):
