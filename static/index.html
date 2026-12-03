@@ -281,14 +281,25 @@
     .quiz-end-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 8px; }
     .quiz-end-text { font-size: 15px; color: #8a8299; line-height: 1.5; margin-bottom: 24px; }
     .quiz-end-btn { background: transparent; border: 1px solid #3a304a; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; align-self: flex-start; }
-    .icon-spark {
-        color: #b775ff; 
-        text-shadow: 0 0 8px rgba(183,117,255,0.6); 
-        font-size: 18px; /* Увеличили размер */
-        line-height: 1;
-        display: inline-block;
-        vertical-align: middle; /* Выравнивание по центру */
-        /* Убрали margin-left и margin-right, отступы будем контролировать пробелами в HTML */
+    .spark {
+      display: inline-block;
+      width: 1em;                  /* Размер искры равен размеру шрифта */
+      height: 1em;
+      margin-left: 0.1em;          /* Маленький отступ от цифры */
+      flex: none;                  /* Чтобы не сжималась */
+      vertical-align: -0.1em;      /* Выравнивание по центру цифры */
+      background-color: #b775ff;   /* Фиолетовый цвет */
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 C13 7 17 11 24 12 C17 13 13 17 12 24 C11 17 7 13 0 12 C7 11 11 7 12 0Z'/%3E%3C/svg%3E") no-repeat center / contain;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 C13 7 17 11 24 12 C17 13 13 17 12 24 C11 17 7 13 0 12 C7 11 11 7 12 0Z'/%3E%3C/svg%3E") no-repeat center / contain;
+      filter: drop-shadow(0 0 4px rgba(183, 117, 255, 0.8)); /* Свечение */
+    }
+
+    /* Контейнер для flex-элементов (рейтинг, карточки) */
+    .stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.1em; /* Расстояние между цифрой и искрой */
+      line-height: 1;
     }
   </style>
 </head>
@@ -552,7 +563,7 @@
         else if (profile.rank === 2) { rankColor = '#cbd5e1'; rankGlow = 'text-shadow: 0 0 10px rgba(203, 213, 225, 0.6);'; }
         else if (profile.rank === 3) { rankColor = '#d49a43'; rankGlow = 'text-shadow: 0 0 10px rgba(212, 154, 67, 0.6);'; }
         let phraseHtml = phrase ? `<span style="color: #8a8299; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; max-width: 120px; vertical-align: middle; margin-left: 4px;">${phrase}</span>` : '';
-        $('header-rating').innerHTML = `<span style="color: ${rankColor}; ${rankGlow}">#${profile.rank}</span> <span style="color: #8a8299;">—</span> <span style="color: #fff;">${profile.rating.toLocaleString('ru-RU')}</span><span class="icon-spark">✦</span>`;
+        $('header-rating').innerHTML = `<span style="color: ${rankColor}; ${rankGlow}">#${profile.rank}</span> <span style="color: #8a8299;">—</span> <span class="stars" style="color: #fff;">${profile.rating.toLocaleString('ru-RU')}<i class="spark"></i></span>`;
       }
       if ($('stat-cards')) $('stat-cards').textContent = `Собранных карт: ${profile.unique} / ${profile.cards.length}`;
       if ($('stat-animes')) {
@@ -569,7 +580,7 @@
         if (profile.rank === 1) { rankColor = '#fbbf24'; rankGlow = 'text-shadow: 0 0 10px rgba(251, 191, 36, 0.6);'; }
         else if (profile.rank === 2) { rankColor = '#cbd5e1'; rankGlow = 'text-shadow: 0 0 10px rgba(203, 213, 225, 0.6);'; }
         else if (profile.rank === 3) { rankColor = '#d49a43'; rankGlow = 'text-shadow: 0 0 10px rgba(212, 154, 67, 0.6);'; }
-        $('fab-rating').innerHTML = `<span style="color: ${rankColor}; ${rankGlow}">#${profile.rank}</span> <span style="color: #8a8299;">—</span> <span style="color: #fff;">${profile.rating.toLocaleString('ru-RU')}</span><span class="icon-spark">✦</span>`;
+        $('fab-rating').innerHTML = `<span style="color: ${rankColor}; ${rankGlow}">#${profile.rank}</span> <span style="color: #8a8299;">—</span> <span class="stars" style="color: #fff;">${profile.rating.toLocaleString('ru-RU')}<i class="spark"></i></span>`;
       }
       if ($('fab-cards')) $('fab-cards').textContent = `${profile.unique} / ${profile.cards.length}`;
       updateCooldowns();
@@ -578,28 +589,18 @@
     function card(c, showMissing = false) {
       const isMissing = c.count === 0;
       const rarityColor = colors[c.rarity] || '#aaa';
-      
       const showImage = c.image && (!isMissing || showMissing);
-      
       const bgHtml = showImage ? `<div class="card-bg" style="background-image: url('${esc(c.image)}')"></div>` : '';
       let contentHtml = '';
-      
       if (showImage) {
         contentHtml = `<div class="card-loading-bg"></div><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.name)}" style="opacity: 0; transition: opacity 0.3s ease;" onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';">`;
       } else {
         contentHtml = `${bgHtml}<div class="no-image-text">${esc(c.name)}</div>`;
       }
-      
       const holoHtml = (!isMissing && (c.rarity === 'Легендарная' || c.rarity === 'Мифическая')) ? `<div class="holo-effect"></div>` : '';
       const rarityClass = `rarity-${c.rarity.replace(/\s+/g, '')}`;
-      
-      // Проверяем, есть ли карта в обмене
       const lockedCount = (profile && profile.locked_cards && profile.locked_cards[c.id]) ? profile.locked_cards[c.id] : 0;
-      
-      // Плашка "В ОБМЕНЕ" (только если карта в обмене)
-      const lockedBadge = lockedCount > 0 
-        ? `<div style="position: absolute; top: 6px; left: 6px; background: rgba(10,12,16,0.8); border: 2px solid #ff4444; color: #ff4444; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 900; z-index: 10; text-transform: uppercase;">В обмене</div>` 
-        : '';
+      const lockedBadge = lockedCount > 0 ? `<div style="position: absolute; top: 6px; left: 6px; background: rgba(10,12,16,0.8); border: 2px solid #ff4444; color: #ff4444; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 900; z-index: 10; text-transform: uppercase;">В обмене</div>` : '';
 
       return `
         <article class="card ${rarityClass} ${isMissing ? 'missing' : ''}" onclick="openCardInfo(${c.id})">
@@ -610,7 +611,7 @@
           <div class="info">
             <div class="name">${esc(c.name)}</div>
             <span class="tag" style="color:${rarityColor}">${esc(c.rarity)}</span>
-            <div class="points" style="color: #b775ff; display: flex; align-items: center;">${c.points}<span class="icon-spark">✦</span></div>
+            <div class="points" style="color: #b775ff;"><span class="stars">${c.points}<i class="spark"></i></span></div>
             <div class="muted" style="font-size:10px; margin-top:2px; font-weight:600; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div>
           </div>
         </article>
@@ -732,7 +733,7 @@
                 </div>
                 <div style="font-weight: 700; color: #fff; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(item.name)} ${item.is_me ? '<span style="font-size:10px; color:#b775ff;">(Вы)</span>' : ''}</div>
               </div>
-              <div style="font-weight: 700; color: #fff; font-size: 16px; display: flex; align-items: center;">${item.rating.toLocaleString('ru-RU')}<span class="icon-spark">✦</span></div>
+              <div class="stars" style="font-weight: 700; color: #fff; font-size: 16px;">${item.rating.toLocaleString('ru-RU')}<i class="spark"></i></div>
             </div>`;
         }).join('');
         view.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 15px;"><div><h2 style="margin:0;">Рейтинг</h2><p class="muted" style="margin:4px 0 0 0;">Топ-50 игроков по рейтингу</p></div></div><div class="sets-list">${html}</div>`;
@@ -791,19 +792,16 @@
           html += `<div class="grid" style="grid-template-columns: repeat(2, 1fr);">${pageCards.map(card).join('')}</div>`;
           
           if (totalPages > 1) {
-            // Кнопка "Назад"
             const prevBtn = currentPage > 1 
               ? `<button onclick="changePage(${currentPage - 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2); min-width: 110px;">← Назад</button>`
               : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; min-width: 110px;">← Назад</button>`;
 
-            // Кнопка "Далее"
             const nextBtn = currentPage < totalPages 
               ? `<button onclick="changePage(${currentPage + 1})" style="background: #1e1a26; border: 1px solid #b775ff; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; transition: 0.2s; box-shadow: 0 0 10px rgba(183,117,255,0.2); min-width: 110px;">Далее →</button>`
               : `<button disabled style="background: transparent; border: 1px solid #3a304a; color: #5a5066; padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 700; min-width: 110px;">Далее →</button>`;
 
-            // Центральный текст (стал больше и ярче)
             const pageText = `<span style="color: #e0dce8; font-size: 16px; font-weight: 800; text-align: center; letter-spacing: 0.5px;">${currentPage} из ${totalPages}</span>`;
-            // Собираем всё вместе
+            
             html += `
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; width: 100%; padding: 0 4px;">
                 ${prevBtn}
@@ -839,7 +837,7 @@
               <div class="set-card-info">
                 <div class="set-card-name" style="color:${isMissing ? '#666' : '#eee'}">${esc(c.name)}</div>
                 <span class="tag" style="color:${rarityColor}">${esc(c.rarity)}</span>
-                <div class="set-card-points" style="opacity: ${isMissing ? 0.3 : 1}; color: #b775ff; margin-top: 4px; display: flex; align-items: center;">${c.points}<span class="icon-spark">✦</span></div>
+                <div class="set-card-points" style="opacity: ${isMissing ? 0.3 : 1}; color: #b775ff; margin-top: 4px;"><span class="stars">${c.points}<i class="spark"></i></span></div>
                 <div class="muted" style="font-size:10px; margin-top:2px; font-weight:600; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div>
               </div>
             </div>
@@ -1980,20 +1978,17 @@
       const rarityColor = colors[c.rarity] || '#aaa';
       c.count = count;
       
-      // Вставляем ТОЛЬКО фото
       const imgHtml = c.image 
         ? `<img src="${esc(c.image)}" alt="${esc(c.name)}">` 
         : `<div class="no-img">${esc(c.name)}</div>`;
         
       $('reward-card-img-container').innerHTML = imgHtml;
-      // Красим рамку вокруг фото
       $('reward-card-img-container').style.borderColor = rarityColor;
       $('reward-card-img-container').style.boxShadow = `0 0 15px ${rarityColor}66`;
 
-      $('reward-subtitle').innerHTML = `<span style="color:#b775ff; font-weight:600;">+${c.points}</span><span class="icon-spark">✦</span> <span style="color:#8a8299; font-weight:600; font-size: 13px;">рейтинга</span>`;
+      $('reward-subtitle').innerHTML = `<span class="stars" style="color:#b775ff; font-weight:600;">+${c.points}<i class="spark"></i></span> <span style="color:#8a8299; font-weight:600; font-size: 13px;">рейтинга</span>`;
       $('reward-name').textContent = c.name;
       $('reward-anime').textContent = c.anime;
-      // Заполняем овал редкости СПРАВА
       $('reward-rarity').textContent = c.rarity; 
       $('reward-rarity').style.color = rarityColor;
       $('reward-count').textContent = `${count} шт.`; 
@@ -2006,20 +2001,17 @@
 
       const rarityColor = colors[c.rarity] || '#aaa';
 
-      // Вставляем ТОЛЬКО фото
       const imgHtml = c.image 
         ? `<img src="${esc(c.image)}" alt="${esc(c.name)}">` 
         : `<div class="no-img">${esc(c.name)}</div>`;
         
       $('info-card-img-container').innerHTML = imgHtml;
-      // Красим рамку вокруг фото
       $('info-card-img-container').style.borderColor = rarityColor;
       $('info-card-img-container').style.boxShadow = `0 0 15px ${rarityColor}66`;
 
-      $('info-card-points').innerHTML = `<span style="color:#b775ff; font-weight:600;">${c.points}</span><span class="icon-spark">✦</span> <span style="color:#8a8299; font-weight:600; font-size: 13px;">рейтинга</span>`;
+      $('info-card-points').innerHTML = `<span class="stars" style="color:#b775ff; font-weight:600;">${c.points}<i class="spark"></i></span> <span style="color:#8a8299; font-weight:600; font-size: 13px;">рейтинга</span>`;
       $('info-card-name').textContent = c.name;
       $('info-card-anime').textContent = c.anime;
-      // Заполняем овал редкости СПРАВА
       $('info-card-rarity').textContent = c.rarity;
       $('info-card-rarity').style.color = rarityColor;
       $('info-card-count').textContent = `${c.count} шт.`;
@@ -2212,7 +2204,6 @@
 
       const cardData = promoState.cards[promoState.currentIndex];
       
-      // Оборачиваем в контейнер для свайпа
       area.innerHTML = `
         <div id="swipe-card-wrapper" style="position: absolute; width: 180px; cursor: grab; transition: transform 0.1s ease-out;">
           ${card(cardData, true)}
@@ -2220,14 +2211,11 @@
       `;
       
       const wrapper = $('swipe-card-wrapper');
-      // Отключаем клик по карточке (чтобы не открывалась инфа при свайпе)
       wrapper.querySelector('.card').onclick = null; 
       
-      // Добавляем обработчики свайпа
       wrapper.addEventListener('touchstart', startSwipe, { passive: true });
       wrapper.addEventListener('touchend', endSwipe);
       
-      // Для теста на ПК
       wrapper.addEventListener('mousedown', startSwipe);
       document.addEventListener('mouseup', endSwipe);
     }
