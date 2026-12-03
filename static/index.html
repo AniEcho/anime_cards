@@ -900,9 +900,6 @@
                     </div>
                     <div style="font-size: 15px; font-weight: 600; color: #fff; margin-top: 8px; word-break: break-word;">${esc(data.name)}</div>
                     <div style="font-size: 12px; color: #8a8299; margin-top: 2px;">${data.username ? '@' + esc(data.username) : ''}</div>
-                    <div class="stars" style="font-size: 14px; font-weight: 600; color: #fff; margin-top: 6px; justify-content: center;">
-                        <span style="color: #b775ff;">#${data.rating > 0 ? '...' : '-'}</span> — ${data.rating.toLocaleString('ru-RU')}<i class="spark"></i>
-                    </div>
                 </div>
 
                 <!-- Правая колонка: Карты -->
@@ -923,7 +920,7 @@
                 </div>
                 <div style="background: rgba(255,255,255,0.02); border: 1px solid #3a304a; border-radius: 10px; padding: 10px; text-align: center;">
                     <div style="font-size: 10px; text-transform: uppercase; color: #8a8299; letter-spacing: 0.5px;">Рейтинг</div>
-                    <div style="font-size: 15px; font-weight: 600; color: #fff; margin-top: 2px;">${data.rating.toLocaleString('ru-RU')}</div>
+                    <div class="stars" style="font-size: 15px; font-weight: 600; color: #fff; margin-top: 2px; justify-content: center;">${data.rating.toLocaleString('ru-RU')}<i class="spark"></i></div>
                 </div>
             </div>
 
@@ -1042,7 +1039,11 @@
             html += `<div class="grid" style="grid-template-columns: repeat(2, 1fr);">${pageCards.map(c => {
                 const selectedIdx = showcaseSelected.indexOf(c.id);
                 const isSel = selectedIdx !== -1;
-                return `<div onclick="toggleShowcaseCard(${c.id})" style="position: relative; cursor: pointer; border-radius: 12px; overflow: hidden; border: 2px solid ${isSel ? '#b775ff' : 'transparent'}; box-shadow: ${isSel ? '0 0 15px rgba(183,117,255,0.5)' : 'none'};">${card(c)}${isSel ? `<div style="position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; z-index: 10;">${selectedIdx+1}</div>` : ''}</div>`;
+                
+                // Рендерим карту, но отключаем встроенный клик
+                const cardHtml = card(c).replace('onclick="openCardInfo(' + c.id + ')"', '');
+                
+                return `<div onclick="toggleShowcaseCard(${c.id})" style="position: relative; cursor: pointer; border-radius: 12px; overflow: hidden; border: 2px solid ${isSel ? '#b775ff' : 'transparent'}; box-shadow: ${isSel ? '0 0 15px rgba(183,117,255,0.5)' : 'none'};">${cardHtml}${isSel ? `<div style="position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; z-index: 10;">${selectedIdx+1}</div>` : ''}</div>`;
             }).join('')}</div>`;
           } else {
             html += `<div class="grid" style="grid-template-columns: repeat(2, 1fr);">${pageCards.map(card).join('')}</div>`;
