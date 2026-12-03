@@ -845,6 +845,8 @@
       clearInterval(ticker);
       clearInterval(puzzleTicker);
       if (gameTicker) { clearInterval(gameTicker); gameTicker = null; }
+      if ($('timers-header')) $('timers-header').style.display = 'none';
+      if ($('collection-controls')) $('collection-controls').style.display = 'none';
       $('view').innerHTML = '<p class="muted" style="text-align:center; margin-top: 40px;">Загрузка профиля...</p>';
       try {
         const data = await api('profile/' + userId);
@@ -904,7 +906,7 @@
 
                 <!-- Правая колонка: Карты -->
                 <div style="flex: 1; display: flex; justify-content: flex-end; gap: 8px; padding-top: 20px;">
-                    ${data.showcase.map((c, i) => renderShowcaseCard(c, i)).join('')}
+                    ${data.showcase.map((c, i) => `<div onclick="openShowcaseSetup()" style="cursor: pointer;">${renderShowcaseCard(c, i)}</div>`).join('')}
                 </div>
             </div>
 
