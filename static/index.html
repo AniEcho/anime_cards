@@ -68,7 +68,35 @@
     .info, .set-card-info { padding: 12px 10px; background: #16121c; display: flex; flex-direction: column; gap: 4px; z-index: 2; border-top: 1px solid rgba(183, 117, 255, 0.1); min-height: 95px; justify-content: flex-start; }
     .name { font-weight: 600; font-size: 14px; color: #fff; margin: 0; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .set-card-name { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tag, .set-card-rarity { font-size: 10px; text-transform: uppercase; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; align-self: flex-start; font-weight: 600; letter-spacing: 0.3px; }
+    .tag, .set-card-rarity, .rarity-pill {
+      --rb-fs: 10px;
+      --rb-py: 2px;
+      --rb-px: 6px;
+      display: inline-block;
+      box-sizing: border-box;
+      font-size: var(--rb-fs);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: var(--rb-py) var(--rb-px);
+      border: 1px solid currentColor; /* Обводка берет цвет текста */
+      border-radius: 4px;
+      background: transparent !important; /* Убираем темный фон */
+      box-shadow: none;
+      text-shadow: none;
+    }
+    /* Модификатор для маленьких плашек (обмены, крафт) */
+    .tag-sm {
+      --rb-fs: 8px;
+      --rb-py: 1px;
+      --rb-px: 4px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Во флекс-карточках плашка не должна растягиваться */
+    .tag, .set-card-rarity { align-self: flex-start; }
     .points, .set-card-points { color: #fbbf24; margin-top: 2px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 3px; }
     .missing { opacity: 0.8; }
     .missing .portrait img, .missing .set-card-img img { filter: grayscale(100%); opacity: 0.5; }
@@ -391,7 +419,7 @@
             <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start;">
               <div>
                 <div class="reward-label">РЕДКОСТЬ</div>
-                <div id="reward-rarity" class="rarity-pill"></div>
+                <div id="reward-rarity" class="tag"></div>
               </div>
               <div style="text-align: right;">
                 <div class="reward-label">КОЛ-ВО</div>
@@ -436,7 +464,7 @@
             <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start;">
               <div>
                 <div class="reward-label">РЕДКОСТЬ</div>
-                <div id="info-card-rarity" class="rarity-pill"></div>
+                <div id="info-card-rarity" class="tag"></div>
               </div>
               <div style="text-align: right;">
                 <div class="reward-label">КОЛ-ВО</div>
@@ -502,6 +530,19 @@
     const $ = id => document.getElementById(id);
     const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const colors = { 'Обычная': '#b7b7bd', 'Необычная': '#77cd91', 'Редкая': '#78aafa', 'Эпическая': '#b775ff', 'Легендарная': '#f2b458', 'Мифическая': '#de8aff' };
+    function rarityColor(rarity) {
+      return colors[rarity] || '#b7b7bd'; // Если цвета нет, возвращаем серый
+    }
+
+    function applyRarity(el, rarity) {
+      el.textContent = rarity;
+      el.style.color = rarityColor(rarity);
+    }
+
+    function rarityBadgeHTML(rarity, small = false) {
+      const cls = small ? 'tag tag-sm' : 'tag';
+      return `<span class="${cls}" style="color:${rarityColor(rarity)}">${rarity}</span>`;
+    }
     const CRAFT_RECIPES = {
         'Необычная': { from: 'Обычная', amount: 3 },
         'Редкая': { from: 'Необычная', amount: 3 },
@@ -1445,7 +1486,7 @@
             </div>
             <div style="padding: 8px 6px; text-align: center; background: #16121c;">
               <div style="font-size: 12px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
-              <div style="font-size: 10px; color: ${borderColor}; font-weight: bold; margin-top: 2px;">${c.rarity}</div>
+              <div style="margin-top: 2px;">${rarityBadgeHTML(c.rarity, true)}</div>
               <div style="font-size: 11px; color: #8a8299; margin-top: 2px;">Осталось: ${c.available - selectedCount}</div>
             </div>
           </div>
@@ -1989,8 +2030,7 @@
       $('reward-subtitle').innerHTML = `<span class="stars" style="color:#b775ff; font-weight:600;">+${c.points}<i class="spark"></i></span> <span style="color:#8a8299; font-weight:600; font-size: 13px;">рейтинга</span>`;
       $('reward-name').textContent = c.name;
       $('reward-anime').textContent = c.anime;
-      $('reward-rarity').textContent = c.rarity; 
-      $('reward-rarity').style.color = rarityColor;
+      applyRarity($('reward-rarity'), c.rarity);
       $('reward-count').textContent = `${count} шт.`; 
       $('reward-modal').classList.add('active');
     }
@@ -2012,8 +2052,7 @@
       $('info-card-points').innerHTML = `<span class="stars" style="color:#b775ff; font-weight:600;">${c.points}<i class="spark"></i></span> <span style="color:#8a8299; font-weight:600; font-size: 13px;">рейтинга</span>`;
       $('info-card-name').textContent = c.name;
       $('info-card-anime').textContent = c.anime;
-      $('info-card-rarity').textContent = c.rarity;
-      $('info-card-rarity').style.color = rarityColor;
+      applyRarity($('info-card-rarity'), c.rarity);
       $('info-card-count').textContent = `${c.count} шт.`;
 
       $('card-info-modal').classList.add('active');
