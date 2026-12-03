@@ -569,11 +569,19 @@
       if (tradesTicker) { clearInterval(tradesTicker); tradesTicker = null; }
       if (leaderboardTicker) { clearInterval(leaderboardTicker); leaderboardTicker = null; }
       
+      // Отменяем пазл, если он был начат
       if (tab === 'games' && puzzleSession) { 
         api('game/puzzle/cancel', { session_id: puzzleSession.session_id }).catch(() => {}); 
         puzzleSession = null; 
         puzzleState = null; 
         sync(); 
+      }
+      
+      // Отменяем цитаты, если они были начаты и не завершены
+      if (tab === 'games' && session) {
+        api('game/quotes/cancel', { session_id: session.id }).catch(() => {});
+        session = null;
+        sync();
       }
 
       document.querySelectorAll('.puzzle-piece').forEach(el => {

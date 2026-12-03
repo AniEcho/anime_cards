@@ -388,21 +388,37 @@ def public_session(s):
 def start_quotes(authorization: str | None = Header(default=None)):
     with db() as c:
         uid=player(c,authorization)
+        
+        # Проверяем кулдаун (15 секунд) по завершенным сессиям
         last_q = c.execute('SELECT started_at FROM sessions WHERE user_id=? AND kind=? AND done=1 ORDER BY started_at DESC LIMIT 1', (uid, 'quotes')).fetchone()
         if last_q and last_q['started_at'] and time.time() < last_q['started_at'] + QUOTES_COOLDOWN:
             raise HTTPException(429, 'Цитаты пока недоступны')
             
+        # Очищаем старые сессии (старше 24 часов)
         c.execute('DELETE FROM sessions WHERE deadline < ?',(time.time()-86400,))
-        active=c.execute('SELECT * FROM sessions WHERE user_id=? AND kind=? AND done=0 AND deadline>? ORDER BY deadline DESC LIMIT 1',(uid,'quotes',time.time())).fetchone()
-        if active: return public_session(active)
         
-        c.execute('UPDATE sessions SET done=1 WHERE user_id=? AND kind=? AND done=0',(uid,'quotes'))
+        # Находим активную сессию, если она есть (принудительно закрываем)
+        active = c.execute('SELECT * FROM sessions WHERE user_id=? AND kind=? AND done=0', (uid, 'quotes')).fetchone()
+        if active:
+            c.execute('UPDATE sessions SET done=1, started_at=? WHERE id=?', (time.time(), active['id']))
+            
+        # Создаем новую сессию
         state={'round':0,'questions':questions(c)}
         sid=secrets.token_urlsafe(24)
         now = time.time()
         deadline = now + 15
         c.execute('INSERT INTO sessions (id, user_id, kind, state, deadline, done, started_at) VALUES(?,?,?,?,?,0,?)',(sid,uid,'quotes',json.dumps(state,ensure_ascii=False),deadline, now))
+        
         return public_session(c.execute('SELECT * FROM sessions WHERE id=?',(sid,)).fetchone())
+
+@app.post('/api/game/quotes/cancel')
+def cancel_quotes(body: dict, authorization: str | None = Header(default=None)):
+    session_id = body.get('session_id')
+    with db() as c:
+        uid = player(c, authorization)
+        # Принудительно завершаем сессию и ставим started_at (для кулдауна)
+        c.execute('UPDATE sessions SET done=1, started_at=? WHERE id=? AND user_id=? AND done=0', (time.time(), session_id, uid))
+        return {'status': 'cancelled'}
 
 class Answer(BaseModel):
     session_id: str = Field(max_length=100)
