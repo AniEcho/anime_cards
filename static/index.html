@@ -282,19 +282,16 @@
     .quiz-end-text { font-size: 15px; color: #8a8299; line-height: 1.5; margin-bottom: 24px; }
     .quiz-end-btn { background: transparent; border: 1px solid #3a304a; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; align-self: flex-start; }
     .icon-spark {
-        color: #b775ff; 
-        text-shadow: 0 0 8px rgba(183,117,255,0.6); 
-        font-size: 20px; /* Увеличили размер, чтобы было видно */
-        font-weight: 400;
-        line-height: 1;
-        display: inline-flex; /* Используем flex для идеального центрирования */
-        align-items: center;
-        justify-content: center;
-        vertical-align: middle; /* Выравниваем по центру текста */
-        margin-left: 4px; /* Отступ от цифры */
-        margin-right: 4px; /* Отступ до слова */
-        transform: translateY(-1px); /* Чуть приподнимаем, если все равно кажется низко */
-    }
+    width: 14px;       /* Размер иконки */
+    height: 14px;
+    fill: #b775ff;     /* Фиолетовый цвет */
+    filter: drop-shadow(0 0 4px rgba(183,117,255,0.8)); /* Свечение */
+    display: inline-block;
+    vertical-align: -2px; /* Идеальное выравнивание по центру текста */
+    margin-left: 6px;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
   </style>
 </head>
 <body>
