@@ -821,11 +821,20 @@
     }
     
     async function openMyProfile() {
-        await sync(); // Обновляем данные с сервера (получаем актуальный profile.id)
-        if (profile && profile.id) {
-            profileView(profile.id);
+        await sync(); // Пытаемся обновить данные
+        
+        // Берем ID напрямую из Telegram (он есть всегда), либо из profile, если Telegram нет
+        let myId = null;
+        if (window.Telegram?.WebApp?.initDataUnsafe?.user?.id) {
+            myId = window.Telegram.WebApp.initDataUnsafe.user.id;
+        } else if (profile && profile.id) {
+            myId = profile.id;
+        }
+        
+        if (myId) {
+            profileView(myId);
         } else {
-            alert("Ошибка загрузки профиля");
+            alert("Не удалось определить ваш ID");
         }
     }
 
