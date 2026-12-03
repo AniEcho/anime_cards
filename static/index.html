@@ -282,14 +282,18 @@
     .quiz-end-text { font-size: 15px; color: #8a8299; line-height: 1.5; margin-bottom: 24px; }
     .quiz-end-btn { background: transparent; border: 1px solid #3a304a; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; align-self: flex-start; }
     .icon-spark {
-      color: #b775ff; 
-      text-shadow: 0 0 8px rgba(183,117,255,0.6); 
-      font-size: 18px; /* Размер искры */
-      font-weight: 400;
-      display: inline-block;
-      vertical-align: middle;
-      margin-left: 4px; /* Отступ слева от цифры */
-      margin-right: 6px; /* Отступ справа до слова */
+        color: #b775ff; 
+        text-shadow: 0 0 8px rgba(183,117,255,0.6); 
+        font-size: 20px; /* Увеличили размер, чтобы было видно */
+        font-weight: 400;
+        line-height: 1;
+        display: inline-flex; /* Используем flex для идеального центрирования */
+        align-items: center;
+        justify-content: center;
+        vertical-align: middle; /* Выравниваем по центру текста */
+        margin-left: 4px; /* Отступ от цифры */
+        margin-right: 4px; /* Отступ до слова */
+        transform: translateY(-1px); /* Чуть приподнимаем, если все равно кажется низко */
     }
   </style>
 </head>
@@ -450,7 +454,7 @@
       <!-- ИНФО ПАНЕЛЬ -->
       <div id="promo-info-panel" style="text-align: center; font-size: 16px; margin-bottom: 15px; font-weight: bold;">
         <div style="color: #8a8299; font-size: 13px; margin-bottom: 4px;">Осталось: <span id="promo-cards-left" style="color: #fff;">0</span></div>
-        <div id="promo-result-rating" style="color: #fbbf24;">+0 рейтинга</div>
+        <div id="promo-result-rating" style="color: #fbbf24;">+0 Рейтинга</div>
       </div>
       
       <!-- ЗОНА С КАРТОЙ (КАРУСЕЛЬ) -->
@@ -611,7 +615,7 @@
           <div class="info">
             <div class="name">${esc(c.name)}</div>
             <span class="tag" style="color:${rarityColor}">${esc(c.rarity)}</span>
-            <div class="points" style="color: #b775ff;">${c.points} <span class="icon-spark" style="font-size: 14px; margin: 0 0 0 2px;">✦</span></div>
+            <div class="points" style="color: #b775ff; display: flex; align-items: center;">${c.points} <span class="icon-spark">✦</span></div>
             <div class="muted" style="font-size:10px; margin-top:2px; font-weight:600; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div>
           </div>
         </article>
@@ -733,7 +737,7 @@
                 </div>
                 <div style="font-weight: 700; color: #fff; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(item.name)} ${item.is_me ? '<span style="font-size:10px; color:#b775ff;">(Вы)</span>' : ''}</div>
               </div>
-              <div style="font-weight: 700; color: #fff; font-size: 16px; flex-shrink: 0; display: flex; align-items: center;">${item.rating.toLocaleString('ru-RU')} <span class="icon-spark" style="font-size: 14px; margin-left: 4px; margin-right: 0;">✦</span></div>
+              <div style="font-weight: 700; color: #fff; font-size: 16px; flex-shrink: 0; display: flex; align-items: center;">${item.rating.toLocaleString('ru-RU')} <span class="icon-spark">✦</span></div>
             </div>`;
         }).join('');
         view.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 15px;"><div><h2 style="margin:0;">Рейтинг</h2><p class="muted" style="margin:4px 0 0 0;">Топ-50 игроков по рейтингу</p></div></div><div class="sets-list">${html}</div>`;
@@ -840,7 +844,7 @@
               <div class="set-card-info">
                 <div class="set-card-name" style="color:${isMissing ? '#666' : '#eee'}">${esc(c.name)}</div>
                 <span class="tag" style="color:${rarityColor}">${esc(c.rarity)}</span>
-                <div class="set-card-points" style="opacity: ${isMissing ? 0.3 : 1}; color: #b775ff; margin-top: 4px;">${c.points} <span class="icon-spark" style="font-size: 12px; margin: 0 0 0 2px;">✦</span></div>
+                <div class="set-card-points" style="opacity: ${isMissing ? 0.3 : 1}; color: #b775ff; margin-top: 4px; display: flex; align-items: center;">${c.points} <span class="icon-spark">✦</span></div>
                 <div class="muted" style="font-size:10px; margin-top:2px; font-weight:600; color:${isMissing ? '#555' : '#8a8299'};">В коллекции: ${c.count}</div>
               </div>
             </div>
@@ -1991,7 +1995,7 @@
       $('reward-card-img-container').style.borderColor = rarityColor;
       $('reward-card-img-container').style.boxShadow = `0 0 15px ${rarityColor}66`;
 
-      $('reward-subtitle').innerHTML = `<span style="color:#b775ff; font-weight:600;">+${c.points}</span> <span class="icon-spark">✦</span> <span style="color:#8a8299; font-weight:600; font-size: 13px; margin-left: 2px;">рейтинга</span>`;
+      $('reward-subtitle').innerHTML = `<span style="color:#b775ff; font-weight:600;">+${c.points}</span> <span class="icon-spark">✦</span> <span style="color:#8a8299; font-weight:600; font-size: 13px; margin-left: 2px;">Рейтинга</span>`;
       $('reward-name').textContent = c.name;
       $('reward-anime').textContent = c.anime;
       // Заполняем овал редкости СПРАВА
@@ -2017,7 +2021,7 @@
       $('info-card-img-container').style.borderColor = rarityColor;
       $('info-card-img-container').style.boxShadow = `0 0 15px ${rarityColor}66`;
 
-      $('info-card-points').innerHTML = `<span style="color:#b775ff; font-weight:600;">${c.points}</span> <span class="icon-spark">✦</span> <span style="color:#8a8299; font-weight:600; font-size: 13px; margin-left: 2px;">рейтинга</span>`;
+      $('info-card-points').innerHTML = `<span style="color:#b775ff; font-weight:600;">${c.points}</span> <span class="icon-spark">✦</span> <span style="color:#8a8299; font-weight:600; font-size: 13px; margin-left: 2px;">Рейтинга</span>`;
       $('info-card-name').textContent = c.name;
       $('info-card-anime').textContent = c.anime;
       // Заполняем овал редкости СПРАВА
@@ -2263,7 +2267,7 @@
         // Начисляем рейтинг и переключаем карту
         const cardData = promoState.cards[promoState.currentIndex];
         promoState.totalRating += cardData.points;
-        $('promo-result-rating').innerHTML = `<span style="color: #fff;">+${promoState.totalRating}</span> <span class="icon-spark">✦</span> <span style="color: #8a8299;">рейтинга</span>`;
+        $('promo-result-rating').innerHTML = `<span style="color: #fff;">+${promoState.totalRating}</span> <span class="icon-spark">✦</span> <span style="color: #8a8299;">Рейтинга</span>`;
         
         promoState.currentIndex++;
         
