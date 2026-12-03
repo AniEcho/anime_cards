@@ -2250,7 +2250,7 @@
         // Начисляем рейтинг и переключаем карту
         const cardData = promoState.cards[promoState.currentIndex];
         promoState.totalRating += cardData.points;
-        $('promo-result-rating').innerHTML = `<span style="color: #fff;">+${promoState.totalRating}</span><span class="icon-spark">✦</span> <span style="color: #8a8299;">рейтинга</span>`;
+        $('promo-result-rating').innerHTML = `<span class="stars" style="color: #fff;">+${promoState.totalRating}<i class="spark"></i></span> <span style="color: #8a8299;">рейтинга</span>`;
         
         promoState.currentIndex++;
         
