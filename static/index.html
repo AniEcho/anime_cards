@@ -544,6 +544,7 @@
 
     let isSelectingShowcase = false;
     let profile, tab = 'collection', session = null, ticker = null, busy = false;
+    let previousTab = 'collection';
     let currentPage = 1;
     const CARDS_PER_PAGE = 8;
     let currentTradeId = null;
@@ -847,6 +848,8 @@
       clearInterval(puzzleTicker);
       if (gameTicker) { clearInterval(gameTicker); gameTicker = null; }
       
+      if (tab && tab !== 'profile') previousTab = tab;
+      
       if ($('timers-header')) $('timers-header').style.display = 'none';
       if ($('collection-controls')) $('collection-controls').style.display = 'none';
 
@@ -894,17 +897,21 @@
         $('view').innerHTML = `
           <div style="display: flex; flex-direction: column; gap: 15px;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
-                <button onclick="show('leaderboard')" style="padding: 6px 10px; font-size: 13px; border-radius: 8px;">← Назад</button>
+                <button onclick="show(previousTab)" style="padding: 6px 10px; font-size: 13px; border-radius: 8px;">← Назад</button>
                 <div style="font-size: 13px; color: #8a8299; font-weight: 600; margin-top: 8px; text-align: right; max-width: 60%;">Любимое аниме: <span style="color: #b775ff;">${esc(data.favorite_anime)}</span></div>
             </div>
             
             <div style="display: flex; gap: 10px; align-items: flex-start;">
                 <!-- Левая колонка: Аватар и инфо -->
-                <div style="display: flex; flex-direction: column; align-items: center; text-align: center; width: 75px; flex-shrink: 0; margin-top: 15px;">
-                    <div style="width: 70px; min-width: 70px; height: 70px; min-height: 70px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); overflow: hidden; border: 2px solid rgba(183, 117, 255, 0.4); box-shadow: 0 0 10px rgba(183, 117, 255, 0.2);">
+                <div style="display: flex; flex-direction: column; align-items: center; text-align: center; width: 75px; flex-shrink: 0;">
+                    <div style="width: 70px; min-width: 70px; height: 70px; min-height: 70px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); overflow: hidden; border: 2px solid rgba(183, 117, 255, 0.4); box-shadow: 0 0 10px rgba(183, 117, 255, 0.2); margin-top: 10px;">
                         ${avatarHtml}
                     </div>
                     <div style="margin-top: 8px; width: 100%;">
+                        <div style="font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;">${esc(data.name)}</div>
+                        <div style="font-size: 10px; color: #8a8299; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;">${data.username ? '@' + esc(data.username) : ''}</div>
+                    </div>
+                </div>
                         <div style="font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;">${esc(data.name)}</div>
                         <div style="font-size: 10px; color: #8a8299; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;">${data.username ? '@' + esc(data.username) : ''}</div>
                     </div>
