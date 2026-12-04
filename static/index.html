@@ -901,10 +901,10 @@
             <div style="display: flex; gap: 10px; align-items: flex-start;">
                 <!-- Левая колонка: Аватар и инфо -->
                 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; width: 75px; flex-shrink: 0; margin-top: 15px;">
-                    <div style="width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); overflow: hidden; border: 2px solid rgba(183, 117, 255, 0.4); box-shadow: 0 0 10px rgba(183, 117, 255, 0.2);">
+                    <div style="width: 70px; min-width: 70px; height: 70px; min-height: 70px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); overflow: hidden; border: 2px solid rgba(183, 117, 255, 0.4); box-shadow: 0 0 10px rgba(183, 117, 255, 0.2);">
                         ${avatarHtml}
                     </div>
-                    <div style="margin-top: 12px; width: 100%;">
+                    <div style="margin-top: 8px; width: 100%;">
                         <div style="font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;">${esc(data.name)}</div>
                         <div style="font-size: 10px; color: #8a8299; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;">${data.username ? '@' + esc(data.username) : ''}</div>
                     </div>
