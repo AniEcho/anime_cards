@@ -435,9 +435,9 @@
     <button class="fab-btn" data-tab="shop" onclick="show('shop'); toggleFab(false)"><svg viewBox="0 0 24 24"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg></button>
   </div>
   <div class="fab-main" id="fab-main" onclick="toggleFab()"><div class="fab-avatar" id="fab-avatar" style="overflow: hidden;">?</div></div>
-    <div class="fab-profile" id="fab-profile" onclick="event.stopPropagation()">
-    <div class="fab-profile-name" id="fab-name" style="margin-bottom: 8px;">Загрузка…</div>
-    <button onclick="openMyProfile(); toggleFab(false);" class="primary wide" style="margin-top: 0; padding: 10px; font-size: 14px; box-shadow: 0 4px 15px rgba(183, 117, 255, 0.4);">Настроить витрину</button>
+    <div class="fab-profile" id="fab-profile" onclick="event.stopPropagation()" style="align-items: center;">
+    <div class="fab-profile-name" id="fab-name" style="margin-bottom: 8px; text-align: center;">Загрузка…</div>
+    <button onclick="openMyProfile(); toggleFab(false);" class="primary" style="margin-top: 0; padding: 8px 16px; font-size: 13px; width: auto; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: none;">Настроить витрину</button>
   </div>
 
   <!-- МОДАЛКА НАГРАДЫ -->
@@ -654,7 +654,10 @@
         $('stat-animes').textContent = `Собранных аниме: ${completedAnimes} / ${totalAnimes}`;
       }
       if ($('fab-avatar')) $('fab-avatar').innerHTML = getAvatarHtml(64, 28);
-      if ($('fab-name')) $('fab-name').textContent = profile.name;
+      if ($('fab-name')) {
+        const shortName = profile.name.length > 10 ? profile.name.substring(0, 10) + '...' : profile.name;
+        $('fab-name').textContent = shortName;
+      }
       if ($('fab-rating')) {
         let rankColor = '#b775ff'; let rankGlow = '';
         if (profile.rank === 1) { rankColor = '#fbbf24'; rankGlow = 'text-shadow: 0 0 10px rgba(251, 191, 36, 0.6);'; }
@@ -973,7 +976,6 @@
         showcaseSelected.push(cardId);
       }
 
-      // Вместо collection() просто обновляем визуал у нужной карточки
       const cardEl = document.querySelector(`[onclick="toggleShowcaseCard(${cardId})"]`);
       if (cardEl) {
         const newIdx = showcaseSelected.indexOf(cardId);
