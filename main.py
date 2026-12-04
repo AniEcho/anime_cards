@@ -318,7 +318,7 @@ def leaderboard(authorization: str | None = Header(default=None)):
             FROM users u JOIN inventory inv ON u.id = inv.user_id
             JOIN cards ON inv.card_id = cards.id
             GROUP BY u.id HAVING rating > 0
-            ORDER BY rating DESC LIMIT 50
+            ORDER BY rating DESC LIMIT 10
         '''
         rows = c.execute(query).fetchall()
         result = []

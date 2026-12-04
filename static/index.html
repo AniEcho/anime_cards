@@ -821,7 +821,7 @@
               <div class="stars" style="font-weight: 600; color: #fff; font-size: 16px;">${item.rating.toLocaleString('ru-RU')}<i class="spark"></i></div>
             </div>`;
         }).join('');
-        view.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 15px;"><div><h2 style="margin:0;">Рейтинг</h2><p class="muted" style="margin:4px 0 0 0;">Топ-50 игроков по рейтингу</p></div></div><div class="sets-list">${html}</div>`;
+        view.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 15px;"><div><h2 style="margin:0;">Рейтинг</h2><p class="muted" style="margin:4px 0 0 0;">Топ-10 игроков по рейтингу</p></div></div><div class="sets-list">${html}</div>`;
       } catch (e) { console.error('Ошибка обновления лидерборда:', e); }
     }
     
