@@ -1126,8 +1126,12 @@
         }
         if (isSelectingShowcase) {
           html += `<button class="primary wide" onclick="saveShowcase()" style="margin-top: 24px; box-shadow: 0 4px 20px rgba(183,117,255,0.4);">Сохранить витрину (${showcaseSelected.length}/3)</button>`;
-          <button class="wide" onclick="isSelectingShowcase = false; if($('tab-switcher')) $('tab-switcher').style.display = 'flex'; collection();" style="margin-top: 8px; background: #1e1a26; border-color: #3a304a; color: #aaa;">Отмена</button>
+          
+          html += `<button class="wide" onclick="isSelectingShowcase = false; if($('tab-switcher')) $('tab-switcher').style.display = 'flex'; collection();" style="margin-top: 8px; background: #1e1a26; border-color: #3a304a; color: #aaa;">Отмена</button>`;
         }
+        view.innerHTML = html;
+        return;
+      }
         view.innerHTML = html;
         return;
       }
