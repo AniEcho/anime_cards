@@ -115,7 +115,7 @@
     .set-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #1e1a26; border-radius: 12px; cursor: pointer; border: 1px solid #3a304a; transition: all 0.2s; }
     .set-row-title { font-weight: 600; font-size: 15px; color: #fff; }
     .set-row-progress { font-weight: 600; font-size: 14px; }
-    .set-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 15px; }
+    .set-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 15px; }
     .fab-main { position: fixed; bottom: 20px; right: 20px; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); border: 2px solid #de8aff; box-shadow: 0 0 20px rgba(183, 117, 255, 0.6); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 100; transition: transform 0.3s; }
     .fab-main.active { transform: rotate(45deg); }
     .fab-avatar { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; color: #fff; }
@@ -1079,7 +1079,7 @@
           const pageCards = myCards.slice(startIdx, startIdx + CARDS_PER_PAGE);
           
           if (isSelectingShowcase) {
-            html += `<div class="grid" style="grid-template-columns: repeat(3, 1fr);">${pageCards.map(c => {
+            html += `<div class="grid" style="grid-template-columns: repeat(2, 1fr);">${pageCards.map(c => {
                 const selectedIdx = showcaseSelected.indexOf(c.id);
                 const isSel = selectedIdx !== -1;
                 
@@ -1089,7 +1089,7 @@
                 return `<div onclick="toggleShowcaseCard(${c.id})" style="position: relative; cursor: pointer; border-radius: 12px; overflow: hidden; border: 2px solid ${isSel ? '#b775ff' : 'transparent'}; box-shadow: ${isSel ? '0 0 15px rgba(183,117,255,0.5)' : 'none'};">${cardHtml}${isSel ? `<div style="position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; z-index: 10;">${selectedIdx+1}</div>` : ''}</div>`;
             }).join('')}</div>`;
           } else {
-            html += `<div class="grid" style="grid-template-columns: repeat(3, 1fr);">${pageCards.map(card).join('')}</div>`;
+            html += `<div class="grid" style="grid-template-columns: repeat(2, 1fr);">${pageCards.map(card).join('')}</div>`;
           }
           
           if (totalPages > 1) {
@@ -1791,7 +1791,7 @@
       }
 
       container.innerHTML = `
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; grid-column: 1/-1;">
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; grid-column: 1/-1;">
           ${gridHtml}
         </div>
         ${paginationHtml}
