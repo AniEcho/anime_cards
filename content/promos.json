@@ -19,8 +19,12 @@
     "max_uses": 50,
     "anime": "Атака титанов"
   },
+  "MONOLOG": {
+    "max_uses": 50,
+    "anime": "Монолог фармацевта"
+  },
   "NARUTO": {
-    "max_uses": 0,
+    "max_uses": 50,
     "anime": "Наруто"
   },
   "NEWYEAR": {

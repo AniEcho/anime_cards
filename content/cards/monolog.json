@@ -1,0 +1,158 @@
+[
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Маомао",
+    "rarity": "Мифическая",
+    "image": "/static/images/monolog_maomao.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Джэньши",
+    "rarity": "Мифическая",
+    "image": "/static/images/monolog_djenshi.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Гаошунь",
+    "rarity": "Легендарная",
+    "image": "/static/images/monolog_gaoshun.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Гёкуё",
+    "rarity": "Легендарная",
+    "image": "/static/images/monolog_gyokuyo.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Лихуа",
+    "rarity": "Легендарная",
+    "image": "/static/images/monolog_lihua.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Лоулань",
+    "rarity": "Легендарная",
+    "image": "/static/images/monolog_loulan.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Император",
+    "rarity": "Эпическая",
+    "image": "/static/images/monolog_imperator.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Адо",
+    "rarity": "Эпическая",
+    "image": "/static/images/monolog_ado.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Лохань",
+    "rarity": "Эпическая",
+    "image": "/static/images/monolog_lakan.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Ломэнь",
+    "rarity": "Эпическая",
+    "image": "/static/images/monolog_lomen.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Суйрэй",
+    "rarity": "Эпическая",
+    "image": "/static/images/monolog_suirei.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Шэньмэй",
+    "rarity": "Редкая",
+    "image": "/static/images/monolog_shenmei.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Лишу",
+    "rarity": "Редкая",
+    "image": "/static/images/monolog_lishu.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Пейрин",
+    "rarity": "Редкая",
+    "image": "/static/images/monolog_peirin.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Мэймэй",
+    "rarity": "Редкая",
+    "image": "/static/images/monolog_meimei.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Мадам",
+    "rarity": "Редкая",
+    "image": "/static/images/monolog_madam.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Бошань",
+    "rarity": "Редкая",
+    "image": "/static/images/monolog_boshan.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Сяолань",
+    "rarity": "Необычная",
+    "image": "/static/images/monolog_syaolan.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Хунньян",
+    "rarity": "Необычная",
+    "image": "/static/images/monolog_hunnyan.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Либо",
+    "rarity": "Необычная",
+    "image": "/static/images/monolog_libo.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Инхуа",
+    "rarity": "Необычная",
+    "image": "/static/images/monolog_inhua.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Гуэнь",
+    "rarity": "Необычная",
+    "image": "/static/images/monolog_guen.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Фэнсянь",
+    "rarity": "Обычная",
+    "image": "/static/images/monolog_fensyan.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Фэнмин",
+    "rarity": "Обычная",
+    "image": "/static/images/monolog_fenmin.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Кёу",
+    "rarity": "Обычная",
+    "image": "/static/images/monolog_kyou.webp"
+  },
+  {
+    "anime_title": "Монолог фармацевта",
+    "name": "Мяумяу",
+    "rarity": "Обычная",
+    "image": "/static/images/monolog_myaumyau.webp"
+  }
+]
