@@ -840,44 +840,46 @@
     }
 
     async function profileView(userId) {
-      // Останавливаем все фоновые обновления, чтобы нас не выкинуло
+      // Останавливаем фоновые обновления, чтобы нас не выкинуло
       if (tradesTicker) { clearInterval(tradesTicker); tradesTicker = null; }
       if (leaderboardTicker) { clearInterval(leaderboardTicker); leaderboardTicker = null; }
       clearInterval(ticker);
       clearInterval(puzzleTicker);
       if (gameTicker) { clearInterval(gameTicker); gameTicker = null; }
+      
       if ($('timers-header')) $('timers-header').style.display = 'none';
       if ($('collection-controls')) $('collection-controls').style.display = 'none';
+
       $('view').innerHTML = '<p class="muted" style="text-align:center; margin-top: 40px;">Загрузка профиля...</p>';
+      
       try {
         const data = await api('profile/' + userId);
         
         const initial = data.name.charAt(0).toUpperCase();
         const avatarHtml = data.photo_url 
             ? `<img src="${esc(data.photo_url)}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">` 
-            : `<div style="width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 600; color: #fff;">${initial}</div>`;
+            : `<div style="width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; color: #fff;">${initial}</div>`;
 
         // Рендер 3 карт витрины
-        const renderShowcaseCard = (c, index) => {
+        const renderShowcaseCard = (c) => {
             if (!c) {
-                return `<div style="width: 90px; aspect-ratio: 1/1.3; border: 2px dashed #3a304a; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #5a5066; font-size: 10px; text-align: center; padding: 5px;">Пусто</div>`;
+                return `<div style="width: 75px; flex-shrink: 0; aspect-ratio: 1/1.3; border: 2px dashed #3a304a; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #5a5066; font-size: 9px; text-align: center; padding: 4px;">Пусто</div>`;
             }
             const isMissing = c.count === 0;
             const rarityColor = colors[c.rarity] || '#aaa';
-            const bgHtml = '';
             const contentHtml = c.image 
                 ? `<img src="${esc(c.image)}" style="width:100%; height:100%; object-fit:cover; object-position:top; position: relative; z-index: 1;">` 
-                : `<div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:10px; text-align:center; padding:4px; color: #fff; position: relative; z-index: 1;">${esc(c.name)}</div>`;
+                : `<div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:9px; text-align:center; padding:2px; color: #fff; position: relative; z-index: 1;">${esc(c.name)}</div>`;
             const holoHtml = (!isMissing && (c.rarity === 'Легендарная' || c.rarity === 'Мифическая')) ? `<div class="holo-effect"></div>` : '';
 
             return `
-                <div style="width: 90px; display: flex; flex-direction: column; position: relative;">
-                    <div style="aspect-ratio: 1/1.3; border-radius: 10px; overflow: hidden; border: 1px solid ${rarityColor}; position: relative; background: #0a0c10;">
-                        ${bgHtml}${contentHtml}${holoHtml}
+                <div style="width: 75px; flex-shrink: 0; display: flex; flex-direction: column; position: relative;">
+                    <div style="aspect-ratio: 1/1.3; border-radius: 8px; overflow: hidden; border: 1px solid ${rarityColor}; position: relative; background: #0a0c10;">
+                        ${contentHtml}${holoHtml}
                     </div>
                     <div style="padding: 4px 0; text-align: center;">
-                        <div style="font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
-                        <div style="font-size: 9px; color: #8a8299; margin-top: 2px;">В коллекции: ${c.count}</div>
+                        <div style="font-size: 10px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(c.name)}</div>
+                        <div style="font-size: 8px; color: #8a8299; margin-top: 1px;">В коллекции: ${c.count}</div>
                     </div>
                 </div>
             `;
@@ -891,14 +893,14 @@
 
         $('view').innerHTML = `
           <div style="display: flex; flex-direction: column; gap: 15px;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                <button onclick="show('collection')" style="padding: 6px 10px; font-size: 13px; border-radius: 8px;">← Назад</button>
-                <div style="font-size: 13px; color: #8a8299; font-weight: 600; margin-top: 8px;">Любимое аниме: <span style="color: #b775ff;">${esc(data.favorite_anime)}</span></div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+                <button onclick="show('leaderboard')" style="padding: 6px 10px; font-size: 13px; border-radius: 8px;">← Назад</button>
+                <div style="font-size: 13px; color: #8a8299; font-weight: 600; margin-top: 8px; text-align: right; max-width: 60%;">Любимое аниме: <span style="color: #b775ff;">${esc(data.favorite_anime)}</span></div>
             </div>
             
-            <div style="display: flex; gap: 15px; align-items: flex-start;">
-                <!-- Левая колонка: Аватар и инфо -->
-                <div style="display: flex; flex-direction: column; align-items: center; text-align: center; width: 85px; flex-shrink: 0; overflow: hidden;">
+            <div style="display: flex; gap: 10px; align-items: flex-start;">
+                <!-- Левая колонка: Аватар и инфо (строго 85px) -->
+                <div style="display: flex; flex-direction: column; align-items: center; text-align: center; width: 85px; flex-shrink: 0;">
                     <div style="width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #b775ff, #5a2a6e); overflow: hidden; border: 2px solid rgba(183, 117, 255, 0.4); box-shadow: 0 0 15px rgba(183, 117, 255, 0.2);">
                         ${avatarHtml}
                     </div>
@@ -906,32 +908,32 @@
                     <div style="font-size: 11px; color: #8a8299; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;">${data.username ? '@' + esc(data.username) : ''}</div>
                 </div>
 
-                <!-- Правая колонка: Карты -->
-                <div style="flex: 1; display: flex; justify-content: flex-start; gap: 6px; padding-top: 10px; overflow-x: auto; padding-bottom: 5px;">
-                    ${data.showcase.map((c, i) => renderShowcaseCard(c, i)).join('')}
+                <!-- Правая колонка: Карты (скролл, если не влезают) -->
+                <div style="flex: 1; display: flex; justify-content: flex-start; gap: 6px; padding-top: 5px; overflow-x: auto; padding-bottom: 5px; min-width: 0;">
+                    ${data.showcase.map(c => renderShowcaseCard(c)).join('')}
                 </div>
             </div>
 
             <!-- Плашки статистики -->
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 5px;">
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid #3a304a; border-radius: 10px; padding: 10px; text-align: center;">
-                    <div style="font-size: 10px; text-transform: uppercase; color: #8a8299; letter-spacing: 0.5px;">Уник. карты</div>
-                    <div style="font-size: 15px; font-weight: 600; color: #fff; margin-top: 2px;">${data.unique_cards} <span style="color:#5a5066; font-size: 11px;">/ ${data.total_cards}</span></div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px;">
+                <div style="background: rgba(255,255,255,0.02); border: 1px solid #3a304a; border-radius: 10px; padding: 8px; text-align: center;">
+                    <div style="font-size: 9px; text-transform: uppercase; color: #8a8299; letter-spacing: 0.5px;">Уник. карты</div>
+                    <div style="font-size: 14px; font-weight: 600; color: #fff; margin-top: 2px;">${data.unique_cards} <span style="color:#5a5066; font-size: 10px;">/ ${data.total_cards}</span></div>
                 </div>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid #3a304a; border-radius: 10px; padding: 10px; text-align: center;">
-                    <div style="font-size: 10px; text-transform: uppercase; color: #8a8299; letter-spacing: 0.5px;">Аниме</div>
-                    <div style="font-size: 15px; font-weight: 600; color: #fff; margin-top: 2px;">${data.animes} <span style="color:#5a5066; font-size: 11px;">/ ${data.total_animes}</span></div>
+                <div style="background: rgba(255,255,255,0.02); border: 1px solid #3a304a; border-radius: 10px; padding: 8px; text-align: center;">
+                    <div style="font-size: 9px; text-transform: uppercase; color: #8a8299; letter-spacing: 0.5px;">Аниме</div>
+                    <div style="font-size: 14px; font-weight: 600; color: #fff; margin-top: 2px;">${data.animes} <span style="color:#5a5066; font-size: 10px;">/ ${data.total_animes}</span></div>
                 </div>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid #3a304a; border-radius: 10px; padding: 10px; text-align: center;">
-                    <div style="font-size: 10px; text-transform: uppercase; color: #8a8299; letter-spacing: 0.5px;">Рейтинг</div>
-                    <div class="stars" style="font-size: 15px; font-weight: 600; color: #fff; margin-top: 2px; justify-content: center;">${data.rating.toLocaleString('ru-RU')}<i class="spark"></i></div>
+                <div style="background: rgba(255,255,255,0.02); border: 1px solid #3a304a; border-radius: 10px; padding: 8px; text-align: center;">
+                    <div style="font-size: 9px; text-transform: uppercase; color: #8a8299; letter-spacing: 0.5px;">Рейтинг</div>
+                    <div class="stars" style="font-size: 14px; font-weight: 600; color: #fff; margin-top: 2px; justify-content: center;">${data.rating.toLocaleString('ru-RU')}<i class="spark"></i></div>
                 </div>
             </div>
 
             ${isMe ? `
-            <button class="primary wide" style="margin-top: 10px; padding: 14px; font-size: 15px;" onclick="openShowcaseSetup()">Настроить витрину</button>
+            <button class="primary wide" style="margin-top: 10px; padding: 12px; font-size: 14px;" onclick="openShowcaseSetup()">Настроить витрину</button>
             ` : `
-            <button class="primary wide" style="margin-top: 10px; padding: 14px; font-size: 15px;" onclick="startExchange('${esc(data.username)}')">Предложить обмен</button>
+            <button class="primary wide" style="margin-top: 10px; padding: 12px; font-size: 14px;" onclick="startExchange('${esc(data.username)}')">Предложить обмен</button>
             `}
           </div>
         `;
