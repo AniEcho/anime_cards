@@ -159,12 +159,13 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        aspect-ratio: 1 / 1.35;
+        object-position: top center; /* Выравниваем по верху, как в коллекции */
+        aspect-ratio: 1 / 1.2;       /* Ставим пропорции коллекции (было 1 / 1.35) */
         display: block;
     }
     .modal-big-img-container .no-img {
         width: 100%;
-        aspect-ratio: 1 / 1.35;
+        aspect-ratio: 1 / 1.2; /* Ставим пропорции коллекции (было 1 / 1.35) */
         display: flex; align-items: center; justify-content: center; 
         text-align: center; padding: 10px; 
         font-weight: 600; color: #fff; background: #0a0c10;
