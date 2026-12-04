@@ -962,6 +962,7 @@
 
     function toggleShowcaseCard(cardId) {
       const index = showcaseSelected.indexOf(cardId);
+      
       if (index !== -1) {
         showcaseSelected.splice(index, 1);
       } else {
@@ -971,7 +972,36 @@
         }
         showcaseSelected.push(cardId);
       }
-      collection(); // Перерисовываем коллекцию, чтобы обновились циферки
+
+      // Вместо collection() просто обновляем визуал у нужной карточки
+      const cardEl = document.querySelector(`[onclick="toggleShowcaseCard(${cardId})"]`);
+      if (cardEl) {
+        const newIdx = showcaseSelected.indexOf(cardId);
+        const isSel = newIdx !== -1;
+        
+        // Меняем рамку и свечение
+        cardEl.style.border = isSel ? '2px solid #b775ff' : '2px solid transparent';
+        cardEl.style.boxShadow = isSel ? '0 0 15px rgba(183,117,255,0.5)' : 'none';
+        
+        // Удаляем старый значок, если был
+        const oldBadge = cardEl.querySelector('.showcase-badge');
+        if (oldBadge) oldBadge.remove();
+
+        // Если карта выбрана, добавляем значок с новой цифрой
+        if (isSel) {
+          const badge = document.createElement('div');
+          badge.className = 'showcase-badge';
+          badge.style.cssText = 'position: absolute; top: 6px; right: 6px; background: #b775ff; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; z-index: 10;';
+          badge.textContent = newIdx + 1;
+          cardEl.appendChild(badge);
+        }
+      }
+      
+      // Обновляем текст на кнопке "Сохранить"
+      const saveBtn = document.querySelector('button[onclick="saveShowcase()"]');
+      if (saveBtn) {
+        saveBtn.textContent = `Сохранить витрину (${showcaseSelected.length}/3)`;
+      }
     }
 
     async function saveShowcase() {
