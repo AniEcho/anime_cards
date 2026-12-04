@@ -374,7 +374,8 @@ def get_profile(user_id: int, authorization: str | None = Header(default=None)):
             if cid:
                 # Ищем карту в уже полученном списке cards
                 card = next((c for c in cards if c['id'] == cid), None)
-                if card:
+                # ПРОВЕРКА: карта должна существовать И её должно быть больше 0 штук
+                if card and card['count'] > 0: 
                     showcase.append(card)
                 else:
                     showcase.append(None)

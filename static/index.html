@@ -963,6 +963,8 @@
       
       if ($('timers-header')) $('timers-header').style.display = 'none';
       if ($('collection-controls')) $('collection-controls').style.display = 'flex'; // Оставляем фильтры!
+
+      if ($('tab-switcher')) $('tab-switcher').style.display = 'none';
       
       collection(); // Вызываем твою родную функцию коллекции!
     }
@@ -1026,9 +1028,10 @@
           await api('profile/showcase', { card_ids: payload });
           $('notice').hidden = false; $('notice').textContent = 'Витрина обновлена!'; setTimeout(() => { $('notice').hidden = true; }, 3000);
           await sync();
-          isSelectingShowcase = false; // Выключаем режим выбора
-          collection();                // ПРИНУДИТЕЛЬНО перерисовываем коллекцию (сбрасываем обводки)
-          openMyProfile();             // И переходим в профиль
+          isSelectingShowcase = false; 
+          if ($('tab-switcher')) $('tab-switcher').style.display = 'flex'; // <-- ДОБАВЛЯЕМ ВОЗВРАТ
+          collection();                
+          openMyProfile();              // И переходим в профиль
         } catch (e) {
           alert('Ошибка: ' + e.message);
         }
@@ -1036,6 +1039,9 @@
     }
 
     function switchTab(nextTab) {
+      if (isSelectingShowcase && nextTab !== 'mine') {
+        return; 
+      }
       currentPage = 1;
       collectionTab = nextTab; currentAnime = null; 
       if ($('tab-mine')) $('tab-mine').classList.toggle('active', nextTab === 'mine');
@@ -1120,7 +1126,7 @@
         }
         if (isSelectingShowcase) {
           html += `<button class="primary wide" onclick="saveShowcase()" style="margin-top: 24px; box-shadow: 0 4px 20px rgba(183,117,255,0.4);">Сохранить витрину (${showcaseSelected.length}/3)</button>`;
-          html += `<button class="wide" onclick="isSelectingShowcase = false; collection();" style="margin-top: 8px; background: #1e1a26; border-color: #3a304a; color: #aaa;">Отмена</button>`;
+          <button class="wide" onclick="isSelectingShowcase = false; if($('tab-switcher')) $('tab-switcher').style.display = 'flex'; collection();" style="margin-top: 8px; background: #1e1a26; border-color: #3a304a; color: #aaa;">Отмена</button>
         }
         view.innerHTML = html;
         return;
