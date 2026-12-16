@@ -2137,6 +2137,53 @@ function endSwipe(e) {
     if (document.visibilityState === 'visible' && tab === 'leaderboard') leaderboardView();
   });
 })();
+
+// Гарантированная инициализация FAB
+(function initFab() {
+  const fabMain = document.getElementById('fab-main');
+  const fabOverlay = document.getElementById('fab-overlay');
+  
+  if (fabMain) {
+    fabMain.addEventListener('click', (e) => {
+      e.stopPropagation();
+      console.log('FAB clicked');
+      if (typeof toggleFab === 'function') {
+        toggleFab();
+      } else {
+        console.error('toggleFab is not defined!');
+        // Fallback: прямое переключение классов
+        const menu = document.getElementById('fab-menu');
+        const overlay = document.getElementById('fab-overlay');
+        const profile = document.getElementById('fab-profile');
+        const isActive = menu.classList.contains('active');
+        
+        if (isActive) {
+          menu.classList.remove('active');
+          overlay.classList.remove('active');
+          fabMain.classList.remove('active');
+          if (profile) profile.classList.remove('active');
+        } else {
+          menu.classList.add('active');
+          overlay.classList.add('active');
+          fabMain.classList.add('active');
+          if (profile) profile.classList.add('active');
+        }
+      }
+    });
+  }
+  
+  if (fabOverlay) {
+    fabOverlay.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (typeof toggleFab === 'function') {
+        toggleFab(false);
+      }
+    });
+  }
+  
+  console.log('FAB initialized');
+})();
+
 </script>
 </body>
 </html>
